@@ -23,12 +23,12 @@
     'Árabe': 'Intensos, doces e duradouros', Nicho: 'Criações raras e autorais', Teen: 'Leves e divertidos'
   };
   const destaqueCol = { Masculino: 51, Feminino: 1, Unissex: 26, 'Árabe': 20, Nicho: 10 };
-  $('#col-tiles').innerHTML = M.colecoes.map((cat) => {
+  $('#col-tiles').innerHTML = M.colecoes.map((cat, i) => {
     const n = M.produtos.filter((p) => p.cat === cat).length;
     const p = byId(destaqueCol[cat]);
     const arte = p ? `<span class="col-art${M.mediaAttrs(p)}">${M.media(p)}</span>`
       : '<span class="col-art col-art-teen" aria-hidden="true"><i></i><i></i><i></i></span>';
-    return `<a class="col-tile reveal ${M.tema(cat)}" href="catalogo.html?cat=${encodeURIComponent(cat)}">
+    return `<a class="col-tile reveal ${M.tema(cat)}" style="--d:${M.atraso(i)}" href="catalogo.html?cat=${encodeURIComponent(cat)}">
       <span class="col-copy"><span class="col-kicker">${n ? `${n} perfume${n === 1 ? '' : 's'}` : 'Em breve'}</span>
       <span class="col-name">${M.plural[cat]}</span><span class="col-desc">${chamadas[cat]}</span></span>${arte}</a>`;
   }).join('');
@@ -43,7 +43,7 @@
   /* ---------- Top 5 ---------- */
   $('#top-grid').innerHTML = M.top5.map((id, i) => {
     const p = byId(id);
-    return `<li class="top-card reveal" style="--d:${i * 0.07}s">
+    return `<li class="top-card reveal" style="--d:${M.atraso(i)}">
       <span class="top-num" aria-hidden="true">${i + 1}</span>
       <a class="top-media${M.mediaAttrs(p)}" href="${M.linkProduto(p)}" tabindex="-1" aria-hidden="true">${M.media(p)}</a>
       <span class="brand">${p.marca}</span>

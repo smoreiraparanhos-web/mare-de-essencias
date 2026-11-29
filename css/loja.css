@@ -200,10 +200,10 @@ h1 em, h2 em { font-style: italic; color: var(--rose-deep); }
 .tabs button:hover { color: var(--ink); }
 .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 6px 18px -10px rgba(124, 74, 87, .5); }
 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; max-width: 1320px; margin: auto; }
-/* Troca de aba: entrada curta e escalonada (intervalos decrescentes); a grade inteira chega em ~0,4s */
-.product-grid.swap > * { animation: swap .28s var(--ease) both; }
-.product-grid.swap > :nth-child(2) { animation-delay: 30ms; } .product-grid.swap > :nth-child(3) { animation-delay: 55ms; } .product-grid.swap > :nth-child(4) { animation-delay: 75ms; }
-.product-grid.swap > :nth-child(5) { animation-delay: 90ms; } .product-grid.swap > :nth-child(6) { animation-delay: 105ms; } .product-grid.swap > :nth-child(7) { animation-delay: 115ms; } .product-grid.swap > :nth-child(8) { animation-delay: 125ms; }
+/* Troca de aba: a grade inteira esmaece de uma vez. Aba é ação repetida, então sem escalonamento;
+   quem mostra o movimento é o indicador que desliza. */
+.product-grid.swap > * { animation: fade .18s ease both; }
+@keyframes fade { from { opacity: 0; } }
 
 /* ---------- Catálogo ---------- */
 
@@ -557,6 +557,15 @@ dialog .icon-btn:hover { background: var(--pearl); }
 .ed-frame .brand { color: var(--gold-soft); }
 
 /* Banner */
+/* Entrada da primeira pintura: título conduz (sobe mais), texto e botões sobrepõem com passos
+   decrescentes, eyebrow e fatos só esmaecem. A foto não anima para não atrasar o LCP. */
+.hero-ed .ed-panel > * { animation: rise .6s var(--ease) both; }
+.hero-ed .ed-panel > .eyebrow { animation-name: fade; animation-duration: .5s; }
+.hero-ed h1 { --rise: 14px; }
+.hero-ed .ed-lead { --rise: 10px; animation-delay: 90ms; }
+.hero-ed .ed-actions { --rise: 8px; animation-delay: 160ms; }
+.hero-ed .ed-facts { animation-name: fade; animation-delay: 210ms; }
+@keyframes rise { from { opacity: 0; translate: 0 var(--rise, 10px); } }
 .hero-ed { padding: clamp(70px, 8vw, 120px) 7%; }
 .ed-inner { display: grid; grid-template-columns: minmax(0, 640px) auto; justify-content: space-between; align-items: center; gap: clamp(30px, 6vw, 90px); max-width: 1320px; margin: 0 auto; }
 .hero-ed h1 { font-size: clamp(44px, 5.4vw, 82px); line-height: 1.04; margin: 18px 0 20px; }

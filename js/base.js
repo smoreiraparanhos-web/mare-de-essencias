@@ -212,6 +212,10 @@
   }
 
   /* ---------- Entradas suaves ---------- */
+  /* Atraso do escalonamento: passos que diminuem (60, 45, 30, 20, 15 ms) leem como onda;
+     passos iguais leem como metrônomo. Do 6º item em diante, todos chegam juntos. */
+  const PASSOS = [0, 60, 105, 135, 155, 170];
+  const atraso = (i) => `${PASSOS[Math.min(i, PASSOS.length - 1)]}ms`;
   function revelar() {
     const els = $$('.reveal:not(.visible)');
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('visible')); return; }
@@ -224,6 +228,6 @@
   window.Mare = {
     ...D, $, $$, reduceMotion, byId, comFotoPrimeiro, linkProduto, esc, mix,
     WHATS_TXT, waLink, waProduto, waIcon, plural, famPlural, tema, aplicarTema,
-    bottleSVG, media, mediaAttrs, card, heart, selected, syncFavs, abrirSelecao, buscar, initShell, revelar
+    bottleSVG, media, mediaAttrs, card, heart, selected, syncFavs, abrirSelecao, buscar, initShell, revelar, atraso
   };
 })();
