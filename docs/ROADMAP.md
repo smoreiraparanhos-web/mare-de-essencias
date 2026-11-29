@@ -93,3 +93,15 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Confirmado com a loja: Botica 214 Verano en Firenze é a versão masculina (fougère aromático, Eau de Parfum).
 - A confirmar com a loja:
   - horário de atendimento, se quiser mostrar.
+
+## Edição 12: limpeza do CSS e interações mais precisas
+- `css/loja.css` passou de 1041 para cerca de 825 linhas: saíram 72 classes que não existiam mais no HTML/JS (restos do carrossel, dos arcos, da borrifada e do cartão 3D das edições 4 a 8) e as animações sem uso. Conferido por comparação de capturas antes e depois.
+- Tokens de movimento em `:root`: curva de saída forte (`--ease`), curva de deslocamento (`--ease-in-out`), duração de toque (`--t-press`) e de troca de cor (`--t-ui`). Fim do `transition: all`.
+- Tudo que se pressiona encolhe um pouco no toque (botões, abas, corações, chips do catálogo).
+- Hover que levanta cartões só vale para mouse (`hover: hover` e `pointer: fine`); no celular o cartão não fica "grudado" levantado depois do toque.
+- Corrigido: o hover dos cartões de família, coleção e Top 5 nunca funcionava, porque a entrada ao rolar (`.reveal.visible`) anulava o `transform`. A entrada agora usa a propriedade `translate`.
+- Abas da home com indicador que desliza até a aba escolhida, na cor de cada coleção. Troca de aba mais curta (grade inteira em cerca de 0,4 s, antes cerca de 1 s).
+- Seletor de maré: o líquido acompanha o controle (0,35 s em vez de 1 s de atraso).
+- Diálogos (seleção e busca) entram e saem com transição; a saída é mais rápida que a entrada.
+- Títulos com quebra equilibrada (`text-wrap: balance`) e parágrafos sem palavra sozinha na última linha (`text-wrap: pretty`).
+- Movimento reduzido: tira deslocamentos e mantém esmaecimentos.

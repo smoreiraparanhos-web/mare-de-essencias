@@ -55,12 +55,26 @@
 
   /* ---------- Coleções em abas (cada coleção com seu tema) ---------- */
   const tabs = $$('[data-tab]'), panel = $('#tab-panel'), section = $('#colecoes'), verTodos = $('#open-catalog');
+  const tabList = tabs[0].parentElement;
+
+  /* Indicador que desliza até a aba ativa. A posição vai em variáveis CSS (--ix, --iw)
+     e o CSS anima com transform; sem animação na primeira pintura e ao redimensionar. */
+  function moverIndicador(animar = true) {
+    const alvo = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+    tabList.classList.toggle('no-anim', !animar);
+    tabList.style.setProperty('--ix', `${alvo.offsetLeft}px`);
+    tabList.style.setProperty('--iw', `${alvo.offsetWidth}px`);
+    tabList.classList.add('has-indicator');
+  }
+
   function showTab(cat, focus = false) {
+    const primeira = !tabList.classList.contains('has-indicator');
     tabs.forEach((t) => {
       const on = t.dataset.tab === cat;
       t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
       if (on) { panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); }
     });
+    moverIndicador(!primeira);
     M.aplicarTema(section, cat);
     const list = M.produtos.filter((p) => p.cat === cat).sort(M.comFotoPrimeiro).slice(0, 8);
     panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
@@ -81,6 +95,13 @@
     });
   });
   showTab('Masculino');
+  /* As larguras das abas mudam quando a fonte carrega e quando a tela muda de tamanho. */
+  if (document.fonts) document.fonts.ready.then(() => moverIndicador(false));
+  let resizeRaf = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => moverIndicador(false));
+  });
 
   /* ---------- Seletor de maré ---------- */
   const tide = $('#mare'), range = $('#tide-range');
