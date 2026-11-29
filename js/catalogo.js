@@ -96,6 +96,8 @@
     else if (st.sort === 'marca') res.sort((a, b) => a.marca.localeCompare(b.marca, 'pt') || a.nome.localeCompare(b.nome, 'pt'));
     else res.sort(M.comFotoPrimeiro);
     $('#result-count').textContent = `${res.length} perfume${res.length === 1 ? '' : 's'}`;
+    /* Botão do painel de filtros (celular) diz o que vai mostrar */
+    $('#apply-filters').textContent = res.length ? `Ver ${res.length} perfume${res.length === 1 ? '' : 's'}` : 'Nenhum perfume com esses filtros';
 
     $('.shop').classList.toggle('is-empty', !daColecao().length);
     const grid = $('#products');

@@ -58,7 +58,7 @@
   ].filter(([, v]) => v);
 
   pdp.innerHTML = `
-    <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><a href="${catLink}">${M.plural[p.cat]}</a><span aria-hidden="true">›</span><span aria-current="page">${p.nome}</span></nav>
+    <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><a href="catalogo.html">Perfumes</a><span aria-hidden="true">›</span><a href="${catLink}">${M.plural[p.cat]}</a><span aria-hidden="true">›</span><span aria-current="page">${p.nome}</span></nav>
     <div class="pdp-grid">
       <div class="pdp-gallery">
         <div class="pdp-photo${M.mediaAttrs(p)}">${M.media(p, true)}<span class="chip">${p.familia}</span></div>
