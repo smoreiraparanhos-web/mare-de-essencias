@@ -65,7 +65,7 @@
     el.innerHTML = valores.map((v) => {
       const n = contar(v);
       const id = `f-${chave}-${v.replace(/\W+/g, '-')}`;
-      return `<label class="opt${n ? '' : ' is-empty'}" for="${id}"><input type="checkbox" id="${id}" data-f="${chave}" value="${M.esc(v)}" ${st[chave].has(v) ? 'checked' : ''}><span>${rotulo(v)}</span><small>${n}</small></label>`;
+      return `<label class="opt${n ? '' : ' is-empty'}" for="${id}"><input type="checkbox" id="${id}" data-f="${chave}" value="${M.esc(v)}" ${st[chave].has(v) ? 'checked' : (n ? '' : 'disabled')}><span>${rotulo(v)}</span><small>${n}</small></label>`;
     }).join('');
   }
 

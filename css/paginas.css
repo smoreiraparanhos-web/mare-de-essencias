@@ -156,7 +156,7 @@
   .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .results-bar { gap: 10px; }
   .res-search { order: 3; flex-basis: 100%; }
-  .sort span { display: none; }
+  .sort span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* some da tela, segue lida como rótulo */
   .result-count { order: 4; }
   .pdp-attrs { grid-template-columns: 1fr 1fr; }
   .pdp-pyramid li { grid-template-columns: 1fr; gap: 4px; }
