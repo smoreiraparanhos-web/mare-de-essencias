@@ -105,3 +105,14 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Diálogos (seleção e busca) entram e saem com transição; a saída é mais rápida que a entrada.
 - Títulos com quebra equilibrada (`text-wrap: balance`) e parágrafos sem palavra sozinha na última linha (`text-wrap: pretty`).
 - Movimento reduzido: tira deslocamentos e mantém esmaecimentos.
+
+## Edição 13: acabamento com todas as skills de design
+- Coreografia: troca de aba sem escalonamento (ação repetida); escalonamentos com passos decrescentes (`M.atraso`); entrada do banner em onda com a foto parada (não atrasa o LCP).
+- Sistema de design: tokens com nomes verdadeiros (`--brass`, `--bronze`, `--navy`, `--sand`), escala de raios, 56 definições repetidas fundidas, `docs/DESIGN-SYSTEM.md`. Conferido por capturas e por estilos de hover idênticos em 24 componentes.
+- Celular: todo hover só com mouse, toque imediato, áreas seguras (notch e barra de gestos), busca e ordenação com 16px (iOS não amplia), painel de filtros com curva de gaveta.
+- Acessibilidade (WCAG 2.1 AA, axe-core sem violações): dourado como texto em dois tons calculados (`--gold-display` 3:1, `--gold-text` 4,5:1), marcos, rótulo da ordenação no celular, filtro com 0 resultados desabilitado de verdade, áreas de toque de 44px. Teclado, foco e zoom de 200% conferidos.
+- Pior caso (`tests/pior-caso.js`, `tests/quebrar.js`): cabeçalho cabia mal em 320px, botão de fechar da busca sumia, seleção longa escondia o envio, ficha sem descrição repetia o resumo. Corrigidos.
+- Textos: mesma trilha no catálogo e na ficha, "Mais amados" na busca e na home, Top 5 mostra "Guardado", filtros dizem quantos perfumes vão mostrar.
+- Materiais: cabeçalho de vidro, borda de luz nos painéis, texto sobre vidro em Jost 400, `prefers-reduced-transparency` e `prefers-contrast`.
+- Crítica final: fundo da maré dessaturado (era a única imagem fora da paleta); chamada final com uma ação só.
+- Pendente: testar em iPhone e Android reais (toque, áreas seguras, teclado virtual); leitor de tela real (VoiceOver, TalkBack).

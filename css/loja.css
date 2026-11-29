@@ -888,3 +888,7 @@ h1 em, h2 em { color: var(--gold-display); }
   .ed-panel, .story-copy, .fam-card-body, .ed-frame { border-color: rgba(255, 255, 255, .55); background: rgba(10, 11, 14, .9); }
   .product, .top-card, .tabs { outline: 1px solid var(--ink); }
 }
+/* Fundo da maré: a única imagem com coral e azul saturados; dessaturada para conversar com grafite, areia e dourado */
+.tide .ed-bg { filter: saturate(.6); }
+/* Bolhas do frasco desligadas desde a edição 9 (menos movimento) */
+.tg-bubble { display: none; }
