@@ -201,7 +201,7 @@ h1 em, h2 em { font-style: italic; color: var(--bronze); }
 .pick { display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: var(--r-pill); border: 1px solid var(--line); background: rgba(255, 255, 255, .8); text-align: left; transition: border-color var(--t-ui) ease, transform var(--t-press) var(--ease); }
 .pick[aria-pressed="true"] { border-color: var(--bronze); background: #fff; box-shadow: inset 0 0 0 1px var(--bronze); }
 .pick b, .selected-item b, .quick-item b { display: block; font: 400 15px/1.2 var(--display); }
-.pick small, .selected-item small, .quick-item small { font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+.pick small, .selected-item small, .quick-item small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.45; color: var(--muted); letter-spacing: .06em; }
 
 .tide-swap .tide-name, .tide-swap .tide-text, .tide-swap .tide-picks { animation: swap .3s var(--ease) both; }
 .tide-swap .tide-text { animation-delay: .03s; } .tide-swap .tide-picks { animation-delay: .06s; }
@@ -320,7 +320,7 @@ dialog h2 { font-size: 42px; }
 .note { font-size: 13px; color: var(--muted); padding: 14px 18px; border-radius: var(--r-lg); background: var(--pearl); }
 .search-dialog { width: min(640px, calc(100% - 32px)); margin-top: 12vh; padding: 24px; }
 .search-form { display: flex; gap: 8px; align-items: center; }
-.search-form input { flex: 1; padding: 16px 22px; border-radius: var(--r-pill); border: 1px solid var(--line); background: #fff; font-size: 17px; }
+.search-form input { flex: 1; min-width: 0; padding: 16px 22px; border-radius: var(--r-pill); border: 1px solid var(--line); background: #fff; font-size: 17px; }
 .quick-results { display: grid; gap: 6px; margin-top: 18px; }
 .quick-results .eyebrow { margin: 4px 0 8px 6px; }
 .quick-item { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border: 0; border-radius: var(--r-lg); background: transparent; text-align: left; transition: background .25s; color: inherit; }
@@ -846,3 +846,22 @@ h1 em, h2 em { color: var(--gold-display); }
 /* Área de toque de 44px sem mudar o desenho do botão */
 .mini-btn { position: relative; }
 .fav::before, .mini-btn::before { content: ''; position: absolute; inset: -4px; }
+
+/* ================================================================
+   Dados reais longos (testado com tests/pior-caso.js)
+   ================================================================ */
+/* Busca: o botão de fechar já limpa e sai; o "x" nativo do campo duplicaria a ação */
+.search-form input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+/* Seleção: o nome tem prioridade de espaço; "Remover" fica compacto */
+.selected-item > a { min-width: 0; overflow-wrap: anywhere; }
+.selected-item .link-btn { letter-spacing: .08em; }
+/* Com muitos perfumes guardados, o envio fica sempre à vista no rodapé do diálogo */
+#send-selection { position: sticky; bottom: 0; box-shadow: 0 -12px 24px -8px var(--cream); }
+/* 320px (iPhone SE e Androids pequenos): logo, menu e dois ícones cabem sem empurrar a sacola para fora */
+@media (max-width: 380px) {
+  .header { gap: 6px; }
+  .logo { gap: 0; }
+  .logo-mark { display: none; }
+  .logo-name { font-size: 17px; }
+  .icon-btn { width: 40px; height: 40px; }
+}
