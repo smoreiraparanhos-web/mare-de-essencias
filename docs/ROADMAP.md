@@ -93,3 +93,26 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Confirmado com a loja: Botica 214 Verano en Firenze é a versão masculina (fougère aromático, Eau de Parfum).
 - A confirmar com a loja:
   - horário de atendimento, se quiser mostrar.
+
+## Edição 12: limpeza do CSS e interações mais precisas
+- `css/loja.css` passou de 1041 para cerca de 825 linhas: saíram 72 classes que não existiam mais no HTML/JS (restos do carrossel, dos arcos, da borrifada e do cartão 3D das edições 4 a 8) e as animações sem uso. Conferido por comparação de capturas antes e depois.
+- Tokens de movimento em `:root`: curva de saída forte (`--ease`), curva de deslocamento (`--ease-in-out`), duração de toque (`--t-press`) e de troca de cor (`--t-ui`). Fim do `transition: all`.
+- Tudo que se pressiona encolhe um pouco no toque (botões, abas, corações, chips do catálogo).
+- Hover que levanta cartões só vale para mouse (`hover: hover` e `pointer: fine`); no celular o cartão não fica "grudado" levantado depois do toque.
+- Corrigido: o hover dos cartões de família, coleção e Top 5 nunca funcionava, porque a entrada ao rolar (`.reveal.visible`) anulava o `transform`. A entrada agora usa a propriedade `translate`.
+- Abas da home com indicador que desliza até a aba escolhida, na cor de cada coleção. Troca de aba mais curta (grade inteira em cerca de 0,4 s, antes cerca de 1 s).
+- Seletor de maré: o líquido acompanha o controle (0,35 s em vez de 1 s de atraso).
+- Diálogos (seleção e busca) entram e saem com transição; a saída é mais rápida que a entrada.
+- Títulos com quebra equilibrada (`text-wrap: balance`) e parágrafos sem palavra sozinha na última linha (`text-wrap: pretty`).
+- Movimento reduzido: tira deslocamentos e mantém esmaecimentos.
+
+## Edição 13: acabamento com todas as skills de design
+- Coreografia: troca de aba sem escalonamento (ação repetida); escalonamentos com passos decrescentes (`M.atraso`); entrada do banner em onda com a foto parada (não atrasa o LCP).
+- Sistema de design: tokens com nomes verdadeiros (`--brass`, `--bronze`, `--navy`, `--sand`), escala de raios, 56 definições repetidas fundidas, `docs/DESIGN-SYSTEM.md`. Conferido por capturas e por estilos de hover idênticos em 24 componentes.
+- Celular: todo hover só com mouse, toque imediato, áreas seguras (notch e barra de gestos), busca e ordenação com 16px (iOS não amplia), painel de filtros com curva de gaveta.
+- Acessibilidade (WCAG 2.1 AA, axe-core sem violações): dourado como texto em dois tons calculados (`--gold-display` 3:1, `--gold-text` 4,5:1), marcos, rótulo da ordenação no celular, filtro com 0 resultados desabilitado de verdade, áreas de toque de 44px. Teclado, foco e zoom de 200% conferidos.
+- Pior caso (`tests/pior-caso.js`, `tests/quebrar.js`): cabeçalho cabia mal em 320px, botão de fechar da busca sumia, seleção longa escondia o envio, ficha sem descrição repetia o resumo. Corrigidos.
+- Textos: mesma trilha no catálogo e na ficha, "Mais amados" na busca e na home, Top 5 mostra "Guardado", filtros dizem quantos perfumes vão mostrar.
+- Materiais: cabeçalho de vidro, borda de luz nos painéis, texto sobre vidro em Jost 400, `prefers-reduced-transparency` e `prefers-contrast`.
+- Crítica final: fundo da maré dessaturado (era a única imagem fora da paleta); chamada final com uma ação só.
+- Pendente: testar em iPhone e Android reais (toque, áreas seguras, teclado virtual); leitor de tela real (VoiceOver, TalkBack).

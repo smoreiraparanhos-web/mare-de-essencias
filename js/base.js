@@ -106,6 +106,7 @@
       const id = Number(b.dataset.fav), on = selected.has(id), p = byId(id);
       b.setAttribute('aria-pressed', on);
       if (b.dataset.label === 'texto') b.querySelector('span').textContent = on ? 'Na seleção' : 'Guardar na seleção';
+      else if (b.dataset.label === 'curto') b.querySelector('span').textContent = on ? 'Guardado' : 'Guardar';
       else if (!b.classList.contains('pick')) b.setAttribute('aria-label', `${on ? 'Tirar' : 'Guardar'} ${p.nome} ${on ? 'da' : 'na'} seleção`);
     });
     $$('.bag-count').forEach((c) => { c.textContent = selected.size; });
@@ -173,7 +174,7 @@
       const render = () => {
         const q = qs.value.trim();
         const list = q ? buscar(q).slice(0, 6) : D.maisAmados.slice(0, 4).map(byId);
-        qr.innerHTML = (q ? '' : '<span class="eyebrow">Mais procurados</span>') + (list.length
+        qr.innerHTML = (q ? '' : '<span class="eyebrow">Mais amados</span>') + (list.length
           ? list.map((p) => `<a class="quick-item" href="${linkProduto(p)}"><span class="sel-thumb${mediaAttrs(p)}">${media(p)}</span><span><b>${p.nome}</b><small>${p.marca} · ${plural[p.cat]} · ${famPlural[p.familia]}</small></span></a>`).join('')
             + (q ? `<a class="quick-all" href="catalogo.html?q=${encodeURIComponent(q)}">Ver todos os resultados para “${esc(q)}” →</a>` : '')
           : '<p class="empty">Nada encontrado. Tente o nome, a marca ou uma nota, como “baunilha”.</p>');
@@ -212,6 +213,10 @@
   }
 
   /* ---------- Entradas suaves ---------- */
+  /* Atraso do escalonamento: passos que diminuem (60, 45, 30, 20, 15 ms) leem como onda;
+     passos iguais leem como metrônomo. Do 6º item em diante, todos chegam juntos. */
+  const PASSOS = [0, 60, 105, 135, 155, 170];
+  const atraso = (i) => `${PASSOS[Math.min(i, PASSOS.length - 1)]}ms`;
   function revelar() {
     const els = $$('.reveal:not(.visible)');
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('visible')); return; }
@@ -224,6 +229,6 @@
   window.Mare = {
     ...D, $, $$, reduceMotion, byId, comFotoPrimeiro, linkProduto, esc, mix,
     WHATS_TXT, waLink, waProduto, waIcon, plural, famPlural, tema, aplicarTema,
-    bottleSVG, media, mediaAttrs, card, heart, selected, syncFavs, abrirSelecao, buscar, initShell, revelar
+    bottleSVG, media, mediaAttrs, card, heart, selected, syncFavs, abrirSelecao, buscar, initShell, revelar, atraso
   };
 })();

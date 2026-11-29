@@ -58,7 +58,7 @@
   ].filter(([, v]) => v);
 
   pdp.innerHTML = `
-    <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><a href="${catLink}">${M.plural[p.cat]}</a><span aria-hidden="true">›</span><span aria-current="page">${p.nome}</span></nav>
+    <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><a href="catalogo.html">Perfumes</a><span aria-hidden="true">›</span><a href="${catLink}">${M.plural[p.cat]}</a><span aria-hidden="true">›</span><span aria-current="page">${p.nome}</span></nav>
     <div class="pdp-grid">
       <div class="pdp-gallery">
         <div class="pdp-photo${M.mediaAttrs(p)}">${M.media(p, true)}<span class="chip">${p.familia}</span></div>
@@ -84,7 +84,7 @@
 
       <div class="pdp-details">
         <dl class="pdp-attrs">${attrs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-        <details open><summary>Sobre o perfume</summary><div class="acc">${(p.desc || [resumo]).map((t) => `<p>${t}</p>`).join('')}</div></details>
+        ${p.desc ? `<details open><summary>Sobre o perfume</summary><div class="acc">${p.desc.map((t) => `<p>${t}</p>`).join('')}</div></details>` : '' /* sem descrição: o resumo do topo já diz tudo, não repetir */}
         <details open><summary>Pirâmide olfativa</summary><div class="acc">${piramide}</div></details>
         <details><summary>Como usar</summary><div class="acc">
           <p>Aplique nos pontos de pulsação, como pescoço, pulsos e atrás das orelhas, a cerca de 15 cm da pele. Não esfregue os pulsos: isso acelera a evaporação das notas de saída.</p>

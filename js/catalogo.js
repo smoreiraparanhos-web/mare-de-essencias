@@ -65,7 +65,7 @@
     el.innerHTML = valores.map((v) => {
       const n = contar(v);
       const id = `f-${chave}-${v.replace(/\W+/g, '-')}`;
-      return `<label class="opt${n ? '' : ' is-empty'}" for="${id}"><input type="checkbox" id="${id}" data-f="${chave}" value="${M.esc(v)}" ${st[chave].has(v) ? 'checked' : ''}><span>${rotulo(v)}</span><small>${n}</small></label>`;
+      return `<label class="opt${n ? '' : ' is-empty'}" for="${id}"><input type="checkbox" id="${id}" data-f="${chave}" value="${M.esc(v)}" ${st[chave].has(v) ? 'checked' : (n ? '' : 'disabled')}><span>${rotulo(v)}</span><small>${n}</small></label>`;
     }).join('');
   }
 
@@ -96,6 +96,8 @@
     else if (st.sort === 'marca') res.sort((a, b) => a.marca.localeCompare(b.marca, 'pt') || a.nome.localeCompare(b.nome, 'pt'));
     else res.sort(M.comFotoPrimeiro);
     $('#result-count').textContent = `${res.length} perfume${res.length === 1 ? '' : 's'}`;
+    /* Botão do painel de filtros (celular) diz o que vai mostrar */
+    $('#apply-filters').textContent = res.length ? `Ver ${res.length} perfume${res.length === 1 ? '' : 's'}` : 'Nenhum perfume com esses filtros';
 
     $('.shop').classList.toggle('is-empty', !daColecao().length);
     const grid = $('#products');

@@ -23,12 +23,12 @@
     'Árabe': 'Intensos, doces e duradouros', Nicho: 'Criações raras e autorais', Teen: 'Leves e divertidos'
   };
   const destaqueCol = { Masculino: 51, Feminino: 1, Unissex: 26, 'Árabe': 20, Nicho: 10 };
-  $('#col-tiles').innerHTML = M.colecoes.map((cat) => {
+  $('#col-tiles').innerHTML = M.colecoes.map((cat, i) => {
     const n = M.produtos.filter((p) => p.cat === cat).length;
     const p = byId(destaqueCol[cat]);
     const arte = p ? `<span class="col-art${M.mediaAttrs(p)}">${M.media(p)}</span>`
       : '<span class="col-art col-art-teen" aria-hidden="true"><i></i><i></i><i></i></span>';
-    return `<a class="col-tile reveal ${M.tema(cat)}" href="catalogo.html?cat=${encodeURIComponent(cat)}">
+    return `<a class="col-tile reveal ${M.tema(cat)}" style="--d:${M.atraso(i)}" href="catalogo.html?cat=${encodeURIComponent(cat)}">
       <span class="col-copy"><span class="col-kicker">${n ? `${n} perfume${n === 1 ? '' : 's'}` : 'Em breve'}</span>
       <span class="col-name">${M.plural[cat]}</span><span class="col-desc">${chamadas[cat]}</span></span>${arte}</a>`;
   }).join('');
@@ -43,24 +43,38 @@
   /* ---------- Top 5 ---------- */
   $('#top-grid').innerHTML = M.top5.map((id, i) => {
     const p = byId(id);
-    return `<li class="top-card reveal" style="--d:${i * 0.07}s">
+    return `<li class="top-card reveal" style="--d:${M.atraso(i)}">
       <span class="top-num" aria-hidden="true">${i + 1}</span>
       <a class="top-media${M.mediaAttrs(p)}" href="${M.linkProduto(p)}" tabindex="-1" aria-hidden="true">${M.media(p)}</a>
       <span class="brand">${p.marca}</span>
       <h3><a href="${M.linkProduto(p)}">${p.nome}</a></h3>
       <span class="top-sub">${p.sub || p.familia}</span>
-      <button class="link-btn" data-fav="${p.id}" aria-pressed="${M.selected.has(p.id)}" aria-label="Guardar ${M.esc(p.nome)} na seleção">${M.heart} Guardar</button>
+      <button class="link-btn" data-fav="${p.id}" data-label="curto" aria-pressed="${M.selected.has(p.id)}">${M.heart} <span>${M.selected.has(p.id) ? 'Guardado' : 'Guardar'}</span><span class="sr-only"> ${M.esc(p.nome)} na seleção</span></button>
     </li>`;
   }).join('');
 
   /* ---------- Coleções em abas (cada coleção com seu tema) ---------- */
   const tabs = $$('[data-tab]'), panel = $('#tab-panel'), section = $('#colecoes'), verTodos = $('#open-catalog');
+  const tabList = tabs[0].parentElement;
+
+  /* Indicador que desliza até a aba ativa. A posição vai em variáveis CSS (--ix, --iw)
+     e o CSS anima com transform; sem animação na primeira pintura e ao redimensionar. */
+  function moverIndicador(animar = true) {
+    const alvo = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+    tabList.classList.toggle('no-anim', !animar);
+    tabList.style.setProperty('--ix', `${alvo.offsetLeft}px`);
+    tabList.style.setProperty('--iw', `${alvo.offsetWidth}px`);
+    tabList.classList.add('has-indicator');
+  }
+
   function showTab(cat, focus = false) {
+    const primeira = !tabList.classList.contains('has-indicator');
     tabs.forEach((t) => {
       const on = t.dataset.tab === cat;
       t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
       if (on) { panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); }
     });
+    moverIndicador(!primeira);
     M.aplicarTema(section, cat);
     const list = M.produtos.filter((p) => p.cat === cat).sort(M.comFotoPrimeiro).slice(0, 8);
     panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
@@ -81,6 +95,13 @@
     });
   });
   showTab('Masculino');
+  /* As larguras das abas mudam quando a fonte carrega e quando a tela muda de tamanho. */
+  if (document.fonts) document.fonts.ready.then(() => moverIndicador(false));
+  let resizeRaf = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => moverIndicador(false));
+  });
 
   /* ---------- Seletor de maré ---------- */
   const tide = $('#mare'), range = $('#tide-range');
