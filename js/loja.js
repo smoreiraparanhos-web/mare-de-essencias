@@ -1,7 +1,7 @@
 /*
  * Maré de Essências: página inicial.
  * Vitrines (mais amados, Top 5, coleções em abas), seletor de maré e pirâmide olfativa.
- * Dados em js/produtos.js; cartões, seleção e WhatsApp em js/base.js.
+ * Dados em js/produtos.js; cartões, sacola e WhatsApp em js/base.js.
  */
 (() => {
   'use strict';
@@ -49,7 +49,8 @@
       <span class="brand">${p.marca}</span>
       <h3><a href="${M.linkProduto(p)}">${p.nome}</a></h3>
       <span class="top-sub">${p.sub || p.familia}</span>
-      <button class="link-btn" data-fav="${p.id}" data-label="curto" aria-pressed="${M.selected.has(p.id)}">${M.heart} <span>${M.selected.has(p.id) ? 'Guardado' : 'Guardar'}</span><span class="sr-only"> ${M.esc(p.nome)} na seleção</span></button>
+      <span class="top-price">${M.precoTexto(p)}</span>
+      <button class="link-btn" data-fav="${p.id}" data-label="curto" aria-pressed="${M.sacola.has(p.id)}">${M.heart} <span>${M.sacola.has(p.id) ? 'Na sacola' : 'Pôr na sacola'}</span><span class="sr-only"> ${M.esc(p.nome)}</span></button>
     </li>`;
   }).join('');
 
