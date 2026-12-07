@@ -197,3 +197,13 @@ body.no-scroll { overflow: hidden; }
 @media (pointer: coarse) {
   .res-search input, .sort select { font-size: 16px; }
 }
+
+/* Quando usar (ocasiões com as notas de cada momento) */
+.pdp-when { padding: 8px 0 22px; border-bottom: 1px solid var(--line); }
+.pdp-when h2 { font: 400 22px var(--display); margin: 14px 0 14px; }
+.pdp-when ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.pdp-when li { padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, .7); border: 1px solid var(--line); }
+.pdp-when p { margin: 8px 0 0; color: var(--muted); line-height: 1.6; font-size: 15px; }
+.when-tag { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); text-decoration: none; }
+.when-tag:hover { text-decoration: underline; }
+@media (max-width: 640px) { .pdp-when ul { grid-template-columns: 1fr; } }

@@ -30,6 +30,7 @@ const ctx = { window: {} };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/produtos.js'), 'utf8'), ctx, { filename: 'produtos.js' });
 const PRODUTOS = ctx.window.MareDados.produtos;
+const OCASIOES = ctx.window.MareDados.ocasioes;
 
 /* ---------- utilitários ---------- */
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -107,8 +108,10 @@ function paginaPerfume(p) {
       <p class="brand">${esc(p.marca)}</p>
       <h1>${esc(p.nome)}</h1>
       ${(p.desc || [resumo]).map((d) => `<p>${esc(d)}</p>`).join('\n      ')}
+      ${p.piramide ? `<p>Saída: ${esc(p.piramide[0].replace(/ · /g, ', '))}. Coração: ${esc(p.piramide[1].replace(/ · /g, ', '))}. Fundo: ${esc(p.piramide[2].replace(/ · /g, ', '))}.</p>` : p.principais ? `<p>Notas principais: ${esc(p.principais.replace(/ · /g, ', '))}.</p>` : ''}
+      ${p.ocasioes && p.ocasioes.length ? `<p>Quando usar: ${OCASIOES.filter((o) => p.ocasioes.includes(o.id)).map((o) => o.nome).join(', ')}.</p>` : ''}
       <p class="pdp-pre-price"><b>${p.preco ? reais(p.preco) : 'Preço sob consulta'}</b></p>
-      <p>Para comprar, fale com a gente pelo WhatsApp: ${WHATS_TXT}.</p>
+      <p>Pedidos pela sacola do site, finalizados no WhatsApp: ${WHATS_TXT}.</p>
     </div>`;
   s = s.replace(/<noscript><p class="empty">[^<]*<\/p><\/noscript>/, pre);
   return s;

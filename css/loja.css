@@ -919,3 +919,23 @@ h1 em, h2 em { color: var(--gold-display); }
 .tide .ed-bg { filter: saturate(.6); }
 /* Bolhas do frasco desligadas desde a edição 9 (menos movimento) */
 .tg-bubble { display: none; }
+
+/* ---------- Para cada ocasião ---------- */
+.occasions { background: var(--sand, #efe7da); }
+.oc-tabs { margin-bottom: 34px; }
+.oc-panel { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: clamp(24px, 3vw, 44px); max-width: 1320px; margin: auto; align-items: start; }
+.oc-copy { position: sticky; top: 110px; padding: 30px 28px; border-radius: var(--r-lg); background: #17191d; color: #efe9df; }
+.oc-copy h3 { font: italic 400 clamp(32px, 3vw, 42px)/1.05 var(--display); color: var(--gold-soft, #d9bd86); margin: 0 0 14px; }
+.oc-copy p { color: #c9c3b8; margin: 0 0 18px; line-height: 1.65; }
+.oc-notes { display: grid; gap: 6px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .12); border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.oc-notes span { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #a39a8b; }
+.oc-notes b { font-weight: 400; color: #efe9df; }
+.oc-copy .btn { margin-top: 6px; color: #efe9df; border-color: rgba(255, 255, 255, .4); }
+.oc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.price { white-space: nowrap; }
+@media (max-width: 1100px) { .oc-grid { grid-template-columns: repeat(2, 1fr); } .oc-grid > :nth-child(3) { display: none; } }
+@media (max-width: 760px) {
+  .oc-panel { grid-template-columns: 1fr; }
+  .oc-copy { position: static; padding: 24px 20px; }
+  .oc-grid { gap: 12px; }
+}

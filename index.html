@@ -24,10 +24,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="css/loja.css?v=25">
-<script src="js/produtos.js?v=25" defer></script>
-<script src="js/base.js?v=25" defer></script>
-<script src="js/loja.js?v=25" defer></script>
+<link rel="stylesheet" href="css/loja.css?v=26">
+<script src="js/produtos.js?v=26" defer></script>
+<script src="js/base.js?v=26" defer></script>
+<script src="js/loja.js?v=26" defer></script>
 </head>
 <body>
 <a class="skip" href="#principal">Ir ao conteúdo</a>
@@ -173,34 +173,22 @@
     <ol class="top-grid" id="top-grid"></ol>
   </section>
 
-  <!-- Momento interativo -->
-  <section class="tide editorial-light" id="mare" aria-labelledby="tide-title">
-    <div class="ed-bg" aria-hidden="true" style="--bg:url(../assets/fundos/plano-japa.webp)"></div><div class="ed-shade shade-tide" aria-hidden="true"></div>
-    <div class="tide-bg" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="tide-copy reveal">
-      <span class="eyebrow">Um gesto, uma maré</span>
-      <h2 id="tide-title">Qual maré<br><em>combina com você?</em></h2>
-      <p class="tide-intro">Arraste a maré e veja o frasco mudar de cor. Cada nível é uma família de perfumes.</p>
-      <div class="tide-control">
-        <label for="tide-range">Do mais leve ao mais intenso</label>
-        <input id="tide-range" type="range" min="0" max="100" step="1" value="40" aria-valuetext="Jardim, família Floral">
-        <div class="tide-ends" aria-hidden="true"><span>Leve</span><span>Intenso</span></div>
+  <!-- Para cada ocasião -->
+  <section class="section occasions" id="ocasioes" aria-labelledby="oc-title">
+    <header class="section-head reveal">
+      <span class="eyebrow">Para cada ocasião</span>
+      <h2 id="oc-title">O perfume certo <em>para cada momento</em></h2>
+      <p>Escolha o momento e veja o que combina, com as notas que fazem a diferença.</p>
+    </header>
+    <div class="tabs oc-tabs" role="tablist" aria-label="Ocasiões" id="oc-tabs"></div>
+    <div class="oc-panel" id="oc-panel" role="tabpanel">
+      <div class="oc-copy">
+        <h3 id="oc-name"></h3>
+        <p id="oc-text"></p>
+        <p class="oc-notes"><span>Notas que funcionam</span><b id="oc-notes"></b></p>
+        <a class="btn btn-outline" id="oc-go" href="catalogo.html">Ver todos</a>
       </div>
-      <div class="tide-result" aria-live="polite">
-        <div class="tide-name">Jardim</div>
-        <p class="tide-text">Jasmim, flor de laranjeira e rosa. Delicadeza que fica por perto.</p>
-        <div class="tide-picks" id="tide-picks"></div>
-        <a class="btn" href="catalogo.html?familia=Floral" id="tide-go">Ver todos os florais</a>
-      </div>
-    </div>
-    <div class="tide-glass" aria-hidden="true">
-      <div class="tg-cap"></div><div class="tg-neck"></div>
-      <div class="tg-body">
-        <div class="tide-fill"><svg class="tide-wave" viewBox="0 0 400 16" preserveAspectRatio="none"><path d="M0 8 Q 25 0 50 8 T 100 8 T 150 8 T 200 8 T 250 8 T 300 8 T 350 8 T 400 8 T 450 8 T 500 8 T 550 8 T 600 8 V16 H0 Z"/></svg></div>
-        <span class="tg-bubble" style="--x:30%;--dl:0s"></span><span class="tg-bubble" style="--x:62%;--dl:-1.6s"></span><span class="tg-bubble" style="--x:46%;--dl:-3s"></span>
-        <div class="tg-label">Maré<small>ESSÊNCIAS</small></div>
-        <span class="tg-shine"></span>
-      </div>
+      <div class="oc-grid" id="oc-grid"></div>
     </div>
   </section>
 
@@ -329,7 +317,7 @@
     </div>
     <div class="footer-col">
       <h3>Descubra</h3>
-      <a href="index.html#mare">Qual maré é você</a>
+      <a href="index.html#ocasioes">Para cada ocasião</a>
       <a href="index.html#guia">Como escolher</a>
       <a href="catalogo.html">Todos os perfumes</a>
       <a href="como-comprar.html">Como comprar</a>

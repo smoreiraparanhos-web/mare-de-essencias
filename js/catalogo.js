@@ -19,6 +19,16 @@
     Teen: { eyebrow: 'Coleção teen', titulo: 'Perfumes <em>teen</em>', intro: 'Leves, alegres e na medida certa para quem está começando a descobrir perfumes.' }
   };
 
+  const tituloOcasiao = { dia: 'o dia a dia', trabalho: 'o trabalho', calor: 'dias quentes', encontro: 'um encontro', noite: 'a noite', frio: 'dias frios' };
+  const introOcasiao = {
+    dia: 'Perfumes leves e versáteis, fáceis de usar da manhã ao fim da tarde.',
+    trabalho: 'Presença discreta e elegante, que não incomoda quem está por perto.',
+    calor: 'Cítricos, aquáticos e frescos que funcionam bem nos dias quentes.',
+    encontro: 'Perfumes que se sentem de perto, no abraço.',
+    noite: 'Mais intensos e marcantes, para jantares, festas e eventos.',
+    frio: 'Âmbar, baunilha, especiarias e madeiras, que ganham corpo no frio.'
+  };
+
   /* Estado vindo do endereço */
   const params = new URLSearchParams(location.search);
   const lista = (k) => (params.get(k) || '').split(',').filter(Boolean);
@@ -29,12 +39,10 @@
     q: params.get('q') || '', sort: params.get('ordem') || 'destaques'
   };
 
-  /* Ocasiões simplificadas a partir do texto da ficha */
-  const ocasioes = ['Dia a dia', 'Trabalho', 'Noite', 'Calor', 'Frio'];
-  const temOcasiao = (p, o) => {
-    const t = (p.ocasiao || '').toLowerCase();
-    return { 'Dia a dia': /dia a dia|dia,|^dia/.test(t), Trabalho: /trabalho|reuni/.test(t), Noite: /noite|festa|encontro|jantar/.test(t), Calor: /calor|verão|esporte/.test(t), Frio: /frio/.test(t) }[o];
-  };
+  /* Ocasiões: calculadas em js/produtos.js (p.ocasioes) e guardadas no endereço pelo id (ex.: ?ocasiao=noite). */
+  const ocasioes = M.ocasioes.map((o) => o.id);
+  const nomeOcasiao = (id) => (M.ocasiaoPorId[id] || {}).nome || id;
+  const temOcasiao = (p, o) => (p.ocasioes || []).includes(o);
   const concGrupo = (p) => {
     const c = (p.conc || '').toLowerCase();
     if (!c) return '';
@@ -65,14 +73,18 @@
     el.innerHTML = valores.map((v) => {
       const n = contar(v);
       const id = `f-${chave}-${v.replace(/\W+/g, '-')}`;
-      return `<label class="opt${n ? '' : ' is-empty'}" for="${id}"><input type="checkbox" id="${id}" data-f="${chave}" value="${M.esc(v)}" ${st[chave].has(v) ? 'checked' : (n ? '' : 'disabled')}><span>${rotulo(v)}</span><small>${n}</small></label>`;
+      return `<label class="opt${n ? '' : ' is-empty'}" for="${id}"><input type="checkbox" id="${id}" data-f="${chave}" value="${M.esc(v)}" ${st[chave].has(v) ? 'checked' : (n ? '' : 'disabled')}><span>${rotulo(v)}</span></label>`;
     }).join('');
   }
 
   function render() {
     /* Tema e textos da coleção */
     M.aplicarTema(document.body, st.cat);
-    const t = textos[st.cat];
+    const t = { ...textos[st.cat] };
+    if (!st.cat && st.ocasiao.size === 1) {
+      const id = [...st.ocasiao][0];
+      Object.assign(t, { eyebrow: 'Para cada ocasião', titulo: `Perfumes para <em>${tituloOcasiao[id] || nomeOcasiao(id).toLowerCase()}</em>`, intro: introOcasiao[id] || t.intro });
+    }
     $('#cat-eyebrow').textContent = t.eyebrow;
     $('#cat-title').innerHTML = t.titulo;
     $('#cat-intro').textContent = t.intro;
@@ -88,7 +100,7 @@
     opcoes($('#f-familia'), 'familia', M.familias, (v) => base('familia').filter((p) => p.familia === v).length, (v) => M.famPlural[v]);
     opcoes($('#f-marca'), 'marca', marcas, (v) => base('marca').filter((p) => p.marca === v).length);
     opcoes($('#f-conc'), 'conc', concs, (v) => base('conc').filter((p) => concGrupo(p) === v).length);
-    opcoes($('#f-ocasiao'), 'ocasiao', ocasioes, (v) => base('ocasiao').filter((p) => temOcasiao(p, v)).length);
+    opcoes($('#f-ocasiao'), 'ocasiao', ocasioes, (v) => base('ocasiao').filter((p) => temOcasiao(p, v)).length, nomeOcasiao);
 
     /* Resultados */
     let res = filtrar();
@@ -112,7 +124,7 @@
 
     /* Filtros ativos */
     const ativos = [];
-    ['familia', 'marca', 'conc', 'ocasiao'].forEach((k) => st[k].forEach((v) => ativos.push([k, v, k === 'familia' ? M.famPlural[v] : v])));
+    ['familia', 'marca', 'conc', 'ocasiao'].forEach((k) => st[k].forEach((v) => ativos.push([k, v, k === 'familia' ? M.famPlural[v] : k === 'ocasiao' ? nomeOcasiao(v) : v])));
     if (st.q) ativos.push(['q', st.q, `“${st.q}”`]);
     $('#active-filters').innerHTML = ativos.map(([k, v, l]) => `<button class="af" data-rm="${k}" data-v="${M.esc(v)}" aria-label="Remover filtro ${M.esc(l)}">${M.esc(l)} <span aria-hidden="true">×</span></button>`).join('')
       + (ativos.length > 1 ? '<button class="link-btn" data-clear>Limpar tudo</button>' : '');

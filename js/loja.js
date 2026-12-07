@@ -1,6 +1,6 @@
 /*
  * Maré de Essências: página inicial.
- * Vitrines (mais amados, Top 5, coleções em abas), seletor de maré e pirâmide olfativa.
+ * Vitrines (mais amados, Top 5, coleções em abas), perfumes por ocasião e pirâmide olfativa.
  * Dados em js/produtos.js; cartões, sacola e WhatsApp em js/base.js.
  */
 (() => {
@@ -29,7 +29,7 @@
     const arte = p ? `<span class="col-art${M.mediaAttrs(p)}">${M.media(p)}</span>`
       : '<span class="col-art col-art-teen" aria-hidden="true"><i></i><i></i><i></i></span>';
     return `<a class="col-tile reveal ${M.tema(cat)}" style="--d:${M.atraso(i)}" href="catalogo.html?cat=${encodeURIComponent(cat)}">
-      <span class="col-copy"><span class="col-kicker">${n ? `${n} perfume${n === 1 ? '' : 's'}` : 'Em breve'}</span>
+      <span class="col-copy"><span class="col-kicker">${n ? 'Coleção' : 'Em breve'}</span>
       <span class="col-name">${M.plural[cat]}</span><span class="col-desc">${chamadas[cat]}</span></span>${arte}</a>`;
   }).join('');
 
@@ -44,7 +44,6 @@
   $('#top-grid').innerHTML = M.top5.map((id, i) => {
     const p = byId(id);
     return `<li class="top-card reveal" style="--d:${M.atraso(i)}">
-      <span class="top-num" aria-hidden="true">${i + 1}</span>
       <a class="top-media${M.mediaAttrs(p)}" href="${M.linkProduto(p)}" tabindex="-1" aria-hidden="true">${M.media(p)}</a>
       <span class="brand">${p.marca}</span>
       <h3><a href="${M.linkProduto(p)}">${p.nome}</a></h3>
@@ -104,35 +103,49 @@
     resizeRaf = requestAnimationFrame(() => moverIndicador(false));
   });
 
-  /* ---------- Seletor de maré ---------- */
-  const tide = $('#mare'), range = $('#tide-range');
-  const mares = [
-    { familia: 'Fresco', nome: 'Brisa', cor: '#a9cfd6', fundo: '#3d7f8f', texto: 'Cítricos, notas marinhas e verdes. Para dias claros e pele leve.', cta: 'Ver todos os frescos' },
-    { familia: 'Floral', nome: 'Jardim', cor: '#e5c3bd', fundo: '#a9736b', texto: 'Jasmim, flor de laranjeira e rosa. Delicadeza que fica por perto.', cta: 'Ver todos os florais' },
-    { familia: 'Amadeirado', nome: 'Profundidade', cor: '#c9ad88', fundo: '#6b4f3a', texto: 'Cedro, sândalo e vetiver. Presença calma, sem pressa.', cta: 'Ver todos os amadeirados' },
-    { familia: 'Oriental', nome: 'Âmbar', cor: '#d9a866', fundo: '#8a5228', texto: 'Âmbar, baunilha e especiarias. Calor que abraça à noite.', cta: 'Ver todos os orientais' }
-  ];
-  let lastFam = '';
-  function updateTide() {
-    const v = Number(range.value);
-    const m = mares[Math.min(3, Math.round((v / 100) * 3))];
-    tide.style.setProperty('--level', (30 + v * 0.55).toFixed(1) + '%');
-    tide.style.setProperty('--tide', m.cor);
-    tide.style.setProperty('--tide-deep', m.fundo);
-    range.style.setProperty('--pct', v + '%');
-    if (m.familia === lastFam) return;
-    lastFam = m.familia;
-    $('.tide-name').textContent = m.nome;
-    $('.tide-text').textContent = m.texto;
-    const go = $('#tide-go');
-    go.textContent = m.cta; go.href = `catalogo.html?familia=${encodeURIComponent(m.familia)}`;
-    range.setAttribute('aria-valuetext', `${m.nome}, família ${m.familia}`);
-    $('#tide-picks').innerHTML = '<span class="picks-label">Sugestões</span>' + M.produtos.filter((p) => p.familia === m.familia && p.foto).slice(0, 3)
-      .map((p) => `<a class="pick" href="${M.linkProduto(p)}"><span class="sel-thumb${M.mediaAttrs(p)}">${M.media(p)}</span><span><b>${p.nome}</b><small>${p.marca}</small></span></a>`).join('');
-    tide.classList.remove('tide-swap'); void tide.offsetWidth; tide.classList.add('tide-swap');
+  /* ---------- Para cada ocasião ---------- */
+  const textosOcasiao = {
+    dia: { texto: 'Leves e versáteis, para usar da manhã ao fim da tarde sem pensar duas vezes.', notas: 'Cítricos, bergamota, lavanda, chá verde e almíscar limpo', cta: 'Ver todos para o dia a dia' },
+    trabalho: { texto: 'Presença elegante e discreta, que se percebe de perto e não incomoda quem divide a sala com você.', notas: 'Íris, lavanda, sálvia, cedro e vetiver', cta: 'Ver todos para o trabalho' },
+    calor: { texto: 'Frescos e luminosos, que não pesam quando a temperatura sobe.', notas: 'Limão, toranja, notas marinhas, menta e hortelã', cta: 'Ver todos para dias quentes' },
+    encontro: { texto: 'Perfumes que se sentem no abraço: macios, envolventes e com personalidade.', notas: 'Rosa, jasmim, flor de laranjeira, baunilha e fava tonka', cta: 'Ver todos para um encontro' },
+    noite: { texto: 'Mais intensos e marcantes, para jantares, festas e eventos que vão até tarde.', notas: 'Âmbar, couro, oud, especiarias e baunilha', cta: 'Ver todos para a noite' },
+    frio: { texto: 'Notas quentes que ganham corpo no frio e combinam com roupas mais pesadas.', notas: 'Canela, cardamomo, tabaco, praliné e madeiras', cta: 'Ver todos para dias frios' }
+  };
+  const ocTabs = $('#oc-tabs');
+  ocTabs.innerHTML = M.ocasioes.map((o, i) => `<button role="tab" id="oc-${o.id}" data-oc="${o.id}" aria-controls="oc-panel" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${o.nome}</button>`).join('');
+  const ocBtns = $$('[data-oc]');
+  function showOcasiao(id, focus = false) {
+    ocBtns.forEach((b) => {
+      const on = b.dataset.oc === id;
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      if (on) { $('#oc-panel').setAttribute('aria-labelledby', b.id); if (focus) b.focus(); }
+    });
+    const o = M.ocasiaoPorId[id], tx = textosOcasiao[id];
+    $('#oc-name').textContent = o.nome;
+    $('#oc-text').textContent = tx.texto;
+    $('#oc-notes').textContent = tx.notas;
+    const go = $('#oc-go'); go.textContent = tx.cta; go.href = `catalogo.html?ocasiao=${id}`;
+    /* Só perfumes com foto e preço; um de cada marca para variar a vitrine. */
+    const marcas = new Set();
+    const cands = M.produtos.filter((p) => p.ocasioes.includes(id) && p.foto && p.preco)
+      .sort((a, b) => a.ocasioes.length - b.ocasioes.length || b.preco - a.preco)
+      .filter((p) => !marcas.has(p.marca) && marcas.add(p.marca));
+    /* Um masculino, um feminino e o próximo da lista (qualquer coleção). */
+    const masc = cands.find((p) => p.cat === 'Masculino'), fem = cands.find((p) => p.cat === 'Feminino');
+    const lista = [masc, fem].filter(Boolean);
+    cands.forEach((p) => { if (lista.length < 3 && !lista.includes(p)) lista.push(p); });
+    $('#oc-grid').innerHTML = lista.map(M.card).join('');
+    M.syncFavs();
   }
-  range.addEventListener('input', updateTide);
-  updateTide();
+  ocBtns.forEach((b, i) => {
+    b.addEventListener('click', () => showOcasiao(b.dataset.oc));
+    b.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); showOcasiao(ocBtns[(i + d + ocBtns.length) % ocBtns.length].dataset.oc, true); }
+    });
+  });
+  showOcasiao(M.ocasioes[0].id);
 
   /* ---------- Pirâmide olfativa ---------- */
   const camadas = [
