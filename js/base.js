@@ -32,6 +32,28 @@
   const linkProduto = (p) => (p.slug ? `perfume-${p.slug}.html` : `perfume.html?id=${p.id}`);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  /* ---------- Ocasiões: que notas aparecem em cada momento ---------- */
+  const ocasioes = D.ocasioes;
+  const ocasiaoPorId = Object.fromEntries(ocasioes.map((o) => [o.id, o]));
+  const listaNotas = (txt) => {
+    const n = txt.split(' · ').map((x) => x.toLowerCase()).slice(0, 3);
+    return n.length > 1 ? `${n.slice(0, -1).join(', ')} e ${n[n.length - 1]}` : n[0];
+  };
+  const frasesOcasiao = {
+    dia: (n) => `A saída de ${n} deixa o perfume leve e fácil de usar a qualquer hora.`,
+    trabalho: (n) => `De perto, o que se sente é ${n}: presença discreta, sem invadir o espaço de quem está ao lado.`,
+    calor: (n, pl) => `${n.charAt(0).toUpperCase() + n.slice(1)} na abertura ${pl ? 'refrescam' : 'refresca'}; prefira poucas borrifadas no pescoço e nos pulsos.`,
+    encontro: (n) => `O coração de ${n} é a parte que fica no abraço e se percebe de perto.`,
+    noite: (n) => `O fundo de ${n} é o que segura o perfume na pele ao longo da noite.`,
+    frio: (n, pl) => `No frio, ${n} ${pl ? 'ganham' : 'ganha'} corpo e ${pl ? 'combinam' : 'combina'} com roupas mais pesadas.`
+  };
+  /* Devolve [{ nome, texto }] para cada ocasião do perfume, usando as notas da camada certa. */
+  const dicasOcasiao = (p) => (p.ocasioes || []).map((id) => {
+    const o = ocasiaoPorId[id];
+    const fonte = p.piramide ? p.piramide[o.camada] : (p.principais || p.notas);
+    return { id, nome: o.nome, texto: frasesOcasiao[id](listaNotas(fonte), fonte.includes(' · ') || /s$/.test(fonte)) };
+  });
+
   /* ---------- Cores e frasco ilustrado (sem foto) ---------- */
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const toHex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
@@ -304,7 +326,7 @@
 
   window.Mare = {
     ...D, $, $$, reduceMotion, byId, comFotoPrimeiro, linkProduto, esc, mix,
-    WHATS_TXT, waLink, waProduto, waIcon, plural, famPlural, tema, aplicarTema,
+    WHATS_TXT, waLink, waProduto, waIcon, plural, famPlural, tema, aplicarTema, ocasioes, ocasiaoPorId, dicasOcasiao,
     bottleSVG, media, mediaAttrs, card, heart, sacola, selected: sacola, reais, precoTexto, syncFavs, abrirSelecao, buscar, initShell, revelar, atraso
   };
 })();

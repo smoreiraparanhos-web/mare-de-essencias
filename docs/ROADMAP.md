@@ -129,3 +129,13 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Novos sem foto aparecem com ilustração: enviar fotos para `assets/produtos/`.
 - Página própria por perfume, gerada por `scripts/gerar-paginas.js` (título, descrição, imagem JPG para o WhatsApp, schema.org/Product com preço, trilha de navegação), páginas Sobre, Como comprar, Trocas e devoluções, Privacidade, 404, sitemap.xml e robots.txt.
 - Catálogo com ordem por menor e maior preço; destaques mostram primeiro os perfumes com foto e preço.
+
+## Edição 9: fotos reais e ocasiões
+- 61 fotos novas de fabricante (catálogo público de distribuidor), tratadas em quadro 5:8 com fundo branco (`fotosBrancas` em `js/produtos.js`) e imagens de compartilhamento em `assets/og/`. Agora 95 de 104 perfumes têm foto.
+- Fotos corrigidas: 212 Heroes (era a versão feminina), Luna Rossa Ocean e Stronger With You (eram a versão Parfum). Bleu de Chanel usa a foto do frasco Eau de Toilette.
+- Ocasiões de uso calculadas para cada perfume (`ocasioes` em `js/produtos.js`): dia a dia, trabalho, dias quentes, encontro, noite e festa, dias frios.
+- Página inicial: seção "Para cada ocasião" no lugar do frasco "Qual maré" (notas que funcionam em cada momento + perfumes com foto e preço).
+- Página do perfume: bloco "Quando usar", que liga cada ocasião às notas da camada certa da pirâmide; texto "Como comprar" corrigido para o fluxo da sacola; sem dado estruturado duplicado.
+- Catálogo: filtro de ocasião em primeiro lugar, endereço por id (`?ocasiao=noite`) e título próprio; sem números de contagem nos filtros.
+- Retirados números decorativos: posição 1 a 5 no Top 5 e contagem de perfumes nas coleções. Mais amados e Top 5 só com perfumes de preço informado.
+- Pendente: fotos e notas de Santal 33, Quasar Classic, Chance Eau Splendide, Montblanc Signature (confirmar versão), Prada L'Homme, Diamonds for Men, Le Male Pride, L.12.12 Blanc Intense e Lacoste Pour Homme.

@@ -35,7 +35,7 @@ Rode um servidor local na pasta do projeto (`npx http-server`) e abra o endereç
 - `assets/fundos/`: fundos das seções no tamanho original (1672x941). Use só em seções de altura moderada para não ampliar a imagem.
 
 ## Trocar ilustrações por fotos reais
-Em `js/produtos.js`, adicione o arquivo ao objeto `fotos` (id do produto, nome do arquivo em `assets/produtos/` e cor do fundo da foto). Use fotos com fundo claro ou transparente e direito de uso.
+Em `js/produtos.js`, adicione o arquivo ao objeto `fotos` (id do produto, nome do arquivo em `assets/produtos/` e cor do fundo da foto) ou, se for foto de fundo branco em quadro 625x1000, ao objeto `fotosBrancas`. Use fotos com direito de uso. As ocasiões de cada perfume saem do campo `ocasiao` da ficha (veja `regras` em `js/produtos.js`).
 
 ## Para vender perfumes de verdade
 Confirmar fornecedores e autorização de revenda, estoque e preços; obter fotos com direito de uso; integrar uma plataforma de e-commerce confiável com checkout, frete, pagamentos, pedidos e políticas de privacidade e devolução; validar obrigações fiscais e legais. Não coletar cartão diretamente neste frontend.

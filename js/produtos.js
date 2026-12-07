@@ -567,12 +567,38 @@
     55: ['montblanc-individuel.webp', '#f8f8f8'], 56: ['montblanc-starwalker.webp', '#ffffff'], 57: ['nautica-voyage.webp', '#f8f8f8'],
     58: ['stella-dustin-homme-sport.webp', '#f8f8f8']
   };
+  /* Fotos dos fabricantes (catálogo de distribuidores), já em quadro 5:8 com fundo branco. */
+  const fotosBrancas = {
+    6: 'paco-rabanne-olympea.webp', 7: 'lattafa-yara.webp', 8: 'ariana-grande-cloud.webp',
+    9: 'parfums-de-marly-delina.webp', 10: 'maison-francis-kurkdjian-baccarat-rouge-540.webp', 14: 'chanel-bleu-de-chanel-parfum.webp',
+    15: 'paco-rabanne-1-million.webp', 16: 'jean-paul-gaultier-le-male-elixir.webp', 17: 'giorgio-armani-acqua-di-gio-eau-de-parfum.webp',
+    18: 'azzaro-the-most-wanted.webp', 19: 'lattafa-khamrah.webp', 21: 'armaf-club-de-nuit-intense-man.webp',
+    22: 'al-haramain-amber-oud-gold-edition.webp', 23: 'creed-aventus.webp', 25: 'tom-ford-lost-cherry.webp',
+    26: 'calvin-klein-ck-one.webp', 27: 'tom-ford-ombre-leather.webp', 28: 'jo-malone-london-wood-sage-e-sea-salt.webp',
+    29: 'xerjoff-erba-pura.webp', 30: 'versace-eros.webp', 31: 'paco-rabanne-invictus.webp',
+    32: 'carolina-herrera-212-vip-men.webp', 33: 'yves-saint-laurent-y.webp', 59: 'ariana-grande-thank-u-next.webp',
+    60: 'ariana-grande-ari.webp', 61: 'nina-ricci-nina.webp', 62: 'dkny-be-delicious.webp',
+    63: 'o-boticario-floratta-blue.webp', 65: 'natura-kaiak.webp', 66: 'calvin-klein-ck-be.webp',
+    67: 'calvin-klein-euphoria.webp', 69: 'la-rive-in-love.webp', 70: 'la-rive-miss-dream.webp',
+    71: 'dolce-e-gabbana-pour-femme.webp', 72: 'carolina-herrera-ch-eau-de-toilette.webp', 73: 'carolina-herrera-212-nyc.webp',
+    74: 'carolina-herrera-212-men.webp', 75: 'carolina-herrera-212-heroes.webp', 76: 'carolina-herrera-bad-boy.webp',
+    77: 'carolina-herrera-bad-boy-extreme.webp', 78: 'montblanc-legend.webp', 80: 'paco-rabanne-olympea-flora.webp',
+    81: 'paco-rabanne-million-gold-for-her.webp', 82: 'paco-rabanne-lady-million.webp', 84: 'prada-luna-rossa-ocean.webp',
+    85: 'valentino-born-in-roma-uomo-yellow-dream.webp', 86: 'burberry-goddess.webp', 87: 'moschino-toy-boy.webp',
+    88: 'calvin-klein-euphoria-men.webp', 89: 'nina-ricci-venus.webp', 90: 'narciso-rodriguez-for-her-musc-nude.webp',
+    91: 'emporio-armani-stronger-with-you.webp', 93: 'giorgio-armani-armani-code-parfum.webp', 94: 'hugo-boss-boss-bottled.webp',
+    95: 'hugo-boss-bottled-night.webp', 96: 'hugo-boss-boss-in-motion.webp', 97: 'jean-paul-gaultier-scandal-pour-homme.webp',
+    99: 'jean-paul-gaultier-le-male.webp', 101: 'lacoste-l-12-12-blanc-eau-fraiche.webp', 103: 'marina-de-bourbon-royal-marina-diamond.webp',
+    104: 'marina-de-bourbon-rouge-royal.webp'
+  };
+  Object.entries(fotosBrancas).forEach(([id, arq]) => { fotos[id] = [arq, '#ffffff']; });
   Object.entries(fotos).forEach(([id, [arq, fundo]]) => {
     const p = produtos.find((x) => x.id === Number(id));
     if (p) { p.foto = 'assets/produtos/' + arq; p.fundo = fundo; }
   });
   /* Fotos mais altas que o quadro: mostradas inteiras. Fotos com muito espaço em volta: aproximadas. */
   [20, 34, 46, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58].forEach((id) => { const p = produtos.find((x) => x.id === id); if (p) p.alta = true; });
+  Object.keys(fotosBrancas).forEach((id) => { const p = produtos.find((x) => x.id === Number(id)); if (p) p.alta = true; });
   [52, 53, 54, 56, 57].forEach((id) => { const p = produtos.find((x) => x.id === id); if (p) p.zoom = true; });
 
   /* Preços de venda em reais (id do perfume -> valor). Ex.: 13: 650 ou 20: 219.90.
@@ -634,6 +660,33 @@
     if (p && v > 0) p.preco = Number(v);
   });
 
+  /* Ocasiões de uso, tiradas do campo `ocasiao` da ficha e da família olfativa.
+     A ordem aqui é a ordem em que aparecem no site. */
+  const ocasioes = [
+    { id: 'dia', nome: 'Dia a dia', camada: 0 },
+    { id: 'trabalho', nome: 'Trabalho', camada: 1 },
+    { id: 'calor', nome: 'Dias quentes', camada: 0 },
+    { id: 'encontro', nome: 'Encontro', camada: 1 },
+    { id: 'noite', nome: 'Noite e festa', camada: 2 },
+    { id: 'frio', nome: 'Dias frios', camada: 2 }
+  ];
+  const regras = {
+    dia: /dia a dia|(^|\s)dia,|escola|passeio|esporte|fim de semana|momentos leves|diurno/,
+    trabalho: /trabalho|reuni/,
+    calor: /calor|verão|esporte/,
+    encontro: /encontro|jantar|romant/,
+    noite: /noite|festa|balada|evento|especia|jantar/,
+    frio: /frio|inverno/
+  };
+  produtos.forEach((p) => {
+    const t = (p.ocasiao || '').toLowerCase();
+    const s = new Set(ocasioes.filter((o) => regras[o.id].test(t)).map((o) => o.id));
+    if (p.familia === 'Fresco' && s.has('dia')) s.add('calor');
+    if ((p.familia === 'Oriental' || p.familia === 'Amadeirado') && s.has('noite')) s.add('frio');
+    if (!s.size) s.add(p.familia === 'Fresco' || p.familia === 'Floral' ? 'dia' : 'noite');
+    p.ocasioes = ocasioes.filter((o) => s.has(o.id)).map((o) => o.id);
+  });
+
   /* Endereço da página de cada perfume: perfume-<marca>-<nome>.html */
   const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' e ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   produtos.forEach((p) => { p.slug = slug(`${p.marca} ${p.nome}`); });
@@ -642,7 +695,8 @@
     produtos,
     colecoes: ['Masculino', 'Feminino', 'Unissex', 'Árabe', 'Nicho', 'Teen'],
     familias: ['Fresco', 'Floral', 'Amadeirado', 'Oriental'],
-    maisAmados: [34, 47, 51, 35, 3, 20, 36, 43, 41, 37],
-    top5: [13, 45, 1, 4, 2]
+    ocasioes,
+    maisAmados: [34, 35, 3, 76, 99, 82, 31, 72, 86, 94],
+    top5: [14, 2, 17, 5, 93]
   };
 })();

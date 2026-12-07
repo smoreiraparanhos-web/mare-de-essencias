@@ -85,14 +85,19 @@
       <div class="pdp-details">
         <dl class="pdp-attrs">${attrs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
         ${p.desc ? `<details open><summary>Sobre o perfume</summary><div class="acc">${p.desc.map((t) => `<p>${t}</p>`).join('')}</div></details>` : '' /* sem descrição: o resumo do topo já diz tudo, não repetir */}
+        <section class="pdp-when" aria-labelledby="when-title">
+          <h2 id="when-title">Quando usar</h2>
+          <ul>${M.dicasOcasiao(p).map((d) => `<li><a class="when-tag" href="catalogo.html?ocasiao=${d.id}">${d.nome}</a><p>${d.texto}</p></li>`).join('')}</ul>
+        </section>
         <details open><summary>Pirâmide olfativa</summary><div class="acc">${piramide}</div></details>
         <details><summary>Como usar</summary><div class="acc">
           <p>Aplique nos pontos de pulsação, como pescoço, pulsos e atrás das orelhas, a cerca de 15 cm da pele. Não esfregue os pulsos: isso acelera a evaporação das notas de saída.</p>
           ${p.conc && usoConc[p.conc] ? `<p>${usoConc[p.conc]}</p>` : ''}
           <p>Guarde o frasco longe do sol e do calor para preservar a fragrância.</p></div></details>
         <details><summary>Como comprar</summary><div class="acc">
-          <p>O site não faz pedidos nem pagamentos. Toque em “Consultar pelo WhatsApp” para saber o preço, a disponibilidade e combinar a compra direto com a gente.</p>
-          <p>Somos uma loja online de Eldorado do Sul (RS) e não temos loja física.</p></div></details>
+          <p>Toque em “Comprar” para pôr o perfume na sacola. Na sacola você escolhe a quantidade, a entrega (Eldorado do Sul e região) ou o envio pelos Correios, e a forma de pagamento.</p>
+          <p>Ao enviar, o pedido pronto abre no WhatsApp da loja. Lá confirmamos a disponibilidade, o frete e mandamos a chave Pix ou o link de pagamento do cartão.</p>
+          <p><a href="como-comprar.html">Ver o passo a passo completo</a></p></div></details>
       </div>
     </div>`;
 
@@ -113,7 +118,8 @@
     $('#related').hidden = false;
   }
 
-  /* Dados estruturados (sem preço nem avaliações) */
+  /* Dados estruturados: as páginas geradas já trazem o seu (com preço); aqui só para perfume.html?id= */
+  if (document.body.dataset.produto) { M.initShell(); return; }
   const ld = document.createElement('script');
   ld.type = 'application/ld+json';
   ld.textContent = JSON.stringify({
