@@ -16,11 +16,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="css/loja.css?v=23">
-<link rel="stylesheet" href="css/paginas.css?v=23">
-<script src="js/produtos.js?v=23" defer></script>
-<script src="js/base.js?v=23" defer></script>
-<script src="js/perfume.js?v=23" defer></script>
+<link rel="stylesheet" href="css/loja.css?v=24">
+<link rel="stylesheet" href="css/paginas.css?v=24">
+<script src="js/produtos.js?v=24" defer></script>
+<script src="js/base.js?v=24" defer></script>
+<script src="js/perfume.js?v=24" defer></script>
 </head>
 <body class="pg-perfume tema-neutro">
 <a class="skip" href="#principal">Ir ao conteúdo</a>
@@ -51,7 +51,7 @@
     <a class="icon-btn head-wa" data-wa href="https://wa.me/5551996263127" aria-label="Falar no WhatsApp">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2Z"/></svg>
     </a>
-    <button class="icon-btn bag" id="bag" data-open-selection aria-label="Minha seleção, 0 perfumes">
+    <button class="icon-btn bag" id="bag" data-open-selection aria-label="Minha sacola, 0 itens">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
       <span class="bag-count">0</span>
     </button>
@@ -110,13 +110,30 @@
 </a>
 </footer>
 
-<dialog id="selection" aria-labelledby="sel-title">
+<dialog id="selection" class="bag-dialog" aria-labelledby="sel-title">
   <button class="icon-btn close" id="close" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <h2 id="sel-title">Minha seleção</h2>
-  <p class="muted">Os perfumes que chamaram sua atenção. Envie a lista para saber preço e disponibilidade.</p>
+  <h2 id="sel-title">Minha sacola</h2>
+  <p class="muted">Confira os perfumes, escolha a entrega e o pagamento e envie o pedido pelo WhatsApp.</p>
   <div id="selected"></div>
-  <a class="btn btn-wa btn-block" id="send-selection" href="https://wa.me/5551996263127" target="_blank" rel="noopener" hidden>Enviar pelo WhatsApp</a>
-  <p class="note">A seleção fica guardada só neste navegador.</p>
+  <form id="bag-form" class="bag-form" hidden>
+    <p class="bag-total" id="bag-total"></p>
+    <fieldset>
+      <legend>Entrega</legend>
+      <label class="opt"><input type="radio" name="entrega" value="local" checked><span><b>Entrega em Eldorado do Sul e região</b><small>Combinamos o dia e o valor na conversa</small></span></label>
+      <label class="opt"><input type="radio" name="entrega" value="envio"><span><b>Envio para outra cidade</b><small>Pelos Correios ou transportadora, para todo o Brasil</small></span></label>
+      <label class="field" id="campo-bairro"><span>Bairro (opcional)</span><input id="ped-bairro" type="text" autocomplete="address-level3" maxlength="60"></label>
+      <label class="field" id="campo-cep" hidden><span>CEP (para calcular o frete)</span><input id="ped-cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Pagamento</legend>
+      <label class="opt"><input type="radio" name="pagamento" value="Pix" checked><span><b>Pix</b><small>Enviamos a chave Pix na conversa</small></span></label>
+      <label class="opt"><input type="radio" name="pagamento" value="Cartão"><span><b>Cartão de crédito</b><small>Enviamos um link de pagamento seguro</small></span></label>
+    </fieldset>
+    <label class="field"><span>Seu nome (opcional)</span><input id="ped-nome" type="text" autocomplete="name" maxlength="60"></label>
+    <label class="field"><span>Observação (opcional)</span><input id="ped-obs" type="text" maxlength="120" placeholder="Ex.: é para presente"></label>
+  </form>
+  <a class="btn btn-wa btn-block" id="send-selection" href="https://wa.me/5551996263127" target="_blank" rel="noopener" hidden>Enviar pedido pelo WhatsApp</a>
+  <p class="note">O pedido é confirmado na conversa. A sacola fica guardada só neste navegador.</p>
 </dialog>
 
 <dialog id="search-dialog" class="search-dialog" aria-label="Buscar perfumes">

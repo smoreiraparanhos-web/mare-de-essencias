@@ -380,6 +380,15 @@
   [20, 34, 46, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58].forEach((id) => { const p = produtos.find((x) => x.id === id); if (p) p.alta = true; });
   [52, 53, 54, 56, 57].forEach((id) => { const p = produtos.find((x) => x.id === id); if (p) p.zoom = true; });
 
+  /* Preços de venda em reais (id do perfume -> valor). Ex.: 13: 650 ou 20: 219.90.
+     Perfume sem preço aqui aparece como "Preço sob consulta" e entra no pedido como "valor a confirmar". */
+  const precos = {
+  };
+  Object.entries(precos).forEach(([id, v]) => {
+    const p = produtos.find((x) => x.id === Number(id));
+    if (p && v > 0) p.preco = Number(v);
+  });
+
   window.MareDados = {
     produtos,
     colecoes: ['Masculino', 'Feminino', 'Unissex', 'Árabe', 'Nicho', 'Teen'],

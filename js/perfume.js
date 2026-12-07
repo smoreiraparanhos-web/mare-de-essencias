@@ -73,9 +73,9 @@
         ${linha ? `<p class="pdp-line">${linha}</p>` : ''}
         <p class="pdp-lead">${resumo}</p>
         <ul class="pdp-chips" aria-label="Notas principais">${chips.map((n) => `<li>${n}</li>`).join('')}</ul>
-        <div class="pdp-price"><b>Preço sob consulta</b><span>Valor e disponibilidade são informados na conversa pelo WhatsApp.</span></div>
-        <a class="btn btn-wa btn-block" href="${M.waProduto(p)}" target="_blank" rel="noopener">${M.waIcon}Consultar pelo WhatsApp</a>
-        <button class="btn btn-outline btn-block pdp-fav" data-fav="${p.id}" data-label="texto" aria-pressed="${M.selected.has(p.id)}">${M.heart}<span>${M.selected.has(p.id) ? 'Na seleção' : 'Guardar na seleção'}</span></button>
+        <div class="pdp-price"><b>${M.precoTexto(p)}</b><span>${p.preco ? 'Pix ou cartão por link de pagamento. Entrega local ou envio para todo o Brasil.' : 'Valor e disponibilidade são informados na conversa pelo WhatsApp.'}</span></div>
+        <button class="btn btn-gold btn-block" data-comprar="${p.id}">Comprar</button>
+        <a class="btn btn-outline btn-block" href="${M.waProduto(p)}" target="_blank" rel="noopener">${M.waIcon}Tirar dúvidas pelo WhatsApp</a>
         <ul class="pdp-perks">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span><b>Loja online em Eldorado do Sul (RS)</b>Sem loja física: atendimento pelo WhatsApp</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg><span><b>Ajuda para escolher</b>Tire dúvidas sobre notas, fixação e presentes</span></li>

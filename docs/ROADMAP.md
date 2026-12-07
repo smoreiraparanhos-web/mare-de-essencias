@@ -116,3 +116,9 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Materiais: cabeçalho de vidro, borda de luz nos painéis, texto sobre vidro em Jost 400, `prefers-reduced-transparency` e `prefers-contrast`.
 - Crítica final: fundo da maré dessaturado (era a única imagem fora da paleta); chamada final com uma ação só.
 - Pendente: testar em iPhone e Android reais (toque, áreas seguras, teclado virtual); leitor de tela real (VoiceOver, TalkBack).
+
+## Sacola com pedido pelo WhatsApp
+- "Minha seleção" virou "Minha sacola": botão Comprar nos cartões e na página do perfume, quantidade de cada item, total dos itens, entrega (Eldorado do Sul e região ou envio para outra cidade com CEP), pagamento (Pix ou cartão por link), nome e observação.
+- O botão "Enviar pedido pelo WhatsApp" monta a mensagem completa, no formato do kit de negócio local (um ícone e uma informação por linha, "Total dos itens" porque o frete é combinado na conversa).
+- A sacola fica salva no navegador (localStorage `mare-sacola`); a seleção antiga é aproveitada.
+- Preços: objeto `precos` em `js/produtos.js`, a preencher com a lista da loja.

@@ -1,6 +1,9 @@
 # Maré de Essências · perfumaria
 
-Protótipo estático e responsivo de uma loja de perfumes. **Ainda não é uma loja operacional**: não há preços, estoque, checkout, pagamento ou cadastro. Os nomes dos perfumes são de produtos reais de mercado. Preço e disponibilidade são informados pelo WhatsApp; perfumes sem foto aparecem com ilustração em SVG.
+Site estático e responsivo de uma loja de perfumes que vende pelo WhatsApp. O cliente monta a sacola, escolhe entrega e pagamento e envia o pedido pronto para o WhatsApp da loja; o pagamento (Pix ou link de cartão) e o frete são combinados na conversa. Não há pagamento automático nem cadastro no site. Perfumes sem foto aparecem com ilustração em SVG.
+
+## Preços
+Em `js/produtos.js`, preencha o objeto `precos` (id do perfume -> valor em reais). Perfume sem preço aparece como "Preço sob consulta" e entra no pedido como "valor a confirmar".
 
 ## Executar
 Rode um servidor local na pasta do projeto (`npx http-server`) e abra o endereço mostrado. Abrir o `index.html` direto também funciona.

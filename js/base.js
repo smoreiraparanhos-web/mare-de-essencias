@@ -1,6 +1,6 @@
 /*
  * Maré de Essências: partes comuns a todas as páginas.
- * Contato pelo WhatsApp, seleção de favoritos (guardada no navegador), cartões de produto,
+ * Contato pelo WhatsApp, sacola com pedido pelo WhatsApp (guardada no navegador), cartões de produto,
  * busca rápida, menu do celular e temas por coleção.
  * Depende de js/produtos.js (carregado antes).
  */
@@ -74,28 +74,37 @@
   /* Resumo de notas para o cartão. */
   const notasCurtas = (p) => p.notas;
 
-  /* ---------- Seleção (favoritos), guardada só neste navegador ---------- */
-  const KEY = 'mare-selecao';
-  const selected = new Set();
-  try { (JSON.parse(localStorage.getItem(KEY)) || []).forEach((id) => byId(id) && selected.add(Number(id))); } catch (e) { /* sem armazenamento: seleção vale só nesta página */ }
-  const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify([...selected])); } catch (e) { /* ignora */ } };
-  const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
+  /* ---------- Sacola, guardada só neste navegador ---------- */
+  /* id do perfume -> quantidade. Lê também a antiga "seleção" (cada perfume com 1 unidade). */
+  const KEY = 'mare-sacola';
+  const sacola = new Map();
+  try {
+    const salva = JSON.parse(localStorage.getItem(KEY));
+    if (salva && typeof salva === 'object') Object.entries(salva).forEach(([id, q]) => byId(id) && q > 0 && sacola.set(Number(id), Math.min(9, Number(q))));
+    else (JSON.parse(localStorage.getItem('mare-selecao')) || []).forEach((id) => byId(id) && sacola.set(Number(id), 1));
+  } catch (e) { /* sem armazenamento: a sacola vale só nesta página */ }
+  const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(sacola))); } catch (e) { /* ignora */ } };
+  const qtdTotal = () => [...sacola.values()].reduce((s, q) => s + q, 0);
+  const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>';
+  /* Preço em reais: "R$ 1.250" ou "R$ 89,90". Sem preço cadastrado: null. */
+  const reais = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const precoTexto = (p) => (p.preco ? reais(p.preco) : 'Preço sob consulta');
 
   function card(p) {
-    const on = selected.has(p.id), url = linkProduto(p);
+    const on = sacola.has(p.id), url = linkProduto(p);
     return `<article class="product">
       <div class="product-media${mediaAttrs(p)}">
         <a class="media-link" href="${url}" tabindex="-1" aria-hidden="true">${media(p)}</a>
         <span class="chip">${p.familia}</span>
-        <button class="fav" data-fav="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Tirar' : 'Guardar'} ${esc(p.nome)} ${on ? 'da' : 'na'} seleção">${heart}</button>
+        <button class="fav" data-fav="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Tirar' : 'Pôr'} ${esc(p.nome)} ${on ? 'da' : 'na'} sacola">${heart}</button>
       </div>
       <div class="product-info">
         <span class="brand">${p.marca}</span>
         <h3><a href="${url}">${p.nome}</a></h3>
         <p class="notes">${notasCurtas(p)}</p>
         <div class="product-foot">
-          <span class="price">Preço sob consulta</span>
-          <a class="mini-btn wa-btn" href="${waProduto(p)}" target="_blank" rel="noopener" aria-label="Consultar ${esc(p.nome)} pelo WhatsApp">${waIcon}<span>Consultar</span></a>
+          <span class="price${p.preco ? ' has-price' : ''}">${precoTexto(p)}</span>
+          <button class="mini-btn buy-btn" data-comprar="${p.id}" aria-label="Comprar ${esc(p.nome)}">Comprar</button>
         </div>
       </div>
     </article>`;
@@ -103,43 +112,92 @@
 
   function syncFavs() {
     $$('[data-fav]').forEach((b) => {
-      const id = Number(b.dataset.fav), on = selected.has(id), p = byId(id);
+      const id = Number(b.dataset.fav), on = sacola.has(id), p = byId(id);
       b.setAttribute('aria-pressed', on);
-      if (b.dataset.label === 'texto') b.querySelector('span').textContent = on ? 'Na seleção' : 'Guardar na seleção';
-      else if (b.dataset.label === 'curto') b.querySelector('span').textContent = on ? 'Guardado' : 'Guardar';
-      else if (!b.classList.contains('pick')) b.setAttribute('aria-label', `${on ? 'Tirar' : 'Guardar'} ${p.nome} ${on ? 'da' : 'na'} seleção`);
+      if (b.dataset.label === 'texto') b.querySelector('span').textContent = on ? 'Na sacola' : 'Pôr na sacola';
+      else if (b.dataset.label === 'curto') b.querySelector('span').textContent = on ? 'Na sacola' : 'Pôr na sacola';
+      else if (!b.classList.contains('pick')) b.setAttribute('aria-label', `${on ? 'Tirar' : 'Pôr'} ${p.nome} ${on ? 'da' : 'na'} sacola`);
     });
-    $$('.bag-count').forEach((c) => { c.textContent = selected.size; });
+    const n = qtdTotal();
+    $$('.bag-count').forEach((c) => { c.textContent = n; });
     const bag = $('#bag');
     if (bag) {
-      bag.setAttribute('aria-label', `Minha seleção, ${selected.size} perfume${selected.size === 1 ? '' : 's'}`);
+      bag.setAttribute('aria-label', `Minha sacola, ${n} ${n === 1 ? 'item' : 'itens'}`);
       bag.classList.remove('pop'); void bag.offsetWidth; bag.classList.add('pop');
     }
   }
 
   document.addEventListener('click', (e) => {
+    const comprar = e.target.closest('[data-comprar]');
+    if (comprar) {
+      const id = Number(comprar.dataset.comprar);
+      if (!sacola.has(id)) sacola.set(id, 1);
+      salvar(); syncFavs(); abrirSelecao();
+      return;
+    }
     const b = e.target.closest('[data-fav]');
     if (!b) return;
     const id = Number(b.dataset.fav);
-    selected.has(id) ? selected.delete(id) : selected.add(id);
+    sacola.has(id) ? sacola.delete(id) : sacola.set(id, 1);
     salvar(); syncFavs();
   });
 
-  /* ---------- Diálogo da seleção ---------- */
+  /* ---------- Sacola: itens, entrega, pagamento e pedido pelo WhatsApp ---------- */
+  const CIDADE = 'Eldorado do Sul e região';
+  const pedido = { entrega: 'local', pagamento: 'Pix' };
+
+  function mensagemPedido() {
+    const itens = [...sacola].map(([id, q]) => [byId(id), q]);
+    const linhas = itens.map(([p, q]) => `🛍️ ${q}x ${p.nome} (${p.marca})${p.preco ? ' · ' + reais(p.preco * q) : ' · valor a confirmar'}`);
+    const total = itens.reduce((s, [p, q]) => s + (p.preco || 0) * q, 0);
+    const semPreco = itens.some(([p]) => !p.preco);
+    const f = (id) => { const el = $(id); return el ? el.value.trim() : ''; };
+    const msg = ['Olá! 👋 Vim pelo site da Maré de Essências e quero fazer um pedido.', '', ...linhas, ''];
+    if (total) msg.push(`💰 Total dos itens: ${reais(total)}${semPreco ? ' (mais os itens a confirmar)' : ''}`);
+    if (pedido.entrega === 'local') msg.push(`🛵 Entrega em ${CIDADE}${f('#ped-bairro') ? ': ' + f('#ped-bairro') : ''}`);
+    else msg.push(`📦 Envio para outra cidade${f('#ped-cep') ? ', CEP ' + f('#ped-cep') : ''}`);
+    msg.push(`💳 Pagamento: ${pedido.pagamento === 'Pix' ? 'Pix' : 'cartão, por link de pagamento'}`);
+    if (f('#ped-nome')) msg.push(`🙋 Nome: ${f('#ped-nome')}`);
+    if (f('#ped-obs')) msg.push(`📝 Observação: ${f('#ped-obs')}`);
+    msg.push('', pedido.entrega === 'local' ? 'Qual o valor da entrega e quando chega?' : 'Qual o valor do frete e o prazo de entrega?');
+    return { texto: msg.join('\n'), total, semPreco };
+  }
+
+  function atualizarPedido() {
+    const enviar = $('#send-selection');
+    if (!enviar) return;
+    const { texto, total, semPreco } = mensagemPedido();
+    enviar.href = waLink(texto);
+    const tot = $('#bag-total');
+    if (tot) tot.innerHTML = total
+      ? `<span>Total dos itens</span><b>${reais(total)}</b>${semPreco ? '<small>Alguns itens têm valor a confirmar na conversa.</small>' : ''}`
+      : '<span>Total dos itens</span><b>A confirmar</b><small>O valor é informado na conversa pelo WhatsApp.</small>';
+    const local = pedido.entrega === 'local';
+    const bairro = $('#campo-bairro'), cep = $('#campo-cep');
+    if (bairro) bairro.hidden = !local;
+    if (cep) cep.hidden = local;
+  }
+
   function abrirSelecao() {
     const dialog = $('#selection');
     if (!dialog) return;
-    const lista = [...selected].map(byId);
-    $('#selected').innerHTML = lista.length
-      ? lista.map((p) => `<div class="selected-item">
+    const itens = [...sacola].map(([id, q]) => [byId(id), q]);
+    $('#selected').innerHTML = itens.length
+      ? itens.map(([p, q]) => `<div class="selected-item bag-item">
           <span class="sel-thumb${mediaAttrs(p)}">${media(p)}</span>
-          <a href="${linkProduto(p)}"><b>${p.nome}</b><small>${p.marca}</small></a>
+          <a href="${linkProduto(p)}"><b>${p.nome}</b><small>${p.marca} · ${precoTexto(p)}</small></a>
+          <span class="qty" role="group" aria-label="Quantidade de ${esc(p.nome)}">
+            <button type="button" data-qty="${p.id}" data-d="-1" aria-label="Tirar uma unidade">−</button>
+            <output aria-live="polite">${q}</output>
+            <button type="button" data-qty="${p.id}" data-d="1" aria-label="Pôr mais uma unidade"${q >= 9 ? ' disabled' : ''}>+</button>
+          </span>
           <button class="link-btn" data-remove="${p.id}">Remover</button>
         </div>`).join('')
-      : '<p class="empty">Sua seleção está vazia. Toque no coração de um perfume para guardar aqui.</p>';
-    const enviar = $('#send-selection');
-    enviar.hidden = !lista.length;
-    enviar.href = waLink('Olá! Separei estes perfumes no site da Maré de Essências e gostaria de saber preço e disponibilidade:\n' + lista.map((p) => `• ${p.nome} (${p.marca})`).join('\n'));
+      : '<p class="empty">Sua sacola está vazia. Toque em “Comprar” num perfume para começar o pedido.</p>';
+    const form = $('#bag-form');
+    if (form) form.hidden = !itens.length;
+    $('#send-selection').hidden = !itens.length;
+    atualizarPedido();
     if (!dialog.open) dialog.showModal();
   }
 
@@ -188,15 +246,32 @@
       });
     }
 
-    /* Seleção */
+    /* Sacola */
     const dialog = $('#selection');
     if (dialog) {
       $('#selected').addEventListener('click', (e) => {
+        const q = e.target.closest('[data-qty]');
+        if (q) {
+          const id = Number(q.dataset.qty), n = (sacola.get(id) || 0) + Number(q.dataset.d);
+          n > 0 ? sacola.set(id, Math.min(9, n)) : sacola.delete(id);
+          salvar(); syncFavs(); abrirSelecao();
+          return;
+        }
         const b = e.target.closest('[data-remove]');
         if (!b) return;
-        selected.delete(Number(b.dataset.remove));
+        sacola.delete(Number(b.dataset.remove));
         salvar(); syncFavs(); abrirSelecao();
       });
+      const form = $('#bag-form');
+      if (form) {
+        form.addEventListener('change', (e) => {
+          if (e.target.name === 'entrega') pedido.entrega = e.target.value;
+          if (e.target.name === 'pagamento') pedido.pagamento = e.target.value;
+          atualizarPedido();
+        });
+        form.addEventListener('input', atualizarPedido);
+        form.addEventListener('submit', (e) => e.preventDefault());
+      }
       $$('[data-open-selection]').forEach((b) => b.addEventListener('click', abrirSelecao));
       $('#close').addEventListener('click', () => dialog.close());
     }
@@ -229,6 +304,6 @@
   window.Mare = {
     ...D, $, $$, reduceMotion, byId, comFotoPrimeiro, linkProduto, esc, mix,
     WHATS_TXT, waLink, waProduto, waIcon, plural, famPlural, tema, aplicarTema,
-    bottleSVG, media, mediaAttrs, card, heart, selected, syncFavs, abrirSelecao, buscar, initShell, revelar, atraso
+    bottleSVG, media, mediaAttrs, card, heart, sacola, selected: sacola, reais, precoTexto, syncFavs, abrirSelecao, buscar, initShell, revelar, atraso
   };
 })();
