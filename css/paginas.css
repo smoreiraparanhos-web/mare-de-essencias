@@ -126,6 +126,23 @@
 .pdp-main-notes { font: italic 400 19px/1.5 var(--display); color: var(--ink); }
 .pdp-missing { text-align: center; padding: 80px 0; display: grid; justify-items: center; gap: 14px; }
 .pdp-missing h1 { font-size: clamp(34px, 4vw, 52px); }
+/* Conteúdo já escrito no HTML da página do perfume (antes do JavaScript montar a ficha) */
+.pdp-pre { max-width: 680px; padding: 40px 0; display: grid; gap: 12px; }
+.pdp-pre h1 { font-size: clamp(34px, 4vw, 52px); }
+.pdp-pre p { color: var(--muted); line-height: 1.7; }
+.pdp-pre-price b { font: 400 26px/1.2 var(--display); color: var(--ink); }
+
+/* Páginas de texto: Sobre, Como comprar, Trocas e devoluções, Privacidade, 404 */
+.texto { max-width: 760px; margin: 0 auto; padding: 32px 5% 80px; }
+.texto .crumbs { margin-bottom: 28px; }
+.texto h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.1; margin: 14px 0 26px; }
+.texto h1 em { font-style: italic; color: var(--bronze); }
+.texto h2 { font: 400 26px/1.25 var(--display); margin: 40px 0 12px; }
+.texto p, .texto li { font-size: 16px; line-height: 1.75; color: var(--ink); }
+.texto p { margin: 0 0 14px; }
+.texto ul, .texto ol { margin: 0 0 18px; padding-left: 22px; display: grid; gap: 8px; }
+.texto-passos li::marker { color: var(--bronze); font-weight: 600; }
+.texto .btn { margin: 10px 10px 0 0; }
 .related { background: var(--surface-2); }
 .related .product-grid { max-width: 1240px; }
 

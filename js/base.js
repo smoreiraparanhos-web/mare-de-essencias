@@ -27,8 +27,9 @@
   const aplicarTema = (el, cat) => { el.classList.remove(...temas); el.classList.add(tema(cat)); };
 
   const byId = (id) => D.produtos.find((p) => p.id === Number(id));
-  const comFotoPrimeiro = (a, b) => (b.foto ? 1 : 0) - (a.foto ? 1 : 0);
-  const linkProduto = (p) => `perfume.html?id=${p.id}`;
+  const comFotoPrimeiro = (a, b) => ((b.foto ? 2 : 0) + (b.preco ? 1 : 0)) - ((a.foto ? 2 : 0) + (a.preco ? 1 : 0));
+  /* Cada perfume tem uma página própria (gerada por scripts/gerar-paginas.js). */
+  const linkProduto = (p) => (p.slug ? `perfume-${p.slug}.html` : `perfume.html?id=${p.id}`);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- Cores e frasco ilustrado (sem foto) ---------- */
