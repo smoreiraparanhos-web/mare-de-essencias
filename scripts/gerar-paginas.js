@@ -1,0 +1,275 @@
+#!/usr/bin/env node
+/* Maré de Essências: gerador de páginas estáticas.
+
+   O catálogo vive em js/produtos.js. Este script cria, a partir dele:
+   - uma página por perfume (perfume-<marca>-<nome>.html), com título, descrição, imagem de
+     compartilhamento (WhatsApp e redes) e dados estruturados de produto (schema.org/Product);
+   - as páginas Sobre, Como comprar, Trocas e devoluções e Privacidade, e a 404;
+   - os blocos de SEO de index.html e catalogo.html, sitemap.xml e robots.txt.
+
+   Uso:   node scripts/gerar-paginas.js
+          SITE_URL=https://www.seudominio.com.br/ node scripts/gerar-paginas.js
+
+   Rode de novo sempre que mudar perfumes, preços ou o endereço do site.
+   As páginas geradas não devem ser editadas à mão: edite perfume.html (modelo) ou este script. */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const SITE_URL = (process.env.SITE_URL || 'https://smoreiraparanhos-web.github.io/mare-de-essencias/').replace(/\/?$/, '/');
+const SITE = 'Maré de Essências';
+const WHATS_TXT = '(51) 99626-3127';
+/* Imagens de compartilhamento em JPG 1200x630 (o WhatsApp nem sempre mostra WebP): assets/og/. */
+const IMG_PADRAO = 'assets/og/mare-de-essencias.jpg';
+const imgOg = (p) => (p.foto && fs.existsSync(path.join(ROOT, `assets/og/${p.slug}.jpg`)) ? `assets/og/${p.slug}.jpg` : IMG_PADRAO);
+
+/* ---------- dados ---------- */
+const ctx = { window: {} };
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/produtos.js'), 'utf8'), ctx, { filename: 'produtos.js' });
+const PRODUTOS = ctx.window.MareDados.produtos;
+
+/* ---------- utilitários ---------- */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const abs = (rel) => new URL(rel, SITE_URL).href;
+const clip = (s, n = 155) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
+const reais = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const plural = { Masculino: 'Masculinos', Feminino: 'Femininos', Unissex: 'Unissex', 'Árabe': 'Árabes', Nicho: 'Nicho', Teen: 'Teen' };
+const jsonld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+const ler = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const gravar = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
+const trocar = (s, de, para, nome) => {
+  if (!s.includes(de)) throw new Error(`Modelo mudou: não achei "${nome}" em perfume.html`);
+  return s.replace(de, para);
+};
+const hoje = new Date().toISOString().slice(0, 10);
+
+const MODELO = ler('perfume.html');
+
+/* Cabeçalho SEO comum: título, descrição, endereço canônico e imagem de compartilhamento. */
+function cabecalho(s, { titulo, descricao, url, imagem, imagemAlt, tipo = 'website', extra = '' }) {
+  s = s.replace(/<title>[^<]*<\/title>/, `<title>${esc(titulo)}</title>`);
+  s = s.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(descricao)}">`);
+  s = s.replace(/<meta property="og:type" content="[^"]*">/, `<meta property="og:type" content="${tipo}">`);
+  s = s.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(titulo)}">`);
+  s = s.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(descricao)}">`);
+  const seo = [
+    `<link rel="canonical" href="${url}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:image" content="${abs(imagem)}">`,
+    `<meta property="og:image:alt" content="${esc(imagemAlt)}">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    extra
+  ].filter(Boolean).join('\n');
+  return s.replace(/(<title>[^<]*<\/title>)/, `$1\n<!-- seo -->\n${seo}\n<!-- /seo -->`);
+}
+
+/* ---------- páginas de perfume ---------- */
+function paginaPerfume(p) {
+  const url = abs(`perfume-${p.slug}.html`);
+  const resumo = (p.desc && p.desc[0]) || `${p.nome}, de ${p.marca}.`;
+  const titulo = `${p.nome} · ${p.marca} · ${SITE}`;
+  const descricao = clip(`${p.nome} (${p.marca})${p.preco ? ` por ${reais(p.preco)}` : ''}. ${resumo}`);
+  const imagem = imgOg(p);
+  const produto = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.nome,
+    brand: { '@type': 'Brand', name: p.marca },
+    category: `Perfume ${p.cat.toLowerCase()}`,
+    sku: p.slug,
+    image: [abs(p.foto || imagem)],
+    description: (p.desc || [resumo]).join(' '),
+    url
+  };
+  if (p.preco) {
+    produto.offers = { '@type': 'Offer', price: p.preco.toFixed(2), priceCurrency: 'BRL', url, seller: { '@type': 'Organization', name: SITE } };
+  }
+  const trilha = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Perfumes', item: abs('catalogo.html') },
+      { '@type': 'ListItem', position: 3, name: plural[p.cat] || p.cat, item: abs(`catalogo.html?cat=${encodeURIComponent(p.cat)}`) },
+      { '@type': 'ListItem', position: 4, name: p.nome, item: url }
+    ]
+  };
+  let s = cabecalho(MODELO, {
+    titulo, descricao, url, imagem, imagemAlt: `Frasco de ${p.nome}, ${p.marca}`, tipo: 'product',
+    extra: [p.preco ? `<meta property="product:price:amount" content="${p.preco.toFixed(2)}">\n<meta property="product:price:currency" content="BRL">` : '', jsonld(produto), jsonld(trilha)].filter(Boolean).join('\n')
+  });
+  s = trocar(s, '<body class="pg-perfume tema-neutro">', `<body class="pg-perfume tema-neutro" data-produto="${p.id}">`, 'body');
+  /* Conteúdo já escrito no HTML (buscadores e quem está sem JavaScript); o JavaScript monta a ficha completa por cima. */
+  const pre = `<div class="pdp-pre">
+      <p class="brand">${esc(p.marca)}</p>
+      <h1>${esc(p.nome)}</h1>
+      ${(p.desc || [resumo]).map((d) => `<p>${esc(d)}</p>`).join('\n      ')}
+      <p class="pdp-pre-price"><b>${p.preco ? reais(p.preco) : 'Preço sob consulta'}</b></p>
+      <p>Para comprar, fale com a gente pelo WhatsApp: ${WHATS_TXT}.</p>
+    </div>`;
+  s = s.replace(/<noscript><p class="empty">[^<]*<\/p><\/noscript>/, pre);
+  return s;
+}
+
+/* ---------- páginas de texto ---------- */
+const TEXTOS = {
+  sobre: {
+    titulo: 'Sobre a Maré de Essências',
+    descricao: 'Loja online de perfumes em Eldorado do Sul (RS), com curadoria de masculinos, femininos, unissex, árabes e nicho. Atendimento pelo WhatsApp.',
+    eyebrow: 'Nossa história',
+    h1: 'Mais que perfume, <em>um jeito de se sentir.</em>',
+    corpo: `
+      <p>A Maré de Essências nasce da paixão por fragrâncias e pela sensação de encontrar aquela que parece feita para você. Como a maré, cada pessoa muda ao longo do dia, e o perfume acompanha.</p>
+      <p>Somos uma loja online de Eldorado do Sul, no Rio Grande do Sul. Não temos loja física: todo o atendimento é feito pelo WhatsApp, com calma e sem pressão para comprar.</p>
+      <h2>O que você encontra aqui</h2>
+      <ul>
+        <li>Clássicos que todo mundo ama e lançamentos das grandes marcas.</li>
+        <li>Perfumes árabes, de nicho e opções nacionais.</li>
+        <li>Ficha completa de cada perfume: família olfativa, notas, concentração e ocasião.</li>
+        <li>Ajuda para escolher ou presentear: é só chamar no WhatsApp.</li>
+      </ul>
+      <p><a class="btn btn-gold" href="catalogo.html">Ver os perfumes</a></p>`
+  },
+  'como-comprar': {
+    titulo: 'Como comprar',
+    descricao: 'Monte sua sacola no site, envie o pedido pelo WhatsApp e pague com Pix ou cartão. Entrega em Eldorado do Sul e região e envio para todo o Brasil.',
+    eyebrow: 'Passo a passo',
+    h1: 'Como comprar <em>na Maré de Essências</em>',
+    corpo: `
+      <ol class="texto-passos">
+        <li><b>Escolha seus perfumes.</b> Toque em “Comprar” na página do perfume ou no cartão do catálogo. Ele vai para a sua sacola.</li>
+        <li><b>Confira a sacola.</b> Ajuste as quantidades e escolha a entrega e a forma de pagamento.</li>
+        <li><b>Envie o pedido pelo WhatsApp.</b> O botão “Enviar pedido pelo WhatsApp” abre a conversa com tudo escrito: perfumes, quantidades, total dos itens, entrega e pagamento.</li>
+        <li><b>Confirmamos na conversa.</b> Conferimos a disponibilidade e informamos o valor da entrega ou do frete e o prazo.</li>
+        <li><b>Pague e receba.</b> Enviamos a chave Pix ou um link de pagamento para cartão. Depois do pagamento, combinamos a entrega ou fazemos o envio.</li>
+      </ol>
+      <h2>Entrega</h2>
+      <ul>
+        <li><b>Eldorado do Sul e região:</b> entrega combinada pelo WhatsApp, com dia e valor informados antes do pagamento.</li>
+        <li><b>Outras cidades:</b> envio para todo o Brasil pelos Correios ou por transportadora. O frete é calculado pelo CEP e informado na conversa.</li>
+      </ul>
+      <h2>Pagamento</h2>
+      <ul>
+        <li><b>Pix:</b> enviamos a chave na conversa.</li>
+        <li><b>Cartão de crédito:</b> enviamos um link de pagamento seguro. As condições de parcelamento aparecem no próprio link.</li>
+      </ul>
+      <p>O site não recebe pagamentos nem guarda dados de cartão: tudo é feito na conversa e no link de pagamento.</p>
+      <p><a class="btn btn-gold" href="catalogo.html">Começar meu pedido</a></p>`
+  },
+  'trocas-e-devolucoes': {
+    titulo: 'Trocas e devoluções',
+    descricao: 'Como funcionam a desistência da compra, as trocas e os problemas com o produto na Maré de Essências, conforme o Código de Defesa do Consumidor.',
+    eyebrow: 'Atendimento',
+    h1: 'Trocas e <em>devoluções</em>',
+    corpo: `
+      <p>Queremos que você fique feliz com o seu perfume. Se algo não sair como esperado, fale com a gente pelo WhatsApp ${WHATS_TXT}.</p>
+      <h2>Desistência da compra</h2>
+      <p>Como a compra é feita a distância, você pode desistir em até <b>7 dias corridos</b> a partir do recebimento, conforme o artigo 49 do Código de Defesa do Consumidor. O perfume deve voltar sem uso, na embalagem original e lacrada. Devolvemos o valor pago, incluindo o frete de envio.</p>
+      <h2>Produto com problema</h2>
+      <p>Se o perfume chegar danificado, vazando ou diferente do pedido, avise em até <b>30 dias</b> do recebimento, de preferência com fotos. Combinamos a troca ou a devolução do valor, conforme o Código de Defesa do Consumidor.</p>
+      <h2>Como pedir</h2>
+      <ol class="texto-passos">
+        <li>Chame no WhatsApp e informe o pedido e o motivo.</li>
+        <li>Combinamos a forma de devolução do perfume.</li>
+        <li>Depois de recebermos e conferirmos o produto, fazemos a troca ou devolvemos o valor pela mesma forma de pagamento.</li>
+      </ol>
+      <p>Por questões de higiene, não aceitamos de volta perfumes usados, a não ser em caso de defeito.</p>`
+  },
+  privacidade: {
+    titulo: 'Privacidade',
+    descricao: 'O site da Maré de Essências não tem cadastro e não coleta dados pessoais. Veja como funcionam a sacola e o pedido pelo WhatsApp.',
+    eyebrow: 'Seus dados',
+    h1: 'Política de <em>privacidade</em>',
+    corpo: `
+      <p>O site da Maré de Essências não tem cadastro, não usa cookies de rastreamento e não envia seus dados para servidores da loja.</p>
+      <h2>Sacola</h2>
+      <p>Os perfumes que você coloca na sacola ficam guardados <b>só no seu navegador</b>, para não se perderem se você fechar a página. Para apagar, remova os itens da sacola ou limpe os dados do site no seu navegador.</p>
+      <h2>Pedido pelo WhatsApp</h2>
+      <p>Ao enviar o pedido, o WhatsApp abre com a mensagem pronta. O nome, o bairro ou o CEP só são enviados se você preencher e mandar a mensagem. Usamos essas informações apenas para atender o pedido, calcular a entrega e fazer o envio, conforme a Lei Geral de Proteção de Dados (LGPD).</p>
+      <h2>Serviços de terceiros</h2>
+      <ul>
+        <li>As fontes do site são carregadas do Google Fonts.</li>
+        <li>O site é hospedado no GitHub Pages.</li>
+        <li>Pagamentos por cartão acontecem no site da empresa do link de pagamento, que tem a própria política de privacidade.</li>
+      </ul>
+      <p>Para pedir a exclusão de uma conversa ou tirar dúvidas, fale com a gente pelo WhatsApp ${WHATS_TXT}.</p>`
+  }
+};
+
+function paginaTexto(chave, t) {
+  const url = abs(`${chave}.html`);
+  let s = cabecalho(MODELO, {
+    titulo: `${t.titulo} · ${SITE}`, descricao: t.descricao, url, imagem: IMG_PADRAO, imagemAlt: SITE
+  });
+  s = trocar(s, '<script src="js/perfume.js?', '<script src="js/texto.js?', 'script da página');
+  s = trocar(s, '<body class="pg-perfume tema-neutro">', '<body class="pg-texto tema-neutro">', 'body');
+  s = s.replace(/<main id="principal">[\s\S]*?<\/main>/, `<main id="principal">
+  <article class="texto">
+    <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><span aria-current="page">${esc(t.titulo)}</span></nav>
+    <span class="eyebrow">${esc(t.eyebrow)}</span>
+    <h1>${t.h1}</h1>
+    ${t.corpo.trim()}
+  </article>
+</main>`);
+  return s;
+}
+
+function pagina404() {
+  let s = paginaTexto('404', {
+    titulo: 'Página não encontrada',
+    descricao: 'Esta página não existe ou mudou de endereço.',
+    eyebrow: 'Erro 404',
+    h1: 'Não achamos <em>esta página.</em>',
+    corpo: `<p>Ela pode ter mudado de endereço ou o link está incompleto.</p>
+    <p><a class="btn btn-gold" href="catalogo.html">Ver todos os perfumes</a> <a class="btn btn-outline" href="index.html">Ir para o início</a></p>`
+  });
+  /* A 404 aparece em qualquer endereço: os caminhos partem da raiz do site. */
+  s = s.replace('<head>', `<head>\n<base href="${new URL(SITE_URL).pathname}">`);
+  s = s.replace(/<link rel="canonical"[^>]*>\n/, '').replace(/<meta property="og:url"[^>]*>\n/, '');
+  return s.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"');
+}
+
+/* ---------- bloco SEO das páginas principais ---------- */
+function seoPrincipal(arquivo, { titulo, descricao, url, extra }) {
+  let s = ler(arquivo).replace(/\n<!-- seo -->[\s\S]*?<!-- \/seo -->/, '');
+  s = cabecalho(s, { titulo, descricao, url, imagem: IMG_PADRAO, imagemAlt: SITE, extra });
+  gravar(arquivo, s);
+}
+
+/* ---------- gerar ---------- */
+for (const f of fs.readdirSync(ROOT)) if (/^perfume-.+\.html$/.test(f)) fs.unlinkSync(path.join(ROOT, f));
+for (const p of PRODUTOS) gravar(`perfume-${p.slug}.html`, paginaPerfume(p));
+for (const [chave, t] of Object.entries(TEXTOS)) gravar(`${chave}.html`, paginaTexto(chave, t));
+gravar('404.html', pagina404());
+
+const loja = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  name: SITE,
+  url: SITE_URL,
+  image: abs(IMG_PADRAO),
+  telephone: '+55 51 99626-3127',
+  address: { '@type': 'PostalAddress', addressLocality: 'Eldorado do Sul', addressRegion: 'RS', addressCountry: 'BR' },
+  paymentAccepted: 'Pix, cartão de crédito',
+  currenciesAccepted: 'BRL'
+};
+seoPrincipal('index.html', {
+  titulo: `${SITE} · Perfumaria`,
+  descricao: 'Perfumes masculinos, femininos, unissex, árabes e de nicho com preço, ficha completa e pedido pelo WhatsApp. Entrega em Eldorado do Sul e envio para todo o Brasil.',
+  url: SITE_URL,
+  extra: jsonld(loja)
+});
+seoPrincipal('catalogo.html', {
+  titulo: `Perfumes · ${SITE}`,
+  descricao: 'Catálogo completo da Maré de Essências: filtre por coleção, família olfativa e marca, compare preços e monte seu pedido.',
+  url: abs('catalogo.html')
+});
+
+const urls = ['', 'catalogo.html', ...Object.keys(TEXTOS).map((k) => `${k}.html`), ...PRODUTOS.map((p) => `perfume-${p.slug}.html`)];
+gravar('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${abs(u)}</loc><lastmod>${hoje}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+gravar('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
+
+console.log(`Gerado: ${PRODUTOS.length} páginas de perfume, ${Object.keys(TEXTOS).length} páginas de texto, 404, sitemap.xml e robots.txt (${SITE_URL}).`);

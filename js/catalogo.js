@@ -92,7 +92,9 @@
 
     /* Resultados */
     let res = filtrar();
-    if (st.sort === 'nome') res.sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+    if (st.sort === 'menor-preco') res.sort((a, b) => (a.preco || Infinity) - (b.preco || Infinity));
+    else if (st.sort === 'maior-preco') res.sort((a, b) => (b.preco || -1) - (a.preco || -1));
+    else if (st.sort === 'nome') res.sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
     else if (st.sort === 'marca') res.sort((a, b) => a.marca.localeCompare(b.marca, 'pt') || a.nome.localeCompare(b.nome, 'pt'));
     else res.sort(M.comFotoPrimeiro);
     $('#result-count').textContent = `${res.length} perfume${res.length === 1 ? '' : 's'}`;

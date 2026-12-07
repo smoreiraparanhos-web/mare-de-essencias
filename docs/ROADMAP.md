@@ -122,3 +122,10 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - O botão "Enviar pedido pelo WhatsApp" monta a mensagem completa, no formato do kit de negócio local (um ícone e uma informação por linha, "Total dos itens" porque o frete é combinado na conversa).
 - A sacola fica salva no navegador (localStorage `mare-sacola`); a seleção antiga é aproveitada.
 - Preços: objeto `precos` em `js/produtos.js`, a preencher com a lista da loja.
+
+## Catálogo com preços e padrão de site completo
+- Lista de preços da loja (50 perfumes, 07/12/2026) aplicada: 11 perfumes que já estavam no site e 39 novos, com ficha completa (subfamília, concentração, ocasião, notas e descrição). Total: 104 perfumes, 50 com preço.
+- Notas dos novos conferidas nos sites das marcas ou em fichas de lojas que concordam entre si. A conferir com a loja: Montblanc Signature Absolue Elixir (a linha tem Signature Absolue e Signature Elixir) e Lacoste Pour Homme (sem pirâmide confiável).
+- Novos sem foto aparecem com ilustração: enviar fotos para `assets/produtos/`.
+- Página própria por perfume, gerada por `scripts/gerar-paginas.js` (título, descrição, imagem JPG para o WhatsApp, schema.org/Product com preço, trilha de navegação), páginas Sobre, Como comprar, Trocas e devoluções, Privacidade, 404, sitemap.xml e robots.txt.
+- Catálogo com ordem por menor e maior preço; destaques mostram primeiro os perfumes com foto e preço.

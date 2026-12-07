@@ -5,6 +5,19 @@ Site estático e responsivo de uma loja de perfumes que vende pelo WhatsApp. O c
 ## Preços
 Em `js/produtos.js`, preencha o objeto `precos` (id do perfume -> valor em reais). Perfume sem preço aparece como "Preço sob consulta" e entra no pedido como "valor a confirmar".
 
+## Páginas geradas (SEO e compartilhamento)
+Cada perfume tem uma página própria (`perfume-<marca>-<nome>.html`) com título, descrição, imagem de compartilhamento e dados estruturados de produto. Também são geradas `sobre.html`, `como-comprar.html`, `trocas-e-devolucoes.html`, `privacidade.html`, `404.html`, `sitemap.xml` e `robots.txt`, além do bloco de SEO de `index.html` e `catalogo.html`.
+
+Depois de mudar perfumes, preços ou fotos, rode (Node.js 18 ou mais novo):
+
+```bash
+node scripts/gerar-paginas.js
+```
+
+Com domínio próprio: `SITE_URL=https://www.seudominio.com.br/ node scripts/gerar-paginas.js`. Não edite as páginas geradas à mão: o modelo é `perfume.html`. As imagens de compartilhamento ficam em `assets/og/` (JPG 1200x630).
+
+Ao mudar `css/` ou `js/`, aumente o número `?v=` nos links de `index.html`, `catalogo.html` e `perfume.html` e rode o gerador.
+
 ## Executar
 Rode um servidor local na pasta do projeto (`npx http-server`) e abra o endereço mostrado. Abrir o `index.html` direto também funciona.
 

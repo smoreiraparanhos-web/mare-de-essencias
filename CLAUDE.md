@@ -12,4 +12,5 @@ Estrutura de loja inspirada em perfumarias online (banner em carrossel, família
 - Respeitar acessibilidade, mobile, redução de movimento e desempenho.
 - Analisar antes de refatorar; testar antes de declarar pronto.
 - Não copiar identidade, textos, logo ou imagens de outras lojas (O Boticário, The King of Parfums ou qualquer outra). Inspiração de estrutura é permitida.
+- As páginas `perfume-*.html`, as páginas de texto, `404.html`, `sitemap.xml` e `robots.txt` são geradas por `scripts/gerar-paginas.js`: edite o modelo (`perfume.html`) ou o script e rode o gerador de novo.
 - Atualizar docs/ROADMAP.md após alterações relevantes.

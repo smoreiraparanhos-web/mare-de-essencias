@@ -1,13 +1,13 @@
 /*
- * Maré de Essências: página do perfume (perfume.html?id=13).
- * Foto, ficha completa, pirâmide olfativa e consulta pelo WhatsApp. Sem preço: "sob consulta".
+ * Maré de Essências: página do perfume (perfume-<slug>.html, gerada; ou perfume.html?id=13).
+ * Foto, ficha completa, pirâmide olfativa, preço e botão Comprar (sacola com pedido pelo WhatsApp).
  */
 (() => {
   'use strict';
 
   const M = window.Mare;
   const { $ } = M;
-  const p = M.byId(new URLSearchParams(location.search).get('id'));
+  const p = M.byId(document.body.dataset.produto || new URLSearchParams(location.search).get('id'));
   const pdp = $('#pdp');
 
   if (!p) {
