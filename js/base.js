@@ -26,6 +26,16 @@
   const temas = ['tema-masculino', 'tema-feminino', 'tema-unissex', 'tema-arabe', 'tema-nicho', 'tema-teen', 'tema-neutro'];
   const aplicarTema = (el, cat) => { el.classList.remove(...temas); el.classList.add(tema(cat)); };
 
+  /* Faixas de preço (pelo preço do tamanho padrão, o mesmo do cartão). Usadas no catálogo (?preco=ate-300) e em "Presente na medida". */
+  const faixas = [
+    { id: 'ate-300', nome: 'Até R$ 300', min: 0, max: 300 },
+    { id: '300-500', nome: 'R$ 300 a R$ 500', min: 300, max: 500 },
+    { id: '500-800', nome: 'R$ 500 a R$ 800', min: 500, max: 800 },
+    { id: '800-mais', nome: 'Acima de R$ 800', min: 800, max: Infinity }
+  ];
+  const faixaPorId = Object.fromEntries(faixas.map((f) => [f.id, f]));
+  const naFaixa = (p, id) => { const f = faixaPorId[id]; return !!(f && p.preco && p.preco >= f.min && p.preco < f.max); };
+
   const byId = (id) => D.produtos.find((p) => p.id === Number(id));
   const comFotoPrimeiro = (a, b) => ((b.foto ? 2 : 0) + (b.preco ? 1 : 0)) - ((a.foto ? 2 : 0) + (a.preco ? 1 : 0));
   /* Cada perfume tem uma página própria (gerada por scripts/gerar-paginas.js). */
@@ -351,6 +361,6 @@
   window.Mare = {
     ...D, $, $$, reduceMotion, byId, comFotoPrimeiro, linkProduto, esc, mix,
     WHATS_TXT, waLink, waProduto, waIcon, plural, famPlural, tema, aplicarTema, ocasioes, ocasiaoPorId, dicasOcasiao,
-    bottleSVG, media, mediaAttrs, card, heart, sacola, selected: sacola, naSacola, rotuloTamanho, reais, precoTexto, syncFavs, abrirSelecao, buscar, initShell, revelar, atraso
+    faixas, faixaPorId, naFaixa, bottleSVG, media, mediaAttrs, card, heart, sacola, selected: sacola, naSacola, rotuloTamanho, reais, precoTexto, syncFavs, abrirSelecao, buscar, initShell, revelar, atraso
   };
 })();

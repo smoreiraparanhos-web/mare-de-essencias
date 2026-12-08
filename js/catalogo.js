@@ -35,7 +35,7 @@
   const st = {
     cat: M.colecoes.includes(params.get('cat')) ? params.get('cat') : '',
     familia: new Set(lista('familia')), marca: new Set(lista('marca')),
-    conc: new Set(lista('conc')), ocasiao: new Set(lista('ocasiao')),
+    conc: new Set(lista('conc')), ocasiao: new Set(lista('ocasiao')), preco: new Set(lista('preco').filter((v) => M.faixaPorId[v])),
     q: params.get('q') || '', sort: params.get('ordem') || 'destaques'
   };
 
@@ -66,7 +66,8 @@
       (ignorar === 'familia' || !st.familia.size || st.familia.has(p.familia)) &&
       (ignorar === 'marca' || !st.marca.size || st.marca.has(p.marca)) &&
       (ignorar === 'conc' || !st.conc.size || st.conc.has(concGrupo(p))) &&
-      (ignorar === 'ocasiao' || !st.ocasiao.size || [...st.ocasiao].some((o) => temOcasiao(p, o))));
+      (ignorar === 'ocasiao' || !st.ocasiao.size || [...st.ocasiao].some((o) => temOcasiao(p, o))) &&
+      (ignorar === 'preco' || !st.preco.size || [...st.preco].some((f) => M.naFaixa(p, f))));
   }
 
   function opcoes(el, chave, valores, contar, rotulo = (v) => v) {
@@ -85,6 +86,10 @@
       const id = [...st.ocasiao][0];
       Object.assign(t, { eyebrow: 'Para cada ocasião', titulo: `Perfumes para <em>${tituloOcasiao[id] || nomeOcasiao(id).toLowerCase()}</em>`, intro: introOcasiao[id] || t.intro });
     }
+    if (!st.cat && st.preco.size === 1 && !st.ocasiao.size) {
+      const f = M.faixaPorId[[...st.preco][0]];
+      Object.assign(t, { eyebrow: 'Presente na medida', titulo: `Perfumes <em>${f.min && f.max < Infinity ? 'de ' : ''}${f.nome.replace(/^A/, 'a')}</em>` });
+    }
     $('#cat-title').textContent = t.titulo.replace(/<[^>]+>/g, '');
     document.title = `${st.cat ? 'Perfumes ' + M.plural[st.cat].toLowerCase() : 'Todos os perfumes'} · Maré de Essências`;
     $$('[data-nav]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (st.cat || 'todos')));
@@ -95,6 +100,7 @@
     opcoes($('#f-familia'), 'familia', M.familias, (v) => base('familia').filter((p) => p.familia === v).length, (v) => M.famPlural[v]);
     opcoes($('#f-marca'), 'marca', marcas, (v) => base('marca').filter((p) => p.marca === v).length);
     opcoes($('#f-conc'), 'conc', concs, (v) => base('conc').filter((p) => concGrupo(p) === v).length);
+    opcoes($('#f-preco'), 'preco', M.faixas.map((f) => f.id), (v) => base('preco').filter((p) => M.naFaixa(p, v)).length, (v) => M.faixaPorId[v].nome);
     opcoes($('#f-ocasiao'), 'ocasiao', ocasioes, (v) => base('ocasiao').filter((p) => temOcasiao(p, v)).length, nomeOcasiao);
 
     /* Resultados */
@@ -119,13 +125,13 @@
 
     /* Filtros ativos */
     const ativos = [];
-    ['familia', 'marca', 'conc', 'ocasiao'].forEach((k) => st[k].forEach((v) => ativos.push([k, v, k === 'familia' ? M.famPlural[v] : k === 'ocasiao' ? nomeOcasiao(v) : v])));
+    ['preco', 'familia', 'marca', 'conc', 'ocasiao'].forEach((k) => st[k].forEach((v) => ativos.push([k, v, k === 'familia' ? M.famPlural[v] : k === 'ocasiao' ? nomeOcasiao(v) : k === 'preco' ? M.faixaPorId[v].nome : v])));
     if (st.q) ativos.push(['q', st.q, `“${st.q}”`]);
     $('#active-filters').innerHTML = ativos.map(([k, v, l]) => `<button class="af" data-rm="${k}" data-v="${M.esc(v)}" aria-label="Remover filtro ${M.esc(l)}">${M.esc(l)} <span aria-hidden="true">×</span></button>`).join('')
       + (ativos.length > 1 ? '<button class="link-btn" data-clear>Limpar tudo</button>' : '');
 
     /* Botão de filtros mostra quantos estão ligados */
-    const nAtivos = ['familia', 'marca', 'conc', 'ocasiao'].reduce((s, k) => s + st[k].size, 0);
+    const nAtivos = ['preco', 'familia', 'marca', 'conc', 'ocasiao'].reduce((s, k) => s + st[k].size, 0);
     const badge = $('#filters-badge');
     badge.hidden = !nAtivos; badge.textContent = nAtivos;
     $('#open-filters').setAttribute('aria-label', nAtivos ? `Filtros, ${nAtivos} ${nAtivos === 1 ? 'ativo' : 'ativos'}` : 'Filtros');
@@ -133,13 +139,13 @@
     /* Endereço */
     const u = new URLSearchParams();
     if (st.cat) u.set('cat', st.cat);
-    ['familia', 'marca', 'conc', 'ocasiao'].forEach((k) => st[k].size && u.set(k, [...st[k]].join(',')));
+    ['preco', 'familia', 'marca', 'conc', 'ocasiao'].forEach((k) => st[k].size && u.set(k, [...st[k]].join(',')));
     if (st.q) u.set('q', st.q);
     if (st.sort !== 'destaques') u.set('ordem', st.sort);
     history.replaceState(null, '', u.toString() ? `?${u}` : location.pathname);
   }
 
-  function limpar() { ['familia', 'marca', 'conc', 'ocasiao'].forEach((k) => st[k].clear()); st.q = ''; search.value = ''; render(); }
+  function limpar() { ['preco', 'familia', 'marca', 'conc', 'ocasiao'].forEach((k) => st[k].clear()); st.q = ''; search.value = ''; render(); }
 
   /* Eventos */
   $('#filters').addEventListener('change', (e) => {
