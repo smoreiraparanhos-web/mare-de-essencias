@@ -195,3 +195,8 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Botão do menu com borda dourada e cantos arredondados.
 - Até 640px: faixa de aviso em uma linha, seções mais curtas, banner com título, busca e um cartão de produto (sem textos extras), marcas em linha deslizante, coleções em grade 2x3, notas escondidas nos cartões, conversa de exemplo escondida, rodapé em 2 colunas.
 - Desktop sem mudanças. Página inicial no celular caiu de ~11.000px para ~7.300px de altura.
+
+## Edição 17: catálogo todo sob encomenda
+- A loja passou a vender todos os perfumes sob encomenda (dropshipping). `todosEncomenda = true` em `js/produtos.js` marca o catálogo inteiro.
+- Com tudo sob encomenda, os cartões não levam etiqueta (seria igual em todos) e o pedido no WhatsApp não repete "[sob encomenda]" por item. A página do perfume mostra o aviso: disponibilidade e prazo confirmados no WhatsApp antes do pagamento.
+- Para voltar a marcar só alguns perfumes: `todosEncomenda = false` e ids na lista `encomenda`.
