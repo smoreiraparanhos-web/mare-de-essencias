@@ -146,3 +146,13 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Sacola guarda o tamanho (chave "id:ml"), mostra o tamanho no item e na mensagem do WhatsApp; sacolas antigas são convertidas para o tamanho padrão (100 ml ou o maior).
 - Dados estruturados com AggregateOffer (menor e maior preço) quando há mais de um tamanho.
 - A conferir com a loja (da própria tabela): tamanhos menores mais caros que os maiores em Amber Oud Gold, Ombré Leather, Botica 214 Verano, Montblanc Individuel, Thank U Next e Be Delicious 30 ml; Hawas for Him (R$ 911,86) bem acima de outros anúncios; Impression In Black sem volume informado.
+
+## Edição 11: página inicial que ajuda a decidir e catálogo limpo
+- Preço do cartão = preço do tamanho padrão (100 ml ou o maior), sem "a partir de".
+- Teen com cores mais fortes (violeta, rosa e verde-água).
+- Catálogo sem o bloco escuro do topo e sem a fileira repetida de coleções (o menu do cabeçalho já faz isso); filtros numa gaveta aberta pelo botão "Filtros", com selo de quantos estão ligados e fundo escuro que fecha ao tocar.
+- Banner: frase nova, atalhos por ocasião e vitrine com três perfumes reais com preço (entrada suave; sem movimento para quem pede menos movimento).
+- "Como escolher" (pirâmide) virou o teste "Três respostas, o perfume certo": para quem, momento e tipo de cheiro; sugestões com foto e preço mudam a cada resposta, dica de concentração, link para o catálogo filtrado e mensagem pronta no WhatsApp com as respostas.
+- "Nossa história" virou "Por que comprar com a Maré": quatro motivos curtos e o perfume em destaque com botão Comprar. O texto da história segue em sobre.html.
+- "Monte sua sacola" virou "Do site ao seu perfume em três passos", com exemplo da conversa no WhatsApp.
+- Fotos que faltam (Santal 33, Quasar Classic, Chance Eau Splendide, Diamonds for Men, Lacoste Pour Homme): Sephora, Beleza na Web, Boticário e Amazon bloqueiam acesso automático; dependem de foto do fornecedor.

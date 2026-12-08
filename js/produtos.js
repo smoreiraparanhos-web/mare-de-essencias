@@ -663,8 +663,7 @@
   });
 
   /* Preços por tamanho (tabela da loja, dez/2026): id -> [[ml, preço], ...]. ml 0 = tamanho não informado.
-     Perfume com tamanhos usa o menor preço como "a partir de"; o tamanho padrão do botão Comprar é o de 100 ml
-     (ou o maior disponível). */
+     O tamanho padrão (cartões e botão Comprar) é o de 100 ml, ou o maior disponível. */
   const tamanhos = {
     1: [[30, 501.72], [100, 818.01]],
     4: [[100, 1299.50]],
@@ -725,9 +724,9 @@
     const p = produtos.find((x) => x.id === Number(id));
     if (!p) return;
     p.tamanhos = lista.map(([ml, v]) => ({ ml, preco: v }));
-    p.preco = Math.min(...lista.map(([, v]) => v));
-    const t100 = lista.find(([ml]) => ml === 100);
-    p.tamanhoPadrao = (t100 || lista[lista.length - 1])[0];
+    const padrao = lista.find(([ml]) => ml === 100) || lista[lista.length - 1];
+    p.tamanhoPadrao = padrao[0];
+    p.preco = padrao[1];  /* preço mostrado nos cartões = o do tamanho que o botão Comprar põe na sacola */
   });
 
   /* Ocasiões de uso, tiradas do campo `ocasiao` da ficha e da família olfativa.

@@ -85,14 +85,9 @@
       const id = [...st.ocasiao][0];
       Object.assign(t, { eyebrow: 'Para cada ocasião', titulo: `Perfumes para <em>${tituloOcasiao[id] || nomeOcasiao(id).toLowerCase()}</em>`, intro: introOcasiao[id] || t.intro });
     }
-    $('#cat-eyebrow').textContent = t.eyebrow;
-    $('#cat-title').innerHTML = t.titulo;
-    $('#cat-intro').textContent = t.intro;
-    $('#crumb-cat').innerHTML = st.cat ? `<span aria-hidden="true">›</span><span aria-current="page">${M.plural[st.cat]}</span>` : '';
+    $('#cat-title').textContent = t.titulo.replace(/<[^>]+>/g, '');
     document.title = `${st.cat ? 'Perfumes ' + M.plural[st.cat].toLowerCase() : 'Todos os perfumes'} · Maré de Essências`;
-    $$('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === st.cat));
     $$('[data-nav]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === (st.cat || 'todos')));
-    $$('[data-chip]').forEach((b) => b.setAttribute('aria-pressed', st.familia.has(b.dataset.chip)));
 
     /* Opções dos filtros com contagem */
     const base = (ign) => filtrar(ign);
@@ -129,6 +124,12 @@
     $('#active-filters').innerHTML = ativos.map(([k, v, l]) => `<button class="af" data-rm="${k}" data-v="${M.esc(v)}" aria-label="Remover filtro ${M.esc(l)}">${M.esc(l)} <span aria-hidden="true">×</span></button>`).join('')
       + (ativos.length > 1 ? '<button class="link-btn" data-clear>Limpar tudo</button>' : '');
 
+    /* Botão de filtros mostra quantos estão ligados */
+    const nAtivos = ['familia', 'marca', 'conc', 'ocasiao'].reduce((s, k) => s + st[k].size, 0);
+    const badge = $('#filters-badge');
+    badge.hidden = !nAtivos; badge.textContent = nAtivos;
+    $('#open-filters').setAttribute('aria-label', nAtivos ? `Filtros, ${nAtivos} ${nAtivos === 1 ? 'ativo' : 'ativos'}` : 'Filtros');
+
     /* Endereço */
     const u = new URLSearchParams();
     if (st.cat) u.set('cat', st.cat);
@@ -147,12 +148,6 @@
     i.checked ? st[i.dataset.f].add(i.value) : st[i.dataset.f].delete(i.value);
     render();
   });
-  $$('[data-cat]').forEach((b) => b.addEventListener('click', () => { st.cat = b.dataset.cat; st.marca.clear(); render(); }));
-  $$('[data-chip]').forEach((b) => b.addEventListener('click', () => {
-    const v = b.dataset.chip;
-    st.familia.has(v) ? st.familia.delete(v) : st.familia.add(v);
-    render();
-  }));
   let timer;
   search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { st.q = search.value; render(); }, 150); });
   sort.addEventListener('change', () => { st.sort = sort.value; render(); });
@@ -172,11 +167,16 @@
 
   /* Filtros no celular (painel lateral) */
   const painel = $('#filters'), abrir = $('#open-filters');
-  const setPainel = (on) => { painel.classList.toggle('open', on); abrir.setAttribute('aria-expanded', on); document.body.classList.toggle('no-scroll', on); if (on) $('#close-filters').focus(); };
+  const fundo = document.createElement('div');
+  fundo.className = 'filters-backdrop'; fundo.hidden = true;
+  painel.after(fundo);
+  fundo.addEventListener('click', () => { setPainel(false); abrir.focus(); });
+  const setPainel = (on) => { fundo.hidden = !on; painel.classList.toggle('open', on); abrir.setAttribute('aria-expanded', on); document.body.classList.toggle('no-scroll', on); if (on) $('#close-filters').focus(); };
   abrir.addEventListener('click', () => setPainel(true));
   $('#close-filters').addEventListener('click', () => { setPainel(false); abrir.focus(); });
   $('#apply-filters').addEventListener('click', () => { setPainel(false); abrir.focus(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && painel.classList.contains('open')) { setPainel(false); abrir.focus(); } });
+
 
   render();
   M.initShell();
