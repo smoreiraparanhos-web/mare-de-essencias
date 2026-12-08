@@ -259,7 +259,8 @@ const loja = {
   telephone: '+55 51 99626-3127',
   address: { '@type': 'PostalAddress', addressLocality: 'Eldorado do Sul', addressRegion: 'RS', addressCountry: 'BR' },
   paymentAccepted: 'Pix, cartão de crédito',
-  currenciesAccepted: 'BRL'
+  currenciesAccepted: 'BRL',
+  sameAs: ['https://www.instagram.com/smp_paranhos/']
 };
 seoPrincipal('index.html', {
   titulo: `${SITE} · Perfumaria`,
