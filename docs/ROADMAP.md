@@ -181,3 +181,11 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Presente na medida: fotos do leque dimensionadas pela altura, sem corte em tela larga.
 - Desenho de cada coleção em estilo gravura fina (SVG em `assets/bg/motivo-*.svg`, gerados por script; usados como máscara com a cor do tema): Masculinos planeta com anel e lua, Femininos peônia com botões e folhas, Unissex astrolábio com sol e lua, Árabes lua crescente e lanterna, Nicho diamante lapidado e constelações, Teen estrela cadente e brilhos (sem figuras infantis). Aparecem nos cartões "Compre por coleção", nas laterais da faixa do catálogo (telas largas) e na página do perfume. Só ilustração, sem texto.
 - Sob encomenda (dropshipping): lista `encomenda` em js/produtos.js. Perfume marcado mostra "Sob encomenda" no cartão e um aviso na página (sai do fornecedor; disponibilidade e prazo confirmados no WhatsApp antes do pagamento), e o pedido no WhatsApp leva "[sob encomenda]". Lista vazia por enquanto.
+
+## Edição 15: página inicial enxuta e compra mais direta
+- Página inicial no celular caiu de cerca de 19.500 px para 11.000 px (12 para 8 seções). Saíram as seções que repetiam vitrine: Famílias olfativas (virou atalhos "Ou comece pelo cheiro" abaixo das coleções), Para cada ocasião (o teste de 3 perguntas já pergunta o momento; o catálogo mantém o filtro), Coleções em abas, faixa "Como atendemos" e "Por que comprar". Ordem: banner, marcas, coleções, mais amados, Top 5, presentes, teste, como comprar.
+- Top 5 no celular desliza na horizontal.
+- Página do perfume: três garantias reais logo abaixo do Comprar (paga só depois de confirmar no WhatsApp; Pix ou cartão por link; entrega em Eldorado do Sul e envio para todo o Brasil). Barra fixa no celular com nome, preço, tamanho e Comprar quando o botão principal sai da tela (o botão do WhatsApp sobe para não cobrir).
+- Sacola: ao comprar, abre com a confirmação "X entrou na sacola" e o botão "Continuar vendo perfumes". Ao pôr na sacola pelo ícone, aparece um aviso com "Ver sacola".
+- Corrigido: os desenhos decorativos alargavam a página do perfume e do catálogo no celular (rolagem lateral).
+- Rodapé: "Para cada ocasião" trocado por "Presentes".

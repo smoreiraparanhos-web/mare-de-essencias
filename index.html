@@ -24,10 +24,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="css/loja.css?v=37">
-<script src="js/produtos.js?v=37" defer></script>
-<script src="js/base.js?v=37" defer></script>
-<script src="js/loja.js?v=37" defer></script>
+<link rel="stylesheet" href="css/loja.css?v=39">
+<script src="js/produtos.js?v=39" defer></script>
+<script src="js/base.js?v=39" defer></script>
+<script src="js/loja.js?v=39" defer></script>
 </head>
 <body>
 <a class="skip" href="#principal">Ir ao conteúdo</a>
@@ -118,49 +118,13 @@
       <h2 id="cols-title">Um estilo <em>para cada pessoa</em></h2>
     </header>
     <div class="col-tiles" id="col-tiles"></div>
-  </section>
-
-  <!-- Famílias olfativas -->
-  <section class="section families tex" aria-labelledby="fam-title">
-    <header class="section-head reveal">
-      <span class="eyebrow">Famílias olfativas</span>
-      <h2 id="fam-title">Comece pelo que <em>você gosta de sentir.</em></h2>
-      <p>Todo perfume pertence a uma família. Escolha a sua e veja as fragrâncias que combinam com ela.</p>
-    </header>
-    <div class="fam-cards">
-      <a class="fam-card reveal" href="catalogo.html?familia=Fresco" style="--d:0s">
-        <img src="assets/fundos/limao-descascado.webp" alt="" loading="lazy" decoding="async" style="object-position:60% 50%">
-        <span class="fam-card-body">
-          <span class="family-name">Frescos</span>
-          <span class="family-notes">Cítricos, aquáticos e verdes. Leves, limpos e perfeitos para o dia.</span>
-          <span class="fam-go">Ver frescos →</span>
-        </span>
-      </a>
-      <a class="fam-card reveal" href="catalogo.html?familia=Floral" style="--d:.06s">
-        <img src="assets/fundos/flor-copo-de-leite.webp" alt="" loading="lazy" decoding="async" style="object-position:68% 40%">
-        <span class="fam-card-body">
-          <span class="family-name">Florais</span>
-          <span class="family-notes">Rosa, jasmim e flor de laranjeira. Elegantes e cheios de presença.</span>
-          <span class="fam-go">Ver florais →</span>
-        </span>
-      </a>
-      <a class="fam-card reveal" href="catalogo.html?familia=Amadeirado" style="--d:.105s">
-        <img src="assets/fundos/marmore-arco.webp" alt="" loading="lazy" decoding="async" style="object-position:85% 60%">
-        <span class="fam-card-body">
-          <span class="family-name">Amadeirados</span>
-          <span class="family-notes">Cedro, sândalo e vetiver. Sóbrios, seguros e marcantes.</span>
-          <span class="fam-go">Ver amadeirados →</span>
-        </span>
-      </a>
-      <a class="fam-card reveal" href="catalogo.html?familia=Oriental" style="--d:.135s">
-        <img src="assets/fundos/ambar.webp" alt="" loading="lazy" decoding="async" style="object-position:78% 50%">
-        <span class="fam-card-body">
-          <span class="family-name">Orientais</span>
-          <span class="family-notes">Âmbar, baunilha e especiarias. Quentes, intensos e envolventes.</span>
-          <span class="fam-go">Ver orientais →</span>
-        </span>
-      </a>
-    </div>
+    <nav class="fam-chips reveal" aria-label="Comprar por família olfativa">
+      <span>Ou comece pelo cheiro</span>
+      <a href="catalogo.html?familia=Fresco"><i style="--c:#5fc4d8"></i>Frescos</a>
+      <a href="catalogo.html?familia=Floral"><i style="--c:#e889a8"></i>Florais</a>
+      <a href="catalogo.html?familia=Amadeirado"><i style="--c:#a8743f"></i>Amadeirados</a>
+      <a href="catalogo.html?familia=Oriental"><i style="--c:#d9962e"></i>Orientais</a>
+    </nav>
   </section>
 
   <!-- Os mais amados -->
@@ -198,65 +162,6 @@
     <p class="gift-help reveal">Não sabe o gosto de quem vai ganhar? <a id="gift-wa" href="https://wa.me/5551996263127" target="_blank" rel="noopener">Conte para a gente no WhatsApp</a> e indicamos opções dentro do valor.</p>
   </section>
 
-  <!-- Para cada ocasião -->
-  <section class="section occasions tex" id="ocasioes" aria-labelledby="oc-title">
-    <header class="section-head reveal">
-      <span class="eyebrow">Para cada ocasião</span>
-      <h2 id="oc-title">O perfume certo <em>para cada momento</em></h2>
-      <p>Escolha o momento e veja o que combina, com as notas que fazem a diferença.</p>
-    </header>
-    <div class="tabs oc-tabs" role="tablist" aria-label="Ocasiões" id="oc-tabs"></div>
-    <div class="oc-panel" id="oc-panel" role="tabpanel">
-      <div class="oc-copy">
-        <h3 id="oc-name"></h3>
-        <p id="oc-text"></p>
-        <p class="oc-notes"><span>Notas que funcionam</span><b id="oc-notes"></b></p>
-        <a class="btn btn-outline" id="oc-go" href="catalogo.html">Ver todos</a>
-      </div>
-      <div class="oc-grid" id="oc-grid"></div>
-    </div>
-  </section>
-
-  <!-- Coleções em abas -->
-  <section class="section collections tex" id="colecoes" aria-labelledby="col-title">
-    <header class="section-head reveal">
-      <span class="eyebrow">Coleções</span>
-      <h2 id="col-title">Perfumes <em>para cada estilo</em></h2>
-    </header>
-    <div class="tabs" role="tablist" aria-label="Coleções">
-      <button role="tab" id="tab-Masculino" aria-selected="true" aria-controls="tab-panel" data-tab="Masculino">Masculinos</button>
-      <button role="tab" id="tab-Feminino" aria-selected="false" aria-controls="tab-panel" data-tab="Feminino" tabindex="-1">Femininos</button>
-      <button role="tab" id="tab-Unissex" aria-selected="false" aria-controls="tab-panel" data-tab="Unissex" tabindex="-1">Unissex</button>
-      <button role="tab" id="tab-Árabe" aria-selected="false" aria-controls="tab-panel" data-tab="Árabe" tabindex="-1">Árabes</button>
-      <button role="tab" id="tab-Nicho" aria-selected="false" aria-controls="tab-panel" data-tab="Nicho" tabindex="-1">Nicho</button>
-      <button role="tab" id="tab-Teen" aria-selected="false" aria-controls="tab-panel" data-tab="Teen" tabindex="-1">Teen</button>
-    </div>
-    <div class="product-grid" id="tab-panel" role="tabpanel" aria-labelledby="tab-Masculino"></div>
-    <div class="center">
-      <a class="btn btn-outline" id="open-catalog" href="catalogo.html?cat=Masculino">Ver todos os masculinos</a>
-    </div>
-  </section>
-
-  <!-- Faixa de cuidado -->
-  <section class="care" aria-label="Como atendemos">
-    <div class="care-item reveal" style="--d:0s">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l4.5 9.3 10.2 1.5-7.4 7.2 1.8 10.2L24 29.4l-9.1 4.8 1.8-10.2-7.4-7.2 10.2-1.5Z"/></svg>
-      <b>Curadoria criteriosa</b><span>Cada perfume escolhido a dedo</span>
-    </div>
-    <div class="care-item reveal" style="--d:.06s">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 12h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7h-4a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4Z"/><path d="M16 22h16M16 27h10"/></svg>
-      <b>Atendimento pelo WhatsApp</b><span>Ajuda real para escolher sem pressa</span>
-    </div>
-    <div class="care-item reveal" style="--d:.105s">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="18" width="32" height="22" rx="3"/><path d="M6 12h36v6H6zM24 12v28"/><path d="M24 12c-3-6-10-6-10-2s6 2 10 2c4 0 10 2 10-2s-7-4-10 2Z"/></svg>
-      <b>Para presentear</b><span>Sugestões para cada pessoa especial</span>
-    </div>
-    <div class="care-item reveal" style="--d:.135s">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/></svg>
-      <b>Para todos os estilos</b><span>Masculinos, femininos, unissex, árabes e nicho</span>
-    </div>
-  </section>
-
   <!-- Descubra o seu perfume (teste rápido) -->
   <section class="section finder tex" id="guia" aria-labelledby="guide-title">
     <header class="section-head reveal">
@@ -289,28 +194,6 @@
           <a class="btn btn-ghost" id="finder-wa" href="https://wa.me/5551996263127" target="_blank" rel="noopener">Ainda em dúvida? Pergunte no WhatsApp</a>
         </div>
       </aside>
-    </div>
-  </section>
-
-  <!-- Por que comprar com a Maré -->
-  <section class="story editorial" aria-labelledby="story-title">
-    <div class="ed-bg" aria-hidden="true" style="--bg:url(../assets/fundos/banho-ambar.webp)"></div><div class="ed-shade shade-story" aria-hidden="true"></div>
-    <div class="story-art reveal">
-      <div class="story-pick" id="story-pick" data-produto="51"></div>
-    </div>
-    <div class="story-copy reveal">
-      <span class="eyebrow">Por que comprar com a Maré</span>
-      <h2 id="story-title">Compra simples, <em>atendimento de gente.</em></h2>
-      <ul class="why">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M8 12h8"/></svg><span><b>Preço na tela</b>Todos os perfumes com preço e tamanho. Nada de “chama no direct”.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><span><b>Pedido pronto em um minuto</b>A sacola monta a mensagem com itens, entrega e pagamento.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span><b>Entrega e envio</b>Entregamos em Eldorado do Sul e região e enviamos para todo o Brasil.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg><span><b>Ajuda de verdade</b>Dúvida sobre notas, fixação ou presente? Respondemos no WhatsApp.</span></li>
-      </ul>
-      <div class="story-actions">
-        <a class="btn btn-gold" href="catalogo.html">Ver perfumes</a>
-        <a class="btn btn-ghost" data-wa href="https://wa.me/5551996263127">Conversar no WhatsApp</a>
-      </div>
     </div>
   </section>
 
@@ -361,7 +244,7 @@
     </div>
     <div class="footer-col">
       <h3>Descubra</h3>
-      <a href="index.html#ocasioes">Para cada ocasião</a>
+      <a href="index.html#presentes">Presentes</a>
       <a href="index.html#guia">Como escolher</a>
       <a href="catalogo.html">Todos os perfumes</a>
       <a href="como-comprar.html">Como comprar</a>

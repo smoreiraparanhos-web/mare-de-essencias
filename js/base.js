@@ -188,16 +188,31 @@
     if (comprar) {
       const k = chave(byId(comprar.dataset.comprar), comprar.dataset.ml);
       if (!sacola.has(k)) sacola.set(k, 1);
-      salvar(); syncFavs(); abrirSelecao();
+      salvar(); syncFavs(); abrirSelecao(byId(comprar.dataset.comprar));
       return;
     }
     const b = e.target.closest('[data-fav]');
     if (!b) return;
     const id = Number(b.dataset.fav);
     if (naSacola(id)) [...sacola.keys()].forEach((k) => { if (k.split(':')[0] === String(id)) sacola.delete(k); });
-    else sacola.set(chave(byId(id)), 1);
+    else { sacola.set(chave(byId(id)), 1); aviso(byId(id)); }
     salvar(); syncFavs();
   });
+
+  /* Aviso curto quando um perfume entra na sacola pelo ícone (sem abrir a sacola). */
+  let avisoTimer;
+  function aviso(p) {
+    let el = $('#aviso-sacola');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'aviso-sacola'; el.className = 'aviso-sacola'; el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.innerHTML = `<span><b>Na sacola</b>${esc(p.nome)}</span><button type="button" data-open-bag>Ver sacola</button>`;
+    el.querySelector('[data-open-bag]').addEventListener('click', () => { el.classList.remove('on'); abrirSelecao(); });
+    el.classList.add('on');
+    clearTimeout(avisoTimer); avisoTimer = setTimeout(() => el.classList.remove('on'), 4500);
+  }
 
   /* ---------- Sacola: itens, entrega, pagamento e pedido pelo WhatsApp ---------- */
   const CIDADE = 'Eldorado do Sul e região';
@@ -235,9 +250,21 @@
     if (cep) cep.hidden = local;
   }
 
-  function abrirSelecao() {
+  function abrirSelecao(adicionado) {
     const dialog = $('#selection');
     if (!dialog) return;
+    /* Confirmação no topo quando a sacola abre depois de "Comprar" */
+    let ok = $('#bag-added');
+    if (!ok) { ok = document.createElement('p'); ok.id = 'bag-added'; ok.className = 'bag-added'; $('#selected').before(ok); }
+    ok.hidden = !(adicionado && adicionado.nome);
+    if (!ok.hidden) ok.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><b>${esc(adicionado.nome)}</b> entrou na sacola.</span>`;
+    /* Botão para continuar vendo, ao lado do envio */
+    if (!$('#keep-shopping')) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'keep-shopping'; b.className = 'btn btn-outline btn-block keep-shopping'; b.textContent = 'Continuar vendo perfumes';
+      b.addEventListener('click', () => dialog.close());
+      $('#send-selection').after(b);
+    }
     const itens = [...sacola].map(([k, q]) => [k, item(k), q]).filter(([, it]) => it);
     $('#selected').innerHTML = itens.length
       ? itens.map(([k, { p, t }, q]) => `<div class="selected-item bag-item">
