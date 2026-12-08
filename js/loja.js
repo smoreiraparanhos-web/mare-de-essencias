@@ -1,6 +1,6 @@
 /*
  * Maré de Essências: página inicial.
- * Vitrines (mais amados, Top 5, coleções em abas), perfumes por ocasião e pirâmide olfativa.
+ * Vitrines (banner, mais amados, Top 5, coleções em abas), perfumes por ocasião e teste para descobrir o perfume.
  * Dados em js/produtos.js; cartões, sacola e WhatsApp em js/base.js.
  */
 (() => {
@@ -147,24 +147,71 @@
   });
   showOcasiao(M.ocasioes[0].id);
 
-  /* ---------- Pirâmide olfativa ---------- */
-  const camadas = [
-    { tempo: 'Primeiros 15 minutos', titulo: 'A primeira impressão', texto: 'É o que você sente assim que borrifa. Costumam ser notas leves e brilhantes, como limão, bergamota e frutas. Passam rápido, por isso vale esperar um pouco antes de decidir.' },
-    { tempo: 'De 30 minutos a algumas horas', titulo: 'A alma do perfume', texto: 'Quando a saída vai embora, aparece o coração: flores, especiarias e frutas mais suaves. É aqui que você descobre a personalidade da fragrância.' },
-    { tempo: 'O que fica até o fim do dia', titulo: 'A lembrança na pele', texto: 'As notas de fundo são as mais profundas, como baunilha, âmbar, madeiras e almíscar. São elas que fazem o seu perfume ser notado horas depois.' }
-  ];
-  const pyBtns = $$('.py-buttons button'), pyLayers = $$('.py-layer');
-  function showLayer(i) {
-    pyBtns.forEach((b, k) => b.setAttribute('aria-selected', k === i));
-    pyLayers.forEach((l, k) => l.classList.toggle('on', k === i));
-    $('#py-time').textContent = camadas[i].tempo;
-    $('#py-title').textContent = camadas[i].titulo;
-    $('#py-desc').textContent = camadas[i].texto;
-    const box = $('.py-text'); box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+  /* ---------- Vitrine do banner: três perfumes reais com preço ---------- */
+  const vitrine = [14, 2, 17].map(byId).filter((p) => p && p.foto);
+  $('#hero-showcase').innerHTML = vitrine.map((p, i) => `<a class="show-card show-${i}" href="${M.linkProduto(p)}">
+      <span class="show-photo${M.mediaAttrs(p)}">${M.media(p, true)}</span>
+      <span class="show-info"><small>${p.marca}</small><b>${p.nome}</b><span>${M.precoTexto(p)}${p.tamanhos ? ` · ${p.tamanhoPadrao} ml` : ''}</span></span>
+    </a>`).join('');
+
+  /* ---------- Descubra o seu perfume (três perguntas) ---------- */
+  const perguntas = {
+    quem: [
+      { v: 'Masculino', t: 'Masculino', d: 'Amadeirados, frescos e especiados' },
+      { v: 'Feminino', t: 'Feminino', d: 'Florais, doces e luminosos' },
+      { v: '', t: 'Tanto faz', d: 'Mostrar todos, inclusive unissex' }
+    ],
+    momento: M.ocasioes.map((o) => ({ v: o.id, t: o.nome })),
+    cheiro: [
+      { v: 'Fresco', t: 'Limpo e fresco', d: 'Cítricos, notas marinhas e ervas. Sensação de banho tomado.' },
+      { v: 'Floral', t: 'Floral', d: 'Rosa, jasmim e flor de laranjeira. Delicado e elegante.' },
+      { v: 'Amadeirado', t: 'Amadeirado', d: 'Cedro, sândalo e vetiver. Sóbrio e seguro.' },
+      { v: 'Oriental', t: 'Doce e quente', d: 'Baunilha, âmbar e especiarias. Marcante e envolvente.' }
+    ]
+  };
+  const escolha = { quem: 'Masculino', momento: 'noite', cheiro: 'Oriental' };
+  const opcao = (grupo, o) => `<label class="q-opt"><input type="radio" name="${grupo}" value="${o.v}"${escolha[grupo] === o.v ? ' checked' : ''}><span><b>${o.t}</b>${o.d ? `<small>${o.d}</small>` : ''}</span></label>`;
+  $('#q-quem').innerHTML = perguntas.quem.map((o) => opcao('quem', o)).join('');
+  $('#q-momento').innerHTML = perguntas.momento.map((o) => opcao('momento', o)).join('');
+  $('#q-cheiro').innerHTML = perguntas.cheiro.map((o) => opcao('cheiro', o)).join('');
+  const dicaConc = {
+    dia: 'Dica: para o dia a dia, Eau de Toilette é leve e pode ser reaplicado.',
+    trabalho: 'Dica: no trabalho, poucas borrifadas bastam. Eau de Toilette ou Eau de Parfum leve.',
+    calor: 'Dica: no calor, prefira perfumes frescos e Eau de Toilette, que não pesam.',
+    encontro: 'Dica: para um encontro, Eau de Parfum fica mais tempo perto da pele.',
+    noite: 'Dica: à noite, Eau de Parfum ou Parfum duram mais e marcam presença.',
+    frio: 'Dica: no frio, notas quentes e Eau de Parfum rendem mais.'
+  };
+  function sugerir() {
+    const quemOk = (p) => !escolha.quem || p.cat === escolha.quem || p.cat === 'Unissex';
+    const lista = M.produtos.filter((p) => p.foto && p.preco && quemOk(p))
+      .map((p) => ({ p, s: (p.ocasioes.includes(escolha.momento) ? 2 : 0) + (p.familia === escolha.cheiro ? 2 : 0) + (p.cat === escolha.quem ? 0.5 : 0) }))
+      .filter((x) => x.s >= 2).sort((a, b) => b.s - a.s || a.p.preco - b.p.preco);
+    const top = lista.slice(0, 3).map((x) => x.p);
+    $('#finder-list').innerHTML = top.length
+      ? top.map((p) => `<a class="finder-item" href="${M.linkProduto(p)}"><span class="sel-thumb${M.mediaAttrs(p)}">${M.media(p)}</span><span><small>${p.marca}</small><b>${p.nome}</b><em>${p.notas}</em></span><strong>${M.precoTexto(p)}</strong></a>`).join('')
+      : '<p class="empty">Nenhum perfume com essa combinação. Troque uma das respostas ou peça ajuda no WhatsApp.</p>';
+    $('#finder-tip').textContent = dicaConc[escolha.momento] || '';
+    const u = new URLSearchParams();
+    if (escolha.quem) u.set('cat', escolha.quem);
+    u.set('ocasiao', escolha.momento); u.set('familia', escolha.cheiro);
+    $('#finder-all').href = `catalogo.html?${u}`;
+    $('#finder-all').textContent = lista.length > 3 ? 'Ver todas as opções' : 'Ver no catálogo';
+    const nomeCheiro = perguntas.cheiro.find((o) => o.v === escolha.cheiro).t.toLowerCase();
+    $('#finder-wa').href = M.waLink(`Olá! Fiz o teste no site da Maré de Essências: perfume ${escolha.quem ? escolha.quem.toLowerCase() : 'sem preferência de gênero'}, para ${M.ocasiaoPorId[escolha.momento].nome.toLowerCase()}, com cheiro ${nomeCheiro}. Pode me indicar?`);
   }
-  pyBtns.forEach((b) => b.addEventListener('click', () => showLayer(Number(b.dataset.layer))));
-  pyLayers.forEach((l) => l.addEventListener('click', () => showLayer(Number(l.dataset.layer))));
-  showLayer(0);
+  $('#finder').addEventListener('change', (e) => { if (e.target.name) { escolha[e.target.name] = e.target.value; sugerir(); } });
+  sugerir();
+
+  /* ---------- Perfume em destaque na seção "Por que comprar" ---------- */
+  const sp = $('#story-pick'), pd = byId(sp.dataset.produto);
+  if (pd) sp.innerHTML = `<a class="sp-photo${M.mediaAttrs(pd)}" href="${M.linkProduto(pd)}">${M.media(pd)}</a>
+    <div class="sp-info"><small>${pd.marca}</small><b>${pd.nome}</b><span>${M.precoTexto(pd)}${pd.tamanhos ? ` · ${pd.tamanhoPadrao} ml` : ''}</span>
+    <button class="btn btn-gold btn-block" data-comprar="${pd.id}">Comprar</button></div>`;
+
+  /* ---------- Exemplo de mensagem do pedido ---------- */
+  const ex = byId(14);
+  if (ex) $('#chat-pedido').innerHTML = `Olá! 👋 Quero fazer um pedido.<br>🛍️ 1x ${ex.nome} (${ex.marca}) · ${M.precoTexto(ex)}<br>🛵 Entrega em Eldorado do Sul<br>💳 Pagamento: Pix`;
 
   M.initShell();
 })();

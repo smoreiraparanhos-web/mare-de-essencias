@@ -24,10 +24,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="css/loja.css?v=28">
-<script src="js/produtos.js?v=28" defer></script>
-<script src="js/base.js?v=28" defer></script>
-<script src="js/loja.js?v=28" defer></script>
+<link rel="stylesheet" href="css/loja.css?v=29">
+<script src="js/produtos.js?v=29" defer></script>
+<script src="js/base.js?v=29" defer></script>
+<script src="js/loja.js?v=29" defer></script>
 </head>
 <body>
 <a class="skip" href="#principal">Ir ao conteúdo</a>
@@ -73,20 +73,24 @@
     <div class="ed-shade shade-hero" aria-hidden="true"></div>
     <div class="ed-inner">
       <div class="ed-panel">
-        <span class="eyebrow">Perfumaria com curadoria</span>
-        <h1 id="hero-title">Fragrâncias que<br><em>marcam presença.</em></h1>
-        <p class="ed-lead">Os perfumes mais desejados do mundo e grandes criações nacionais, escolhidos um a um para você encontrar a sua assinatura.</p>
+        <span class="eyebrow">Perfumaria de Eldorado do Sul</span>
+        <h1 id="hero-title">Perfume não é detalhe.<br><em>É a sua assinatura.</em></h1>
+        <p class="ed-lead">Importados, árabes e nacionais com preço na tela. Você escolhe, a sacola monta o pedido e a gente confirma tudo no WhatsApp.</p>
         <div class="ed-actions">
           <a class="btn btn-gold" href="catalogo.html">Ver perfumes</a>
-          <a class="btn btn-ghost" data-wa href="https://wa.me/5551996263127">Pedir uma indicação</a>
+          <a class="btn btn-ghost" href="#guia">Descobrir o meu</a>
         </div>
-        <ul class="ed-facts">
-          <li><b>Para todos</b><span>Masculinos, femininos, unissex e teen</span></li>
-          <li><b>Curadoria</b><span>Importados, árabes e nacionais</span></li>
-          <li><b>WhatsApp</b><span>Atendimento direto, de Eldorado do Sul (RS)</span></li>
-        </ul>
+        <div class="hero-quick">
+          <span>Procurando para</span>
+          <ul>
+            <li><a href="catalogo.html?ocasiao=trabalho">Trabalho</a></li>
+            <li><a href="catalogo.html?ocasiao=noite">Noite e festa</a></li>
+            <li><a href="catalogo.html?ocasiao=encontro">Encontro</a></li>
+            <li><a href="catalogo.html?ocasiao=dia">Dia a dia</a></li>
+          </ul>
+        </div>
       </div>
-      <figure class="ed-frame" data-frame="13" data-eager="1"></figure>
+      <div class="hero-showcase" id="hero-showcase" aria-label="Perfumes em destaque"></div>
     </div>
   </section>
 
@@ -232,68 +236,87 @@
     </div>
   </section>
 
-  <!-- Guia: pirâmide olfativa e concentrações -->
-  <section class="section guide" id="guia" aria-labelledby="guide-title">
+  <!-- Descubra o seu perfume (teste rápido) -->
+  <section class="section finder" id="guia" aria-labelledby="guide-title">
     <header class="section-head reveal">
-      <span class="eyebrow">Guia da perfumaria</span>
-      <h2 id="guide-title">Como escolher <em>o seu perfume</em></h2>
-      <p>Todo perfume se revela em três tempos. Toque em cada camada da pirâmide para entender.</p>
+      <span class="eyebrow">Descubra o seu perfume</span>
+      <h2 id="guide-title">Três respostas, <em>o perfume certo.</em></h2>
+      <p>Em menos de um minuto você chega a opções que combinam com você, com preço e tamanho.</p>
     </header>
-    <div class="guide-grid">
-      <div class="pyramid reveal" role="tablist" aria-label="Camadas do perfume">
-        <svg viewBox="0 0 320 280" aria-hidden="true">
-          <path class="py-layer" data-layer="0" d="M160 14 L222 104 H98 Z"/>
-          <path class="py-layer" data-layer="1" d="M94 112 H226 L280 190 H40 Z"/>
-          <path class="py-layer" data-layer="2" d="M34 198 H286 L318 266 H2 Z"/>
-          <text x="160" y="80">Saída</text><text x="160" y="160">Coração</text><text x="160" y="240">Fundo</text>
-        </svg>
-        <div class="py-buttons">
-          <button role="tab" aria-selected="true" data-layer="0">Notas de saída</button>
-          <button role="tab" aria-selected="false" data-layer="1">Notas de coração</button>
-          <button role="tab" aria-selected="false" data-layer="2">Notas de fundo</button>
+    <div class="finder-grid">
+      <form class="finder-form" id="finder" aria-describedby="finder-help">
+        <p class="sr-only" id="finder-help">Os resultados mudam a cada resposta.</p>
+        <fieldset>
+          <legend><span class="q-step">Pergunta 1 de 3</span>Para quem é?</legend>
+          <div class="q-opts" id="q-quem"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="q-step">Pergunta 2 de 3</span>Para qual momento?</legend>
+          <div class="q-opts" id="q-momento"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="q-step">Pergunta 3 de 3</span>Que tipo de cheiro agrada?</legend>
+          <div class="q-opts q-opts-wide" id="q-cheiro"></div>
+        </fieldset>
+      </form>
+      <aside class="finder-result" aria-live="polite" aria-labelledby="finder-title">
+        <h3 id="finder-title">Sugestões para você</h3>
+        <p class="finder-tip" id="finder-tip"></p>
+        <div class="finder-list" id="finder-list"></div>
+        <div class="finder-actions">
+          <a class="btn btn-gold" id="finder-all" href="catalogo.html">Ver todas as opções</a>
+          <a class="btn btn-ghost" id="finder-wa" href="https://wa.me/5551996263127" target="_blank" rel="noopener">Ainda em dúvida? Pergunte no WhatsApp</a>
         </div>
-      </div>
-      <div class="py-text reveal" aria-live="polite">
-        <span class="py-time" id="py-time">Primeiros 15 minutos</span>
-        <h3 id="py-title">A primeira impressão</h3>
-        <p id="py-desc">É o que você sente assim que borrifa. Costumam ser notas leves e brilhantes, como limão, bergamota e frutas. Passam rápido, por isso vale esperar um pouco antes de decidir.</p>
-        <div class="concentrations">
-          <h4>Intensidade no frasco</h4>
-          <ul>
-            <li><b>Eau de Cologne</b><span>Bem leve, ideal para o calor</span><i style="--w:22%"></i></li>
-            <li><b>Eau de Toilette</b><span>Leve, para o dia a dia</span><i style="--w:45%"></i></li>
-            <li><b>Eau de Parfum</b><span>Mais presença e duração</span><i style="--w:72%"></i></li>
-            <li><b>Parfum ou Extrait</b><span>O mais concentrado de todos</span><i style="--w:95%"></i></li>
-          </ul>
-        </div>
-      </div>
+      </aside>
     </div>
   </section>
 
-  <!-- Nossa história -->
+  <!-- Por que comprar com a Maré -->
   <section class="story editorial" aria-labelledby="story-title">
     <div class="ed-bg" aria-hidden="true" style="--bg:url(../assets/fundos/banho-ambar.webp)"></div><div class="ed-shade shade-story" aria-hidden="true"></div>
     <div class="story-art reveal">
-      <figure class="ed-frame" data-frame="51"></figure>
+      <div class="story-pick" id="story-pick" data-produto="51"></div>
     </div>
     <div class="story-copy reveal">
-      <span class="eyebrow">Nossa história</span>
-      <h2 id="story-title">Mais que perfume, <em>um jeito de se sentir.</em></h2>
-      <p>A Maré de Essências nasce da paixão por fragrâncias e pela sensação de encontrar aquela que parece feita para você. Como a maré, cada pessoa muda ao longo do dia, e o perfume acompanha.</p>
-      <p>Somos uma loja online de Eldorado do Sul (RS). Não temos loja física: o atendimento acontece pelo WhatsApp, com calma, para indicar clássicos, achados árabes e criações de nicho.</p>
-      <a class="btn btn-gold" data-wa href="https://wa.me/5551996263127">Conversar no WhatsApp</a>
+      <span class="eyebrow">Por que comprar com a Maré</span>
+      <h2 id="story-title">Compra simples, <em>atendimento de gente.</em></h2>
+      <ul class="why">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M8 12h8"/></svg><span><b>Preço na tela</b>Todos os perfumes com preço e tamanho. Nada de “chama no direct”.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><span><b>Pedido pronto em um minuto</b>A sacola monta a mensagem com itens, entrega e pagamento.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span><b>Entrega e envio</b>Entregamos em Eldorado do Sul e região e enviamos para todo o Brasil.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg><span><b>Ajuda de verdade</b>Dúvida sobre notas, fixação ou presente? Respondemos no WhatsApp.</span></li>
+      </ul>
+      <div class="story-actions">
+        <a class="btn btn-gold" href="catalogo.html">Ver perfumes</a>
+        <a class="btn btn-ghost" data-wa href="https://wa.me/5551996263127">Conversar no WhatsApp</a>
+      </div>
     </div>
   </section>
 
-  <!-- Chamada final -->
+  <!-- Como comprar em três passos -->
   <section class="final editorial" aria-labelledby="final-title">
     <div class="ed-bg" aria-hidden="true" style="--bg:url(../assets/fundos/praia-quente.webp)"></div><div class="ed-shade shade-final" aria-hidden="true"></div>
-    <div class="final-inner ed-panel reveal">
-      <span class="eyebrow">Como comprar</span>
-      <h2 id="final-title">Monte sua sacola<br><em>e finalize pelo WhatsApp.</em></h2>
-      <p>Escolha os perfumes, diga como quer receber e pagar, e envie o pedido pronto. Confirmamos o valor da entrega e enviamos o Pix ou o link do cartão.</p>
-      <div class="final-actions">
-        <button class="btn btn-gold" data-open-selection>Ver minha sacola</button>
+    <div class="final-wrap">
+      <div class="final-copy reveal">
+        <span class="eyebrow">Como comprar</span>
+        <h2 id="final-title">Do site ao seu perfume <em>em três passos.</em></h2>
+        <ol class="steps">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span><b>Escolha o perfume e o tamanho</b>Toque em “Comprar” e ele vai para a sacola.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><span><b>Diga como quer receber e pagar</b>Entrega na região ou envio, Pix ou cartão.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2Z"/></svg><span><b>Envie pelo WhatsApp</b>Confirmamos o frete e mandamos a chave Pix ou o link do cartão.</span></li>
+        </ol>
+        <div class="final-actions">
+          <a class="btn btn-gold" href="catalogo.html">Escolher meu perfume</a>
+          <button class="btn btn-ghost" data-open-selection>Ver minha sacola</button>
+        </div>
+      </div>
+      <div class="chat-mock reveal" aria-label="Exemplo da mensagem que chega no WhatsApp">
+        <div class="chat-head"><span class="chat-avatar" aria-hidden="true">M</span><span><b>Maré de Essências</b><small>WhatsApp</small></span></div>
+        <div class="chat-body">
+          <p class="bubble bubble-out" id="chat-pedido"></p>
+          <p class="bubble bubble-in">Oi! Recebemos seu pedido 😊 Já confirmo a disponibilidade e o valor da entrega.</p>
+        </div>
+        <span class="chat-note">Exemplo de conversa</span>
       </div>
     </div>
   </section>

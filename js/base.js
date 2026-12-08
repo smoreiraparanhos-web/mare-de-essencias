@@ -134,7 +134,7 @@
   const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>';
   /* Preço em reais: "R$ 1.250" ou "R$ 89,90". Sem preço cadastrado: null. */
   const reais = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
-  const precoTexto = (p) => (!p.preco ? 'Preço sob consulta' : (p.tamanhos && p.tamanhos.length > 1 ? 'a partir de ' : '') + reais(p.preco));
+  const precoTexto = (p) => (p.preco ? reais(p.preco) : 'Preço sob consulta');
 
   function card(p) {
     const on = naSacola(p.id), url = linkProduto(p);
