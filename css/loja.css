@@ -1474,3 +1474,52 @@ h1 em, h2 em { color: var(--gold-display); }
 .gift-fan { height: 190px; }
 .gift-fan img { height: 88%; width: auto; max-width: 44%; }
 @media (max-width: 640px) { .gift-fan { height: 130px; } }
+
+/* ---------- Desenhos de cada coleção (só ilustração, sem texto) ----------
+   SVG em assets/bg/motivo-*.svg usados como máscara: a cor vem do tema (--acc) ou do branco. */
+.tema-masculino { --motivo: url("../assets/bg/motivo-masculino.svg"); }
+.tema-feminino { --motivo: url("../assets/bg/motivo-feminino.svg"); }
+.tema-unissex { --motivo: url("../assets/bg/motivo-unissex.svg"); }
+.tema-arabe { --motivo: url("../assets/bg/motivo-arabe.svg"); }
+.tema-nicho { --motivo: url("../assets/bg/motivo-nicho.svg"); }
+.tema-teen { --motivo: url("../assets/bg/motivo-teen.svg"); }
+.col-tile { position: relative; overflow: hidden; }
+.col-tile::after {
+  content: ''; position: absolute; z-index: -1; left: -30px; bottom: -40px; width: 250px; height: 250px; pointer-events: none;
+  background: rgba(255, 255, 255, .17);
+  -webkit-mask: var(--motivo) center / contain no-repeat; mask: var(--motivo) center / contain no-repeat;
+  transition: transform .6s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .col-tile:hover::after { transform: rotate(-6deg) scale(1.06); } }
+
+.pg-catalogo main, .pg-perfume main { position: relative; isolation: isolate; }
+.pg-catalogo:not(.tema-neutro) main::before, .pg-perfume:not(.tema-neutro) main::before,
+.pg-catalogo:not(.tema-neutro) main::after, .pg-perfume:not(.tema-neutro) main::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  -webkit-mask: var(--motivo) center / contain no-repeat; mask: var(--motivo) center / contain no-repeat;
+}
+/* Grande e suave à direita, logo abaixo do topo */
+.pg-catalogo:not(.tema-neutro) main::after, .pg-perfume:not(.tema-neutro) main::after {
+  right: -60px; top: 150px; width: min(520px, 60vw); aspect-ratio: 1; background: var(--acc); opacity: .14;
+}
+/* Menor, espelhado, à esquerda mais abaixo */
+.pg-catalogo:not(.tema-neutro) main::before, .pg-perfume:not(.tema-neutro) main::before {
+  left: -50px; top: 820px; width: min(360px, 46vw); aspect-ratio: 1; background: var(--acc); opacity: .1; transform: scaleX(-1) rotate(-12deg);
+}
+@media (max-width: 640px) {
+  .pg-catalogo:not(.tema-neutro) main::after, .pg-perfume:not(.tema-neutro) main::after { top: 120px; right: -90px; opacity: .1; }
+  .pg-catalogo:not(.tema-neutro) main::before, .pg-perfume:not(.tema-neutro) main::before { display: none; }
+}
+
+/* Sob encomenda (lista `encomenda` em js/produtos.js) */
+.tag-encomenda { position: absolute; left: 12px; bottom: 12px; padding: 5px 10px; border-radius: var(--r-xs); background: rgba(18, 20, 24, .86); color: #e9cf9c; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.pdp-encomenda { margin: 4px 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--gold); font-size: 14px; line-height: 1.5; }
+.pdp-encomenda b { display: block; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; font-size: 11px; color: var(--acc-deep, var(--gold)); }
+/* Catálogo: desenhos brancos nas laterais da faixa colorida do topo (a área de produtos fica limpa) */
+.pg-catalogo:not(.tema-neutro) main::before, .pg-catalogo:not(.tema-neutro) main::after {
+  top: -6px; width: 136px; height: 136px; aspect-ratio: auto; background: rgba(255, 255, 255, .3); opacity: 1;
+}
+.pg-catalogo:not(.tema-neutro) main::before { left: max(0px, calc(50% - 760px)); transform: scaleX(-1); }
+.pg-catalogo:not(.tema-neutro) main::after { right: max(0px, calc(50% - 760px)); }
+@media (max-width: 1400px) { .pg-catalogo:not(.tema-neutro) main::before, .pg-catalogo:not(.tema-neutro) main::after { display: none; } }
+.col-tile::after { background: rgba(255, 255, 255, .2); width: 270px; height: 270px; }

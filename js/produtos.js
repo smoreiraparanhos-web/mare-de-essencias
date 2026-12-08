@@ -700,6 +700,12 @@
     p.preco = padrao[1];  /* preço mostrado nos cartões = o do tamanho que o botão Comprar põe na sacola */
   });
 
+  /* Sob encomenda (dropshipping): ids dos perfumes que saem do fornecedor, não da loja. Ex.: [9, 10, 23].
+     Mostram "Sob encomenda" no cartão e na página, e o pedido no WhatsApp avisa. O prazo é combinado na conversa.
+     Lista vazia = nenhum aviso. Não marcar sem confirmar com o fornecedor. */
+  const encomenda = [];
+  encomenda.forEach((id) => { const p = produtos.find((x) => x.id === id); if (p) p.encomenda = true; });
+
   /* Ocasiões de uso, tiradas do campo `ocasiao` da ficha e da família olfativa.
      A ordem aqui é a ordem em que aparecem no site. */
   const ocasioes = [

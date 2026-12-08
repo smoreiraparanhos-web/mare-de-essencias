@@ -81,6 +81,7 @@
         <ul class="pdp-chips" aria-label="Notas principais">${chips.map((n) => `<li>${n}</li>`).join('')}</ul>
         ${tamanhosHTML}
         <div class="pdp-price"><b id="pdp-preco">${p.tamanhos ? M.reais(padrao.preco) : M.precoTexto(p)}</b><span>${p.preco ? 'Pix ou cartão por link de pagamento. Entrega local ou envio para todo o Brasil.' : 'Valor e disponibilidade são informados na conversa pelo WhatsApp.'}</span></div>
+        ${p.encomenda ? '<p class="pdp-encomenda"><b>Sob encomenda</b>Sai direto do fornecedor. Confirmamos a disponibilidade e o prazo de entrega no WhatsApp antes do pagamento.</p>' : ''}
         <button class="btn btn-gold btn-block" id="pdp-comprar" data-comprar="${p.id}"${p.tamanhos ? ` data-ml="${padrao.ml}"` : ''}>Comprar</button>
         <a class="btn btn-outline btn-block" href="${M.waProduto(p)}" target="_blank" rel="noopener">${M.waIcon}Tirar dúvidas pelo WhatsApp</a>
         <ul class="pdp-perks">
