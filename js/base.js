@@ -22,8 +22,8 @@
   /* ---------- Coleções e temas ---------- */
   const plural = { Masculino: 'Masculinos', Feminino: 'Femininos', Unissex: 'Unissex', 'Árabe': 'Árabes', Nicho: 'Nicho', Teen: 'Teen' };
   const famPlural = { Fresco: 'Frescos', Floral: 'Florais', Amadeirado: 'Amadeirados', Oriental: 'Orientais' };
-  const tema = (cat) => ({ Masculino: 'tema-masculino', Feminino: 'tema-feminino', Teen: 'tema-teen', 'Árabe': 'tema-arabe' }[cat] || 'tema-neutro');
-  const temas = ['tema-masculino', 'tema-feminino', 'tema-teen', 'tema-arabe', 'tema-neutro'];
+  const tema = (cat) => ({ Masculino: 'tema-masculino', Feminino: 'tema-feminino', Unissex: 'tema-unissex', 'Árabe': 'tema-arabe', Nicho: 'tema-nicho', Teen: 'tema-teen' }[cat] || 'tema-neutro');
+  const temas = ['tema-masculino', 'tema-feminino', 'tema-unissex', 'tema-arabe', 'tema-nicho', 'tema-teen', 'tema-neutro'];
   const aplicarTema = (el, cat) => { el.classList.remove(...temas); el.classList.add(tema(cat)); };
 
   const byId = (id) => D.produtos.find((p) => p.id === Number(id));

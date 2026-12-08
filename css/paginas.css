@@ -239,3 +239,7 @@ body.no-scroll { overflow: hidden; }
 .shop-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 @media (max-width: 640px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .filters { transition: none; } }
+
+/* Faixa na cor da coleção atrás da barra de busca (sem repetir o nome da coleção) */
+.pg-catalogo main { background: var(--band) top / 100% 124px no-repeat; }
+.pg-catalogo .results-bar { box-shadow: 0 18px 40px -24px rgba(18, 20, 24, .55); }

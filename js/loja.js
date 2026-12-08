@@ -19,18 +19,17 @@
 
   /* ---------- Compre por coleção ---------- */
   const chamadas = {
-    Masculino: 'Quentes, amadeirados e marcantes', Feminino: 'Florais, delicados e envolventes', Unissex: 'Para dividir, sem regras',
-    'Árabe': 'Intensos, doces e duradouros', Nicho: 'Criações raras e autorais', Teen: 'Leves e divertidos'
+    Masculino: 'Amadeirados e frescos que marcam presença', Feminino: 'Florais e doces que deixam rastro', Unissex: 'Limpos e versáteis, para dividir',
+    'Árabe': 'Intensos, doces e de longa duração', Nicho: 'Assinaturas raras para quem quer ser lembrado', Teen: 'Leves, alegres e fáceis de usar'
   };
-  const destaqueCol = { Masculino: 51, Feminino: 1, Unissex: 26, 'Árabe': 20, Nicho: 10 };
+  const destaqueCol = { Masculino: 51, Feminino: 1, Unissex: 26, 'Árabe': 20, Nicho: 10, Teen: 59 };
   $('#col-tiles').innerHTML = M.colecoes.map((cat, i) => {
-    const n = M.produtos.filter((p) => p.cat === cat).length;
     const p = byId(destaqueCol[cat]);
-    const arte = p ? `<span class="col-art${M.mediaAttrs(p)}">${M.media(p)}</span>`
-      : '<span class="col-art col-art-teen" aria-hidden="true"><i></i><i></i><i></i></span>';
     return `<a class="col-tile reveal ${M.tema(cat)}" style="--d:${M.atraso(i)}" href="catalogo.html?cat=${encodeURIComponent(cat)}">
-      <span class="col-copy"><span class="col-kicker">${n ? 'Coleção' : 'Em breve'}</span>
-      <span class="col-name">${M.plural[cat]}</span><span class="col-desc">${chamadas[cat]}</span></span>${arte}</a>`;
+      <span class="col-copy"><span class="col-name">${M.plural[cat]}</span><span class="col-desc">${chamadas[cat]}</span>
+      <span class="col-go">Ver coleção <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></span>
+      ${p ? `<span class="col-art${M.mediaAttrs(p)}">${M.media(p)}</span>` : ''}
+      <svg class="col-wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22c50-14 100-14 150 0s100 14 150 0 70-10 100-6"/></svg></a>`;
   }).join('');
 
   /* ---------- Os mais amados ---------- */
@@ -147,12 +146,57 @@
   });
   showOcasiao(M.ocasioes[0].id);
 
-  /* ---------- Vitrine do banner: três perfumes reais com preço ---------- */
-  const vitrine = [14, 2, 17].map(byId).filter((p) => p && p.foto);
-  $('#hero-showcase').innerHTML = vitrine.map((p, i) => `<a class="show-card show-${i}" href="${M.linkProduto(p)}">
-      <span class="show-photo${M.mediaAttrs(p)}">${M.media(p, true)}</span>
-      <span class="show-info"><small>${p.marca}</small><b>${p.nome}</b><span>${M.precoTexto(p)}${p.tamanhos ? ` · ${p.tamanhoPadrao} ml` : ''}</span></span>
-    </a>`).join('');
+  /* ---------- Banner: um perfume por coleção, com as notas em volta do frasco ----------
+     Troca sozinho a cada 7 s (pausa com o mouse em cima, com foco ou fora da tela).
+     Com redução de movimento não troca sozinho; as setas continuam funcionando. */
+  const destaques = [14, 2, 20, 10, 26, 60].map(byId).filter((p) => p && p.foto);
+  const stage = $('#hx-stage'), hero = $('#hero');
+  const camadas = ['Saída', 'Coração', 'Fundo'];
+  let hx = 0, timer = 0, pausado = false, visivel = true;
+  const notasDe = (p) => (p.piramide || [p.notas, '', '']).map((c) => c.split(' · ').slice(0, 2).join(' · '));
+  function mostrarDestaque(i) {
+    hx = (i + destaques.length) % destaques.length;
+    const p = destaques[hx], url = M.linkProduto(p);
+    hero.dataset.col = M.tema(p.cat);
+    stage.classList.remove('is-in'); void stage.offsetWidth; stage.classList.add('is-in');
+    $('#hx-tag').textContent = M.plural[p.cat];
+    $('#hx-count').textContent = `${String(hx + 1).padStart(2, '0')} / ${String(destaques.length).padStart(2, '0')}`;
+    const plate = $('#hx-plate');
+    plate.href = url;
+    plate.innerHTML = M.media(p, true);
+    plate.style.background = p.fundo && p.fundo.toLowerCase() !== '#ffffff' ? p.fundo : '';
+    plate.setAttribute('aria-label', `Ver ${p.nome}, ${p.marca}`);
+    $('#hx-notes').innerHTML = notasDe(p).map((n, k) => n ? `<li class="hx-note n${k}"><small>${camadas[k]}</small>${n}</li>` : '').join('');
+    $('#hx-buy').innerHTML = `<span class="hx-brand">${p.marca}</span>
+      <a class="hx-name" href="${url}">${p.nome}</a>
+      <span class="hx-sub">${[p.sub, p.conc].filter(Boolean).join(' · ')}</span>
+      <span class="hx-row"><span class="hx-price">${M.precoTexto(p)}${p.tamanhoPadrao ? `<small>${p.tamanhoPadrao} ml</small>` : ''}</span>
+      <button class="btn btn-gold hx-cta" data-comprar="${p.id}"${p.tamanhos ? ` data-ml="${p.tamanhoPadrao}"` : ''}>Comprar</button></span>`;
+  }
+  const autoplay = () => !M.reduceMotion.matches && !pausado && visivel && !document.hidden;
+  function agendar() {
+    clearTimeout(timer);
+    stage.classList.toggle('is-playing', autoplay());
+    if (autoplay()) timer = setTimeout(() => { mostrarDestaque(hx + 1); agendar(); }, 7000);
+  }
+  if (destaques.length) {
+    mostrarDestaque(0);
+    $$('[data-hx]').forEach((b) => b.addEventListener('click', () => { mostrarDestaque(hx + Number(b.dataset.hx)); agendar(); }));
+    stage.addEventListener('pointerenter', () => { pausado = true; agendar(); });
+    stage.addEventListener('pointerleave', () => { pausado = false; agendar(); });
+    stage.addEventListener('focusin', () => { pausado = true; agendar(); });
+    stage.addEventListener('focusout', (e) => { if (!stage.contains(e.relatedTarget)) { pausado = false; agendar(); } });
+    document.addEventListener('visibilitychange', agendar);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visivel = e.isIntersecting; agendar(); }).observe(stage);
+    let x0 = null;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) { mostrarDestaque(hx + (dx < 0 ? 1 : -1)); agendar(); }
+    });
+    agendar();
+  }
 
   /* ---------- Descubra o seu perfume (três perguntas) ---------- */
   const perguntas = {

@@ -156,3 +156,10 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - "Nossa história" virou "Por que comprar com a Maré": quatro motivos curtos e o perfume em destaque com botão Comprar. O texto da história segue em sobre.html.
 - "Monte sua sacola" virou "Do site ao seu perfume em três passos", com exemplo da conversa no WhatsApp.
 - Fotos que faltam (Santal 33, Quasar Classic, Chance Eau Splendide, Diamonds for Men, Lacoste Pour Homme): Sephora, Beleza na Web, Boticário e Amazon bloqueiam acesso automático; dependem de foto do fornecedor.
+
+## Edição 12: cor forte por coleção e banner com perfume em destaque
+- Cada coleção tem paleta própria e forte (variáveis `--band`, `--grad`, `--sec` em css/loja.css): Masculinos azul-marinho e cobalto, Femininos rosa-framboesa, Unissex verde-esmeralda, Árabes âmbar e cobre, Nicho preto e champanhe, Teen violeta e rosa. Vale nos cartões de coleção, nas abas da home, no catálogo (faixa colorida atrás da busca, botão Filtros) e na página do perfume (botão Comprar). Novos temas `tema-unissex` e `tema-nicho` em js/base.js.
+- Compre por coleção: cartões largos em 3 colunas (2 no tablet, 1 no celular) com foto grande de um perfume real, frase curta e "Ver coleção". Teen agora com foto (Thank U, Next).
+- Banner refeito sem o quadro: título à esquerda e, à direita, um perfume por coleção com as notas de saída, coração e fundo em volta do frasco, preço e botão Comprar. A luz do fundo muda para a cor da coleção. Troca a cada 7 s (pausa com mouse, foco, aba oculta ou fora da tela), setas e deslizar no celular; sem troca automática para quem pede menos movimento.
+- Catálogo sem o número de perfumes na tela (continua para leitor de tela).
+- Retirados os 5 perfumes sem foto liberada (Santal 33, Quasar Classic, Chance Eau Splendide, Diamonds for Men, Lacoste Pour Homme) e suas páginas. Agora 99 perfumes, todos com foto e preço. Para voltar com algum, basta a foto do fornecedor e recolocar a ficha em js/produtos.js.
