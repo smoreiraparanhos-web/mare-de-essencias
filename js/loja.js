@@ -49,7 +49,7 @@
       <h3><a href="${M.linkProduto(p)}">${p.nome}</a></h3>
       <span class="top-sub">${p.sub || p.familia}</span>
       <span class="top-price">${M.precoTexto(p)}</span>
-      <button class="link-btn" data-fav="${p.id}" data-label="curto" aria-pressed="${M.sacola.has(p.id)}">${M.heart} <span>${M.sacola.has(p.id) ? 'Na sacola' : 'Pôr na sacola'}</span><span class="sr-only"> ${M.esc(p.nome)}</span></button>
+      <button class="link-btn" data-fav="${p.id}" data-label="curto" aria-pressed="${M.naSacola(p.id)}">${M.heart} <span>${M.naSacola(p.id) ? 'Na sacola' : 'Pôr na sacola'}</span><span class="sr-only"> ${M.esc(p.nome)}</span></button>
     </li>`;
   }).join('');
 
