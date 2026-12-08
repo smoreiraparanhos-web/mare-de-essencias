@@ -80,9 +80,14 @@
         <p class="pdp-lead">${resumo}</p>
         <ul class="pdp-chips" aria-label="Notas principais">${chips.map((n) => `<li>${n}</li>`).join('')}</ul>
         ${tamanhosHTML}
-        <div class="pdp-price"><b id="pdp-preco">${p.tamanhos ? M.reais(padrao.preco) : M.precoTexto(p)}</b><span>${p.preco ? 'Pix ou cartão por link de pagamento. Entrega local ou envio para todo o Brasil.' : 'Valor e disponibilidade são informados na conversa pelo WhatsApp.'}</span></div>
+        <div class="pdp-price"><b id="pdp-preco">${p.tamanhos ? M.reais(padrao.preco) : M.precoTexto(p)}</b>${p.preco ? '' : '<span>Valor e disponibilidade são informados na conversa pelo WhatsApp.</span>'}</div>
         ${p.encomenda ? '<p class="pdp-encomenda"><b>Sob encomenda</b>Sai direto do fornecedor. Confirmamos a disponibilidade e o prazo de entrega no WhatsApp antes do pagamento.</p>' : ''}
         <button class="btn btn-gold btn-block" id="pdp-comprar" data-comprar="${p.id}"${p.tamanhos ? ` data-ml="${padrao.ml}"` : ''}>Comprar</button>
+        <ul class="pdp-trust">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Você só paga depois de confirmar tudo no WhatsApp</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Pix ou cartão por link de pagamento</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Entrega em Eldorado do Sul e envio para todo o Brasil</li>
+        </ul>
         <a class="btn btn-outline btn-block" href="${M.waProduto(p)}" target="_blank" rel="noopener">${M.waIcon}Tirar dúvidas pelo WhatsApp</a>
         <ul class="pdp-perks">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span><b>Loja online em Eldorado do Sul (RS)</b>Sem loja física: atendimento pelo WhatsApp</span></li>
@@ -109,6 +114,19 @@
       </div>
     </div>`;
 
+  /* Barra fixa de compra no celular: aparece quando o botão Comprar sai da tela. */
+  const barra = document.createElement('div');
+  barra.className = 'buy-bar'; barra.setAttribute('aria-hidden', 'true');
+  barra.innerHTML = `<span class="bb-info"><b>${M.esc(p.nome)}</b><span class="bb-preco">${p.tamanhos ? `${M.reais(padrao.preco)} · ${padrao.ml} ml` : M.precoTexto(p)}</span></span>
+    <button class="btn btn-gold" data-comprar="${p.id}"${p.tamanhos ? ` data-ml="${padrao.ml}"` : ''} tabindex="-1">Comprar</button>`;
+  document.body.appendChild(barra);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      const mostrar = !e.isIntersecting && e.boundingClientRect.top < 0;
+      barra.classList.toggle('on', mostrar); document.body.classList.toggle('has-buybar', mostrar);
+    }).observe($('#pdp-comprar'));
+  }
+
   /* Trocar o tamanho muda o preço e o que o botão Comprar põe na sacola. */
   const sizes = $('.pdp-sizes');
   if (sizes) sizes.addEventListener('change', (e) => {
@@ -116,6 +134,8 @@
     if (!t) return;
     $('#pdp-preco').textContent = M.reais(t.preco);
     $('#pdp-comprar').dataset.ml = t.ml;
+    barra.querySelector('[data-comprar]').dataset.ml = t.ml;
+    barra.querySelector('.bb-preco').textContent = `${M.reais(t.preco)} · ${t.ml} ml`;
   });
 
   /* Compartilhar */

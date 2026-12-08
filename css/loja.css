@@ -1523,3 +1523,65 @@ h1 em, h2 em { color: var(--gold-display); }
 .pg-catalogo:not(.tema-neutro) main::after { right: max(0px, calc(50% - 760px)); }
 @media (max-width: 1400px) { .pg-catalogo:not(.tema-neutro) main::before, .pg-catalogo:not(.tema-neutro) main::after { display: none; } }
 .col-tile::after { background: rgba(255, 255, 255, .2); width: 270px; height: 270px; }
+
+/* ---------- Edição 15: página inicial enxuta e compra mais direta ---------- */
+/* Atalhos por família abaixo das coleções */
+.fam-chips { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin: 28px auto 0; max-width: 900px; }
+.fam-chips span { width: 100%; text-align: center; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+.fam-chips a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 14px; color: var(--ink); box-shadow: 0 8px 20px -16px rgba(18, 20, 24, .5); transition: border-color .2s ease, transform .2s var(--ease); }
+.fam-chips i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+@media (hover: hover) and (pointer: fine) { .fam-chips a:hover { border-color: var(--gold); transform: translateY(-2px); } }
+
+/* Top 5 no celular: fileira que desliza, em vez de grade alta */
+@media (max-width: 640px) {
+  .top-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 0 5% 6px; margin: 0 -5.6%; scrollbar-width: none; }
+  .top-grid::-webkit-scrollbar { display: none; }
+  .top-card, .top-card:last-child { flex: 0 0 62%; width: auto; scroll-snap-align: center; }
+}
+
+/* Sacola: confirmação e "continuar vendo" */
+.bag-added { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: #eef7ef; color: #1d5b2a; font-size: 14px; }
+.bag-added svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.keep-shopping { margin-top: 10px; }
+
+/* Aviso ao pôr na sacola pelo ícone */
+.aviso-sacola {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: flex; align-items: center; gap: 16px;
+  padding: 12px 12px 12px 18px; border-radius: 14px; background: #121418; color: #f1ece2; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .6); border: 1px solid rgba(233, 207, 156, .25);
+  transform: translate(-50%, 140%); opacity: 0; transition: transform .35s var(--ease), opacity .25s ease; max-width: calc(100vw - 32px);
+}
+.aviso-sacola.on { transform: translate(-50%, 0); opacity: 1; }
+.aviso-sacola span { display: grid; font-size: 13px; color: rgba(241, 236, 226, .8); min-width: 0; }
+.aviso-sacola span b { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #e9cf9c; font-weight: 500; }
+.aviso-sacola button { flex: none; padding: 10px 14px; border-radius: 10px; border: 0; background: var(--gold); color: #121418; font: 500 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .aviso-sacola { transition: opacity .2s ease; transform: translate(-50%, 0); } }
+
+/* Página do perfume: garantias perto do botão */
+.pdp-trust { list-style: none; margin: 14px 0 6px; padding: 0; display: grid; gap: 8px; font-size: 14px; color: #3b3e44; }
+.pdp-trust li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+.pdp-trust svg { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--acc, var(--gold)); stroke-width: 2.2; }
+
+/* Barra fixa de compra (só celular e tablet) */
+.buy-bar { display: none; }
+@media (max-width: 900px) {
+  .buy-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; align-items: center; gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(18, 20, 24, .96); color: #f1ece2;
+    border-top: 1px solid rgba(233, 207, 156, .2); transform: translateY(110%); transition: transform .3s var(--ease);
+  }
+  .buy-bar.on { transform: none; }
+  .bb-info { flex: 1; min-width: 0; display: grid; }
+  .bb-info b { font: 400 16px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bb-preco { font-size: 13px; color: #e9cf9c; }
+  .buy-bar .btn { flex: none; padding: 14px 22px; }
+  .pg-perfume[class*="tema-"]:not(.tema-neutro) .buy-bar .btn-gold { background: var(--grad); color: #fff; }
+  .has-buybar .wa-float { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .buy-bar { transition: none; } }
+/* Os desenhos decorativos não podem alargar a página no celular */
+.pg-catalogo main, .pg-perfume main { overflow-x: clip; }
+.aviso-sacola { width: min(420px, calc(100vw - 32px)); justify-content: space-between; }
+.aviso-sacola span { flex: 1; }
+.aviso-sacola span b { white-space: nowrap; }
+.aviso-sacola span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) { .aviso-sacola { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
