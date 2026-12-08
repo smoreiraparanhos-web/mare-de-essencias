@@ -293,15 +293,39 @@
   }
 
   function initShell() {
-    /* Menu do celular */
-    const menu = $('.menu-btn'), nav = $('#nav');
-    if (menu && nav) {
-      menu.addEventListener('click', () => {
-        const open = nav.classList.toggle('open');
-        menu.setAttribute('aria-expanded', open);
-        menu.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-      });
-      $$('a', nav).forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }));
+    /* Menu do celular: painel lateral com busca, coleções em cartões, links e contato */
+    const menu = $('.menu-btn');
+    if (menu) {
+      const seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>';
+      const painel = document.createElement('dialog');
+      painel.className = 'mnav'; painel.id = 'mnav'; painel.setAttribute('aria-label', 'Menu');
+      painel.innerHTML = `<div class="mnav-in">
+        <div class="mnav-top"><span class="logo-name">Maré <i>de</i> Essências</span>
+          <button type="button" class="mnav-close" aria-label="Fechar menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <form class="mnav-search" action="catalogo.html" role="search">
+          <label class="sr-only" for="mnav-q">Buscar perfume</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="mnav-q" name="q" type="search" placeholder="Perfume, marca ou nota" autocomplete="off" enterkeyhint="search">
+        </form>
+        <p class="mnav-label">Coleções</p>
+        <div class="mnav-cols">${D.colecoes.map((c) => `<a class="mnav-col ${tema(c)}" href="catalogo.html?cat=${encodeURIComponent(c)}"><span>${plural[c]}</span></a>`).join('')}</div>
+        <nav class="mnav-links" aria-label="Atalhos">
+          <a href="catalogo.html">Todos os perfumes${seta}</a>
+          <a href="index.html#presentes">Presentes por faixa de preço${seta}</a>
+          <a href="index.html#guia">Descubra o seu perfume${seta}</a>
+          <a href="como-comprar.html">Como comprar${seta}</a>
+        </nav>
+        <div class="mnav-foot">
+          <a class="btn btn-wa btn-block" href="${waLink('Olá! Vim pelo site da Maré de Essências.')}" target="_blank" rel="noopener">${waIcon}Falar no WhatsApp</a>
+          <a class="mnav-ig" href="https://www.instagram.com/smp_paranhos/" target="_blank" rel="noopener">Instagram Maré de Essências</a>
+        </div></div>`;
+      document.body.appendChild(painel);
+      const fechar = () => { if (painel.open) painel.close(); };
+      painel.addEventListener('close', () => { menu.setAttribute('aria-expanded', 'false'); document.body.classList.toggle('no-scroll', false); });
+      menu.setAttribute('aria-controls', 'mnav');
+      menu.addEventListener('click', () => { painel.showModal(); menu.setAttribute('aria-expanded', 'true'); document.body.classList.toggle('no-scroll', true); });
+      $('.mnav-close', painel).addEventListener('click', fechar);
+      painel.addEventListener('click', (e) => { if (e.target === painel || e.target.closest('a')) fechar(); });
     }
 
     /* Cabeçalho ao rolar */

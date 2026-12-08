@@ -189,3 +189,9 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Sacola: ao comprar, abre com a confirmação "X entrou na sacola" e o botão "Continuar vendo perfumes". Ao pôr na sacola pelo ícone, aparece um aviso com "Ver sacola".
 - Corrigido: os desenhos decorativos alargavam a página do perfume e do catálogo no celular (rolagem lateral).
 - Rodapé: "Para cada ocasião" trocado por "Presentes".
+
+## Edição 16: celular com visual próprio
+- Menu do celular virou um painel lateral com fundo galáctico: busca, cartões das 6 coleções com os desenhos de cada tema, atalhos (todos, presentes, guia, como comprar) e WhatsApp/Instagram no rodapé. Fecha no X, no fundo, no Esc ou ao tocar num link.
+- Botão do menu com borda dourada e cantos arredondados.
+- Até 640px: faixa de aviso em uma linha, seções mais curtas, banner com título, busca e um cartão de produto (sem textos extras), marcas em linha deslizante, coleções em grade 2x3, notas escondidas nos cartões, conversa de exemplo escondida, rodapé em 2 colunas.
+- Desktop sem mudanças. Página inicial no celular caiu de ~11.000px para ~7.300px de altura.

@@ -1585,3 +1585,128 @@ h1 em, h2 em { color: var(--gold-display); }
 .aviso-sacola span b { white-space: nowrap; }
 .aviso-sacola span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 640px) { .aviso-sacola { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
+
+/* =====================================================================
+   Edição 16: layout próprio para o celular (o computador não muda)
+   ===================================================================== */
+body.no-scroll { overflow: hidden; }
+
+/* ---------- Menu lateral (aparece onde o botão de menu aparece) ---------- */
+.mnav {
+  margin: 0; padding: 0; border: 0; width: min(88vw, 390px); max-width: none; height: 100dvh; max-height: none; inset: 0 auto 0 0;
+  background: url("../assets/bg/estrelas.svg") 0 0 / 600px 600px, radial-gradient(70% 40% at 100% 0%, rgba(96, 62, 170, .35), transparent 70%), radial-gradient(60% 40% at 0% 100%, rgba(214, 160, 80, .16), transparent 70%), #08090d;
+  color: #f1ece2; box-shadow: 30px 0 60px -20px rgba(0, 0, 0, .7); overflow-y: auto; overscroll-behavior: contain;
+}
+.mnav::backdrop { background: rgba(5, 6, 9, .6); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.mnav[open] { animation: mnav-in .35s var(--ease) both; }
+.mnav[open]::backdrop { animation: fade .3s ease both; }
+@keyframes mnav-in { from { transform: translateX(-100%); } to { transform: none; } }
+.mnav-in { display: flex; flex-direction: column; gap: 18px; min-height: 100%; padding: calc(18px + env(safe-area-inset-top, 0px)) 20px calc(22px + env(safe-area-inset-bottom, 0px)); }
+.mnav-top { display: flex; align-items: center; justify-content: space-between; }
+.mnav-top .logo-name { font-size: 22px; color: #f1ece2; }
+.mnav-close { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; border: 1px solid rgba(233, 207, 156, .3); background: rgba(255, 255, 255, .04); color: #f1ece2; cursor: pointer; }
+.mnav-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.mnav-search { position: relative; }
+.mnav-search svg { position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; fill: none; stroke: #e9cf9c; stroke-width: 1.6; pointer-events: none; }
+.mnav-search input { width: 100%; padding: 14px 14px 14px 42px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); color: #fff; font: 400 16px var(--body); }
+.mnav-search input::placeholder { color: rgba(241, 236, 226, .5); }
+.mnav-label { margin: 4px 0 -8px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #e9cf9c; }
+.mnav-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mnav-col { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: 86px; padding: 12px 14px; border-radius: 14px; background: var(--band, #1b1d22); color: #fff; font: 400 19px/1.1 var(--display); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.mnav-col.tema-teen { background: linear-gradient(140deg, #3a12c9 0%, #7a2cff 45%, #ff3fa0 100%); }
+.mnav-col::after { content: ''; position: absolute; z-index: -1; right: -18px; top: -14px; width: 92px; height: 92px; background: rgba(255, 255, 255, .26); -webkit-mask: var(--motivo) center / contain no-repeat; mask: var(--motivo) center / contain no-repeat; }
+.mnav-links { display: grid; border-top: 1px solid rgba(255, 255, 255, .1); }
+.mnav-links a { display: flex; align-items: center; justify-content: space-between; padding: 15px 2px; border-bottom: 1px solid rgba(255, 255, 255, .1); font-size: 16px; color: #f1ece2; }
+.mnav-links svg { width: 18px; height: 18px; fill: none; stroke: #e9cf9c; stroke-width: 1.6; }
+.mnav-foot { margin-top: auto; display: grid; gap: 12px; justify-items: center; }
+.mnav-ig { font-size: 13px; color: rgba(241, 236, 226, .7); text-decoration: underline; text-decoration-color: rgba(233, 207, 156, .5); text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .mnav[open], .mnav[open]::backdrop { animation: none; } }
+
+/* Botão de menu com mais presença */
+@media (max-width: 900px) {
+  .nav, .nav.open { display: none; }
+  .menu-btn { width: 42px; height: 42px; place-items: center; border-radius: 12px; border: 1px solid rgba(233, 207, 156, .35); background: rgba(255, 255, 255, .04); }
+  .menu-btn svg { width: 20px; height: 20px; }
+  .menu-btn svg path { stroke: #e9cf9c; }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  /* Aviso do topo numa linha só */
+  .announce p { font-size: 10px; letter-spacing: .1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline: 12px; }
+  .announce .ann-extra { display: none; }
+
+  /* Seções mais compactas */
+  .section { padding: 54px 18px; }
+  .section-head { margin-bottom: 26px; }
+  .section-head h2 { font-size: 30px; margin: 10px 0 8px; }
+  .section-head p { font-size: 14px; line-height: 1.55; }
+
+  /* Banner: título, busca e um cartão do perfume em destaque */
+  .hero-x { padding: 26px 18px 34px; }
+  .hx-grid { gap: 22px; }
+  .hx-copy h1 { font-size: 33px; line-height: 1.08; margin: 0 0 18px; }
+  .hx-lead, .hx-index, .hx-notes, .hx-bar { display: none; }
+  .hx-search { margin-top: 0; }
+  .hx-test { margin-top: 14px; font-size: 13px; }
+  .hx-stage {
+    display: grid; grid-template-columns: 40% minmax(0, 1fr); grid-template-areas: "top top" "plate buy"; gap: 12px 14px; align-items: center;
+    padding: 14px; border-radius: 18px; background: rgba(10, 11, 15, .72); border: 1px solid rgba(255, 255, 255, .1);
+  }
+  .hx-top { grid-area: top; }
+  .hx-plate { grid-area: plate; grid-column: auto; width: 100%; height: auto; aspect-ratio: 3 / 4; margin: 0; border-radius: 12px; }
+  .hx-buy { grid-area: buy; grid-column: auto; padding: 0; background: none; border: 0; box-shadow: none; gap: 2px; }
+  .hx-name { font-size: 19px; }
+  .hx-sub { display: none; }
+  .hx-row { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 10px; }
+  .hx-price { font-size: 18px; }
+  .hx-cta { width: 100%; justify-content: center; padding: 12px; }
+  .hx-tag { font-size: 10px; padding: 6px 10px; }
+
+  /* Marcas numa linha que desliza */
+  .brands { padding: 16px 0; gap: 0; }
+  .brands-label { display: none; }
+  .brands-list { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 0 18px; gap: 22px; }
+  .brands-list::-webkit-scrollbar { display: none; }
+  .brands-list li { flex: none; font-size: 16px; }
+
+  /* Coleções em grade 2 x 3, só nome e foto */
+  .col-tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .col-tile { display: block; min-height: 168px; padding: 14px; border-radius: 16px; }
+  .col-copy { gap: 0; }
+  .col-name, .tema-teen .col-name { font-size: 21px; }
+  .col-desc, .col-go, .col-wave { display: none; }
+  .col-art { position: absolute; right: 10px; bottom: 10px; width: 50%; rotate: 6deg; border-radius: 10px; }
+  .col-tile::after { width: 160px; height: 160px; left: -40px; bottom: -50px; }
+  .fam-chips { margin-top: 20px; gap: 8px; }
+  .fam-chips a { padding: 9px 13px; font-size: 13px; }
+
+  /* Vitrines deslizantes: cartões menores */
+  .rail { grid-auto-columns: 60%; gap: 12px; padding-bottom: 40px; }
+  .rail-btn { display: none; }
+  .product-info h3 { font-size: 17px; }
+  .product .notes { display: none; }
+
+  /* Teste: opções compactas */
+  .q-opt small { display: none; }
+  .q-opts { gap: 8px; }
+  .finder-form fieldset { margin-bottom: 18px; }
+
+  /* Como comprar: sem o exemplo de conversa */
+  .chat-mock { display: none; }
+  .final-wrap { padding: 54px 18px; }
+  .final-copy { padding: 22px; }
+  .final-copy h2 { font-size: 30px; }
+
+  /* Rodapé em duas colunas */
+  .footer { padding: 44px 18px 28px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .footer-brand, .footer-top > .footer-col:last-child { grid-column: 1 / -1; }
+
+  /* Botão do WhatsApp menor */
+  .wa-float svg { width: 34px; height: 34px; padding: 7px; }
+}
+@media (max-width: 640px) {
+  .final.editorial { padding: 0; }
+  .final-wrap { grid-template-columns: 1fr; }
+}
