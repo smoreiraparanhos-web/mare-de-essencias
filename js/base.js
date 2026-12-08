@@ -151,7 +151,7 @@
     return `<article class="product">
       <div class="product-media${mediaAttrs(p)}">
         <a class="media-link" href="${url}" tabindex="-1" aria-hidden="true">${media(p)}</a>
-        <span class="chip">${p.familia}</span>
+        <span class="chip">${p.familia}</span>${p.encomenda ? '<span class="tag-encomenda">Sob encomenda</span>' : ''}
         <button class="fav" data-fav="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Tirar' : 'Pôr'} ${esc(p.nome)} ${on ? 'da' : 'na'} sacola">${heart}</button>
       </div>
       <div class="product-info">
@@ -205,7 +205,7 @@
 
   function mensagemPedido() {
     const itens = [...sacola].map(([k, q]) => [item(k), q]).filter(([it]) => it);
-    const linhas = itens.map(([it, q]) => `🛍️ ${q}x ${it.p.nome} (${it.p.marca})${it.t && it.t.ml ? ' ' + rotuloTamanho(it.t) : ''}${precoItem(it) ? ' · ' + reais(precoItem(it) * q) : ' · valor a confirmar'}`);
+    const linhas = itens.map(([it, q]) => `🛍️ ${q}x ${it.p.nome} (${it.p.marca})${it.t && it.t.ml ? ' ' + rotuloTamanho(it.t) : ''}${it.p.encomenda ? ' [sob encomenda]' : ''}${precoItem(it) ? ' · ' + reais(precoItem(it) * q) : ' · valor a confirmar'}`);
     const total = itens.reduce((s, [it, q]) => s + (precoItem(it) || 0) * q, 0);
     const semPreco = itens.some(([it]) => !precoItem(it));
     const f = (id) => { const el = $(id); return el ? el.value.trim() : ''; };

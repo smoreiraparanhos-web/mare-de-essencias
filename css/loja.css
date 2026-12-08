@@ -1415,3 +1415,111 @@ h1 em, h2 em { color: var(--gold-display); }
 }
 @media (prefers-reduced-motion: reduce) { .gift-fan img { transition: none; } }
 .footer-ig { margin-top: 8px; }
+
+/* ---------- Edição 14: tema galáctico ---------- */
+/* Seções escuras (banner, Top 5, rodapé): céu profundo com nebulosa e estrelas (SVG em assets/bg, sem foto). */
+.hx-bg {
+  background:
+    url("../assets/bg/estrelas.svg") 0 0 / 600px 600px,
+    radial-gradient(45% 65% at 74% 45%, var(--glow), transparent 70%),
+    radial-gradient(40% 60% at 0% 100%, var(--glow2), transparent 70%),
+    radial-gradient(60% 50% at 30% 10%, rgba(88, 60, 160, .28), transparent 70%),
+    radial-gradient(50% 40% at 95% 90%, rgba(40, 70, 150, .3), transparent 70%),
+    linear-gradient(180deg, #07080c 0%, #0b0d14 100%);
+}
+.hx-bg::before {
+  opacity: 1;
+  background: url("../assets/bg/estrelas-2.svg") 120px 60px / 900px 900px;
+  animation: brilho 6s ease-in-out infinite alternate;
+}
+@keyframes brilho { from { opacity: .35; } to { opacity: 1; } }
+
+.top5, .footer { position: relative; isolation: isolate; }
+.top5 {
+  background:
+    url("../assets/bg/estrelas.svg") 0 0 / 600px 600px,
+    radial-gradient(50% 60% at 15% 20%, rgba(96, 62, 170, .32), transparent 70%),
+    radial-gradient(45% 55% at 90% 80%, rgba(214, 160, 80, .18), transparent 70%),
+    radial-gradient(70% 40% at 60% 0%, rgba(30, 60, 140, .3), transparent 70%),
+    #08090d;
+}
+.top5::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("../assets/bg/estrelas-2.svg") 300px 200px / 900px 900px;
+  animation: brilho 7s ease-in-out infinite alternate-reverse;
+}
+.top5 .top-card { background: rgba(14, 15, 22, .72); box-shadow: inset 0 0 0 1px rgba(233, 207, 156, .12); }
+.footer {
+  background:
+    url("../assets/bg/estrelas.svg") 200px 0 / 600px 600px,
+    radial-gradient(60% 80% at 100% 0%, rgba(88, 60, 160, .22), transparent 70%),
+    radial-gradient(40% 70% at 0% 100%, rgba(214, 160, 80, .1), transparent 70%),
+    #07080b;
+}
+
+/* Seções claras: areia com poeira de estrelas, nebulosa suave e uma constelação dourada. */
+.tex::before {
+  opacity: 1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Cg fill='none' stroke='%23a8875a' stroke-opacity='.35' stroke-width='.7'%3E%3Cpath d='M20 150 78 112 132 128 190 70 252 92 300 30M132 128l18 52M190 70l-30-44'/%3E%3C/g%3E%3Cg fill='%23a8875a'%3E%3Ccircle cx='20' cy='150' r='2'/%3E%3Ccircle cx='78' cy='112' r='2.6'/%3E%3Ccircle cx='132' cy='128' r='1.8'/%3E%3Ccircle cx='190' cy='70' r='3'/%3E%3Ccircle cx='252' cy='92' r='2'/%3E%3Ccircle cx='300' cy='30' r='2.6'/%3E%3Ccircle cx='150' cy='180' r='1.6'/%3E%3Ccircle cx='160' cy='26' r='1.8'/%3E%3C/g%3E%3C/svg%3E") right 4% top 40px / min(340px, 46%) auto no-repeat,
+    url("../assets/bg/estrelas-claras.svg") 0 0 / 520px 520px,
+    radial-gradient(40% 50% at 8% 15%, rgba(120, 96, 170, .1), transparent 70%),
+    radial-gradient(45% 55% at 95% 85%, rgba(184, 147, 90, .14), transparent 70%);
+}
+.tex:nth-of-type(even)::before { background-position: left 4% top 40px, 260px 140px, 0 0, 0 0; }
+.tex.collections::before, .tex.finder::before { opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .hx-bg::before, .top5::before { animation: none; opacity: .8; } }
+
+/* Presente: fotos pelo tamanho do leque (não cortam em tela larga) */
+.gift-fan { height: 190px; }
+.gift-fan img { height: 88%; width: auto; max-width: 44%; }
+@media (max-width: 640px) { .gift-fan { height: 130px; } }
+
+/* ---------- Desenhos de cada coleção (só ilustração, sem texto) ----------
+   SVG em assets/bg/motivo-*.svg usados como máscara: a cor vem do tema (--acc) ou do branco. */
+.tema-masculino { --motivo: url("../assets/bg/motivo-masculino.svg"); }
+.tema-feminino { --motivo: url("../assets/bg/motivo-feminino.svg"); }
+.tema-unissex { --motivo: url("../assets/bg/motivo-unissex.svg"); }
+.tema-arabe { --motivo: url("../assets/bg/motivo-arabe.svg"); }
+.tema-nicho { --motivo: url("../assets/bg/motivo-nicho.svg"); }
+.tema-teen { --motivo: url("../assets/bg/motivo-teen.svg"); }
+.col-tile { position: relative; overflow: hidden; }
+.col-tile::after {
+  content: ''; position: absolute; z-index: -1; left: -30px; bottom: -40px; width: 250px; height: 250px; pointer-events: none;
+  background: rgba(255, 255, 255, .17);
+  -webkit-mask: var(--motivo) center / contain no-repeat; mask: var(--motivo) center / contain no-repeat;
+  transition: transform .6s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .col-tile:hover::after { transform: rotate(-6deg) scale(1.06); } }
+
+.pg-catalogo main, .pg-perfume main { position: relative; isolation: isolate; }
+.pg-catalogo:not(.tema-neutro) main::before, .pg-perfume:not(.tema-neutro) main::before,
+.pg-catalogo:not(.tema-neutro) main::after, .pg-perfume:not(.tema-neutro) main::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  -webkit-mask: var(--motivo) center / contain no-repeat; mask: var(--motivo) center / contain no-repeat;
+}
+/* Grande e suave à direita, logo abaixo do topo */
+.pg-catalogo:not(.tema-neutro) main::after, .pg-perfume:not(.tema-neutro) main::after {
+  right: -60px; top: 150px; width: min(520px, 60vw); aspect-ratio: 1; background: var(--acc); opacity: .14;
+}
+/* Menor, espelhado, à esquerda mais abaixo */
+.pg-catalogo:not(.tema-neutro) main::before, .pg-perfume:not(.tema-neutro) main::before {
+  left: -50px; top: 820px; width: min(360px, 46vw); aspect-ratio: 1; background: var(--acc); opacity: .1; transform: scaleX(-1) rotate(-12deg);
+}
+@media (max-width: 640px) {
+  .pg-catalogo:not(.tema-neutro) main::after, .pg-perfume:not(.tema-neutro) main::after { top: 120px; right: -90px; opacity: .1; }
+  .pg-catalogo:not(.tema-neutro) main::before, .pg-perfume:not(.tema-neutro) main::before { display: none; }
+}
+
+/* Sob encomenda (lista `encomenda` em js/produtos.js) */
+.tag-encomenda { position: absolute; left: 12px; bottom: 12px; padding: 5px 10px; border-radius: var(--r-xs); background: rgba(18, 20, 24, .86); color: #e9cf9c; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.pdp-encomenda { margin: 4px 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--gold); font-size: 14px; line-height: 1.5; }
+.pdp-encomenda b { display: block; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; font-size: 11px; color: var(--acc-deep, var(--gold)); }
+/* Catálogo: desenhos brancos nas laterais da faixa colorida do topo (a área de produtos fica limpa) */
+.pg-catalogo:not(.tema-neutro) main::before, .pg-catalogo:not(.tema-neutro) main::after {
+  top: -6px; width: 136px; height: 136px; aspect-ratio: auto; background: rgba(255, 255, 255, .3); opacity: 1;
+}
+.pg-catalogo:not(.tema-neutro) main::before { left: max(0px, calc(50% - 760px)); transform: scaleX(-1); }
+.pg-catalogo:not(.tema-neutro) main::after { right: max(0px, calc(50% - 760px)); }
+@media (max-width: 1400px) { .pg-catalogo:not(.tema-neutro) main::before, .pg-catalogo:not(.tema-neutro) main::after { display: none; } }
+.col-tile::after { background: rgba(255, 255, 255, .2); width: 270px; height: 270px; }
