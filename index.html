@@ -24,10 +24,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="css/loja.css?v=31">
-<script src="js/produtos.js?v=31" defer></script>
-<script src="js/base.js?v=31" defer></script>
-<script src="js/loja.js?v=31" defer></script>
+<link rel="stylesheet" href="css/loja.css?v=32">
+<script src="js/produtos.js?v=32" defer></script>
+<script src="js/base.js?v=32" defer></script>
+<script src="js/loja.js?v=32" defer></script>
 </head>
 <body>
 <a class="skip" href="#principal">Ir ao conteúdo</a>
@@ -94,11 +94,7 @@
       <div class="hx-stage" id="hx-stage" aria-roledescription="vitrine" aria-label="Perfumes em destaque">
         <div class="hx-top">
           <span class="hx-tag" id="hx-tag"></span>
-          <div class="hx-nav">
-            <span class="hx-count" id="hx-count" aria-hidden="true"></span>
-            <button class="hx-arrow" type="button" data-hx="-1" aria-label="Perfume anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-            <button class="hx-arrow" type="button" data-hx="1" aria-label="Próximo perfume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
-          </div>
+          <div class="hx-dots" id="hx-dots" role="group" aria-label="Escolher perfume em destaque"></div>
         </div>
         <a class="hx-plate" id="hx-plate" href="catalogo.html"></a>
         <ul class="hx-notes" id="hx-notes" aria-label="Notas do perfume"></ul>
@@ -116,7 +112,7 @@
   </div>
 
   <!-- Compre por coleção -->
-  <section class="section shop-cols" aria-labelledby="cols-title">
+  <section class="section shop-cols tex" aria-labelledby="cols-title">
     <header class="section-head reveal">
       <span class="eyebrow">Compre por coleção</span>
       <h2 id="cols-title">Um estilo <em>para cada pessoa</em></h2>
@@ -125,7 +121,7 @@
   </section>
 
   <!-- Famílias olfativas -->
-  <section class="section families" aria-labelledby="fam-title">
+  <section class="section families tex" aria-labelledby="fam-title">
     <header class="section-head reveal">
       <span class="eyebrow">Famílias olfativas</span>
       <h2 id="fam-title">Comece pelo que <em>você gosta de sentir.</em></h2>
@@ -168,7 +164,7 @@
   </section>
 
   <!-- Os mais amados -->
-  <section class="section loved" aria-labelledby="loved-title">
+  <section class="section loved tex" aria-labelledby="loved-title">
     <header class="section-head reveal">
       <span class="eyebrow">Favoritos</span>
       <h2 id="loved-title">Os mais <em>amados</em></h2>
@@ -192,7 +188,7 @@
   </section>
 
   <!-- Para cada ocasião -->
-  <section class="section occasions" id="ocasioes" aria-labelledby="oc-title">
+  <section class="section occasions tex" id="ocasioes" aria-labelledby="oc-title">
     <header class="section-head reveal">
       <span class="eyebrow">Para cada ocasião</span>
       <h2 id="oc-title">O perfume certo <em>para cada momento</em></h2>
@@ -211,7 +207,7 @@
   </section>
 
   <!-- Coleções em abas -->
-  <section class="section collections" id="colecoes" aria-labelledby="col-title">
+  <section class="section collections tex" id="colecoes" aria-labelledby="col-title">
     <header class="section-head reveal">
       <span class="eyebrow">Coleções</span>
       <h2 id="col-title">Perfumes <em>para cada estilo</em></h2>
@@ -251,7 +247,7 @@
   </section>
 
   <!-- Descubra o seu perfume (teste rápido) -->
-  <section class="section finder" id="guia" aria-labelledby="guide-title">
+  <section class="section finder tex" id="guia" aria-labelledby="guide-title">
     <header class="section-head reveal">
       <span class="eyebrow">Descubra o seu perfume</span>
       <h2 id="guide-title">Três respostas, <em>o perfume certo.</em></h2>
@@ -274,8 +270,8 @@
         </fieldset>
       </form>
       <aside class="finder-result" aria-live="polite" aria-labelledby="finder-title">
-        <h3 id="finder-title">Sugestões para você</h3>
-        <p class="finder-tip" id="finder-tip"></p>
+        <div class="finder-head"><div class="fill" id="finder-fill" aria-hidden="true"></div><div><h3 id="finder-title">Sugestões para você</h3>
+        <p class="finder-tip" id="finder-tip"></p></div></div>
         <div class="finder-list" id="finder-list"></div>
         <div class="finder-actions">
           <a class="btn btn-gold" id="finder-all" href="catalogo.html">Ver todas as opções</a>

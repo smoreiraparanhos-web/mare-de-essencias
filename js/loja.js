@@ -160,7 +160,7 @@
     hero.dataset.col = M.tema(p.cat);
     stage.classList.remove('is-in'); void stage.offsetWidth; stage.classList.add('is-in');
     $('#hx-tag').textContent = M.plural[p.cat];
-    $('#hx-count').textContent = `${String(hx + 1).padStart(2, '0')} / ${String(destaques.length).padStart(2, '0')}`;
+    $$('#hx-dots button').forEach((d, k) => d.setAttribute('aria-current', k === hx ? 'true' : 'false'));
     const plate = $('#hx-plate');
     plate.href = url;
     plate.innerHTML = M.media(p, true);
@@ -180,8 +180,9 @@
     if (autoplay()) timer = setTimeout(() => { mostrarDestaque(hx + 1); agendar(); }, 7000);
   }
   if (destaques.length) {
+    $('#hx-dots').innerHTML = destaques.map((p, k) => `<button type="button" class="${M.tema(p.cat)}" data-hx="${k}" aria-label="${M.plural[p.cat]}: ${M.esc(p.nome)}"></button>`).join('');
     mostrarDestaque(0);
-    $$('[data-hx]').forEach((b) => b.addEventListener('click', () => { mostrarDestaque(hx + Number(b.dataset.hx)); agendar(); }));
+    $$('[data-hx]').forEach((b) => b.addEventListener('click', () => { mostrarDestaque(Number(b.dataset.hx)); agendar(); }));
     stage.addEventListener('pointerenter', () => { pausado = true; agendar(); });
     stage.addEventListener('pointerleave', () => { pausado = false; agendar(); });
     stage.addEventListener('focusin', () => { pausado = true; agendar(); });
@@ -226,7 +227,33 @@
     noite: 'Dica: à noite, Eau de Parfum ou Parfum duram mais e marcam presença.',
     frio: 'Dica: no frio, notas quentes e Eau de Parfum rendem mais.'
   };
+  /* Frasco que enche: a cor do líquido segue o tipo de cheiro escolhido.
+     A cada resposta o frasco esvazia um pouco e volta a encher (só com movimento liberado). */
+  const corCheiro = { Fresco: '#5fc4d8', Floral: '#e889a8', Amadeirado: '#a8743f', Oriental: '#d9962e' };
+  const fill = $('#finder-fill');
+  fill.innerHTML = `<svg viewBox="0 0 120 200" focusable="false">
+      <defs><clipPath id="fb-clip"><rect x="16" y="58" width="88" height="134" rx="18"/></clipPath>
+      <linearGradient id="fb-shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <rect class="fb-cap" x="42" y="8" width="36" height="30" rx="6"/><rect class="fb-neck" x="52" y="38" width="16" height="20" rx="2"/>
+      <g clip-path="url(#fb-clip)"><g class="fb-liquid"><path class="fb-wave" d="M-120 6c15-8 30-8 45 0s30 8 45 0 30-8 45 0 30 8 45 0 30-8 45 0 30 8 45 0 30-8 45 0 30 8 45 0V220h-360Z"/>
+      <circle class="fb-bub b1" cx="40" cy="120" r="2.6"/><circle class="fb-bub b2" cx="70" cy="140" r="2"/><circle class="fb-bub b3" cx="86" cy="110" r="1.6"/></g></g>
+      <rect class="fb-glass" x="16" y="58" width="88" height="134" rx="18"/><rect x="22" y="64" width="40" height="122" rx="14" fill="url(#fb-shine)"/>
+    </svg><span class="fb-stream"></span>`;
+  let enchido = false, ttFill = 0;
+  function encher() {
+    fill.style.setProperty('--liq', corCheiro[escolha.cheiro]);
+    if (!enchido || M.reduceMotion.matches) return;
+    clearTimeout(ttFill);
+    fill.classList.add('is-pouring'); fill.classList.remove('is-full');
+    ttFill = setTimeout(() => { fill.classList.add('is-full'); setTimeout(() => fill.classList.remove('is-pouring'), 900); }, 420);
+  }
+  if ('IntersectionObserver' in window && !M.reduceMotion.matches) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); fill.classList.add('is-pouring'); setTimeout(() => { fill.classList.add('is-full'); enchido = true; setTimeout(() => fill.classList.remove('is-pouring'), 1400); }, 150); } }, { threshold: .6 });
+    io.observe(fill);
+  } else { fill.classList.add('is-full'); }
+
   function sugerir() {
+    encher();
     const quemOk = (p) => !escolha.quem || p.cat === escolha.quem || p.cat === 'Unissex';
     const lista = M.produtos.filter((p) => p.foto && p.preco && quemOk(p))
       .map((p) => ({ p, s: (p.ocasioes.includes(escolha.momento) ? 2 : 0) + (p.familia === escolha.cheiro ? 2 : 0) + (p.cat === escolha.quem ? 0.5 : 0) }))

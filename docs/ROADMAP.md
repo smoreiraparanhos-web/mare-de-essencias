@@ -164,3 +164,6 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Catálogo sem o número de perfumes na tela (continua para leitor de tela).
 - Retirados os 5 perfumes sem foto liberada (Santal 33, Quasar Classic, Chance Eau Splendide, Diamonds for Men, Lacoste Pour Homme) e suas páginas. Agora 99 perfumes, todos com foto e preço. Para voltar com algum, basta a foto do fornecedor e recolocar a ficha em js/produtos.js.
 - Banner (ajuste): texto da esquerda sem cara de convite. Título direto ("Importados, árabes e nacionais. Com preço na tela."), sem itálico dourado; busca de perfume no próprio banner (vai para o catálogo com `?q=`); convite para o teste de 3 perguntas; índice das coleções com a cor de cada uma no lugar dos atalhos em pílula.
+- Banner: contador "02 / 06" e setas trocados por pontos pequenos na cor de cada coleção (clicáveis).
+- Textura sutil nas seções claras (grão de papel e linhas de maré, só CSS, sem imagem extra) e grão leve no fundo do banner.
+- Teste de 3 perguntas: frasco que enche de líquido. A cor segue o tipo de cheiro escolhido (fresco azul, floral rosa, amadeirado madeira, doce âmbar); a cada resposta a tampa sai, o líquido escorre e o frasco volta a encher. Parado para quem pede menos movimento.
