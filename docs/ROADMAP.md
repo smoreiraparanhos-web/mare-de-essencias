@@ -174,3 +174,8 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Prévia 3D do frasco (Three.js) feita fora do site; não aprovada, não entrou.
 - Instagram no rodapé de todas as páginas (texto "Instagram Maré de Essências", link para @smp_paranhos, conta pessoal por enquanto; para trocar, mudar em index.html, catalogo.html, perfume.html e `sameAs` em scripts/gerar-paginas.js e rodar o gerador).
 - Pendentes que dependem da loja: domínio próprio (.com.br), perfil no Google (Meu Negócio), avaliações reais de clientes e código do Google Analytics.
+
+## Edição 14: tema galáctico
+- Seções escuras (banner, Top 5, rodapé): céu profundo com nebulosa (violeta, azul e dourado) e estrelas em SVG (`assets/bg/estrelas.svg`, `estrelas-2.svg`), com brilho lento das estrelas; parado para quem pede menos movimento.
+- Seções claras: areia com poeira de estrelas (`assets/bg/estrelas-claras.svg`), nebulosa suave e uma constelação dourada no canto (no lugar das linhas de maré).
+- Presente na medida: fotos do leque dimensionadas pela altura, sem corte em tela larga.
