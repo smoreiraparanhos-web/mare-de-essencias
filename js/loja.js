@@ -32,6 +32,23 @@
       <svg class="col-wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22c50-14 100-14 150 0s100 14 150 0 70-10 100-6"/></svg></a>`;
   }).join('');
 
+  /* ---------- Presente na medida: uma faixa de preço por cartão ---------- */
+  const preferidos = new Set([...M.maisAmados, ...(window.MareDados.top5 || [])]);
+  $('#gift-grid').innerHTML = M.faixas.map((f, i) => {
+    const lista = M.produtos.filter((p) => p.foto && M.naFaixa(p, f.id))
+      .sort((a, b) => (preferidos.has(b.id) - preferidos.has(a.id)) || a.preco - b.preco);
+    const fotos = [], cats = new Set();
+    lista.forEach((p) => { if (fotos.length < 3 && !cats.has(p.cat)) { cats.add(p.cat); fotos.push(p); } });
+    lista.forEach((p) => { if (fotos.length < 3 && !fotos.includes(p)) fotos.push(p); });
+    const nomes = fotos.map((p) => p.nome).join(', ');
+    return `<a class="gift reveal" style="--d:${M.atraso(i)}" href="catalogo.html?preco=${f.id}&amp;ordem=menor-preco">
+      <span class="gift-fan" aria-hidden="true">${fotos.map((p) => `<img src="${p.foto}" alt="" loading="lazy" decoding="async">`).join('')}</span>
+      <span class="gift-price">${f.nome}</span>
+      <span class="gift-names">${M.esc(nomes)}${lista.length > 3 ? ' e mais' : ''}</span>
+      <span class="col-go">Ver opções <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></a>`;
+  }).join('');
+  $('#gift-wa').href = M.waLink('Olá! Quero dar um perfume de presente. Posso te contar um pouco sobre a pessoa e o valor para vocês me indicarem opções?');
+
   /* ---------- Os mais amados ---------- */
   $('#loved-rail').innerHTML = M.maisAmados.map((id) => M.card(byId(id))).join('');
   $$('[data-rail]').forEach((b) => b.addEventListener('click', () => {

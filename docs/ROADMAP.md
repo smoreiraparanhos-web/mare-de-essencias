@@ -167,3 +167,9 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Banner: contador "02 / 06" e setas trocados por pontos pequenos na cor de cada coleção (clicáveis).
 - Textura sutil nas seções claras (grão de papel e linhas de maré, só CSS, sem imagem extra) e grão leve no fundo do banner.
 - Teste de 3 perguntas: frasco que enche de líquido. A cor segue o tipo de cheiro escolhido (fresco azul, floral rosa, amadeirado madeira, doce âmbar); a cada resposta a tampa sai, o líquido escorre e o frasco volta a encher. Parado para quem pede menos movimento.
+
+## Edição 13: presente por faixa de preço
+- Página inicial: seção "Presente na medida do seu bolso" (depois do Top 5) com quatro cartões por faixa de preço (até R$ 300, R$ 300 a R$ 500, R$ 500 a R$ 800, acima de R$ 800), três fotos reais de cada faixa e link para o catálogo já filtrado e ordenado do menor preço. Link para pedir indicação de presente no WhatsApp com mensagem pronta.
+- Catálogo: filtro "Quanto quer gastar" (primeiro da gaveta), no endereço como `?preco=ate-300`; título próprio quando só a faixa está ligada. Faixas definidas em `faixas` (js/base.js), pelo preço do tamanho padrão (o mesmo do cartão).
+- Prévia 3D do frasco (Three.js) feita fora do site; não aprovada, não entrou.
+- Pendentes que dependem da loja: @ do Instagram, domínio próprio (.com.br), perfil no Google (Meu Negócio), avaliações reais de clientes e código do Google Analytics.
