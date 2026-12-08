@@ -138,4 +138,4 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Página do perfume: bloco "Quando usar", que liga cada ocasião às notas da camada certa da pirâmide; texto "Como comprar" corrigido para o fluxo da sacola; sem dado estruturado duplicado.
 - Catálogo: filtro de ocasião em primeiro lugar, endereço por id (`?ocasiao=noite`) e título próprio; sem números de contagem nos filtros.
 - Retirados números decorativos: posição 1 a 5 no Top 5 e contagem de perfumes nas coleções. Mais amados e Top 5 só com perfumes de preço informado.
-- Pendente: fotos e notas de Santal 33, Quasar Classic, Chance Eau Splendide, Montblanc Signature (confirmar versão), Prada L'Homme, Diamonds for Men, Le Male Pride, L.12.12 Blanc Intense e Lacoste Pour Homme.
+- Fotos acrescentadas: Prada L'Homme, Montblanc Signature (foto do Signature Absolue), Le Male Pride Edition (foto do Le Male, mesmo frasco) e L.12.12 Blanc Intense (foto do L.12.12 Blanc). Ainda com ilustração: Santal 33, Quasar Classic, Chance Eau Splendide, Diamonds for Men e Lacoste Pour Homme (sem foto liberada nas fontes usadas).

@@ -569,6 +569,8 @@
   };
   /* Fotos dos fabricantes (catálogo de distribuidores), já em quadro 5:8 com fundo branco. */
   const fotosBrancas = {
+    79: 'montblanc-signature-absolue-elixir.webp', 83: 'prada-l-homme.webp', 98: 'jean-paul-gaultier-le-male-pride-edition.webp',
+    100: 'lacoste-l-12-12-blanc-intense.webp',
     6: 'paco-rabanne-olympea.webp', 7: 'lattafa-yara.webp', 8: 'ariana-grande-cloud.webp',
     9: 'parfums-de-marly-delina.webp', 10: 'maison-francis-kurkdjian-baccarat-rouge-540.webp', 14: 'chanel-bleu-de-chanel-parfum.webp',
     15: 'paco-rabanne-1-million.webp', 16: 'jean-paul-gaultier-le-male-elixir.webp', 17: 'giorgio-armani-acqua-di-gio-eau-de-parfum.webp',
