@@ -702,8 +702,11 @@
 
   /* Sob encomenda (dropshipping): ids dos perfumes que saem do fornecedor, não da loja. Ex.: [9, 10, 23].
      Mostram "Sob encomenda" no cartão e na página, e o pedido no WhatsApp avisa. O prazo é combinado na conversa.
-     Lista vazia = nenhum aviso. Não marcar sem confirmar com o fornecedor. */
-  const encomenda = [];
+     Lista vazia = nenhum aviso. Não marcar sem confirmar com o fornecedor.
+     `todosEncomenda = true`: a loja vende todo o catálogo sob encomenda (pedido do dono, dez/2026). Nesse caso
+     o cartão não leva etiqueta (seria a mesma em todos) e o aviso fica na página do perfume e no pedido. */
+  const todosEncomenda = true;
+  const encomenda = todosEncomenda ? produtos.map((p) => p.id) : [];
   encomenda.forEach((id) => { const p = produtos.find((x) => x.id === id); if (p) p.encomenda = true; });
 
   /* Ocasiões de uso, tiradas do campo `ocasiao` da ficha e da família olfativa.
@@ -739,6 +742,7 @@
 
   window.MareDados = {
     produtos,
+    todosEncomenda,
     colecoes: ['Masculino', 'Feminino', 'Unissex', 'Árabe', 'Nicho', 'Teen'],
     familias: ['Fresco', 'Floral', 'Amadeirado', 'Oriental'],
     ocasioes,
