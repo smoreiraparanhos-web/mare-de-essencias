@@ -200,3 +200,7 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - A loja passou a vender todos os perfumes sob encomenda (dropshipping). `todosEncomenda = true` em `js/produtos.js` marca o catálogo inteiro.
 - Com tudo sob encomenda, os cartões não levam etiqueta (seria igual em todos) e o pedido no WhatsApp não repete "[sob encomenda]" por item. A página do perfume mostra o aviso: disponibilidade e prazo confirmados no WhatsApp antes do pagamento.
 - Para voltar a marcar só alguns perfumes: `todosEncomenda = false` e ids na lista `encomenda`.
+
+## Loja na Nuvemshop (dez/2026)
+- Catálogo importado na Nuvemshop por planilha (gerada a partir de `js/produtos.js`, formato do modelo oficial: `;`, preço com ponto, "Visibilidade" na última coluna, linhas de variação sem nome).
+- `assets/loja/`: foto quadrada em JPG (fundo branco) de cada perfume, com o mesmo nome do "Identificador URL", para apps de importação de fotos por link.
