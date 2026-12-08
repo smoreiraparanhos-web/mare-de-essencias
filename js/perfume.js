@@ -57,6 +57,12 @@
     ['Marca', `<a href="catalogo.html?marca=${encodeURIComponent(p.marca)}">${p.marca}</a>`]
   ].filter(([, v]) => v);
 
+  /* Tamanhos (quando a loja tem preço por tamanho) */
+  const padrao = p.tamanhos ? (p.tamanhos.find((t) => t.ml === p.tamanhoPadrao) || p.tamanhos[0]) : null;
+  const tamanhosHTML = p.tamanhos && p.tamanhos.some((t) => t.ml)
+    ? `<fieldset class="pdp-sizes"><legend>Tamanho</legend>${p.tamanhos.map((t) => `<label><input type="radio" name="tamanho" value="${t.ml}"${t === padrao ? ' checked' : ''}><span><b>${t.ml} ml</b><small>${M.reais(t.preco)}</small></span></label>`).join('')}</fieldset>`
+    : '';
+
   pdp.innerHTML = `
     <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><a href="catalogo.html">Perfumes</a><span aria-hidden="true">›</span><a href="${catLink}">${M.plural[p.cat]}</a><span aria-hidden="true">›</span><span aria-current="page">${p.nome}</span></nav>
     <div class="pdp-grid">
@@ -73,8 +79,9 @@
         ${linha ? `<p class="pdp-line">${linha}</p>` : ''}
         <p class="pdp-lead">${resumo}</p>
         <ul class="pdp-chips" aria-label="Notas principais">${chips.map((n) => `<li>${n}</li>`).join('')}</ul>
-        <div class="pdp-price"><b>${M.precoTexto(p)}</b><span>${p.preco ? 'Pix ou cartão por link de pagamento. Entrega local ou envio para todo o Brasil.' : 'Valor e disponibilidade são informados na conversa pelo WhatsApp.'}</span></div>
-        <button class="btn btn-gold btn-block" data-comprar="${p.id}">Comprar</button>
+        ${tamanhosHTML}
+        <div class="pdp-price"><b id="pdp-preco">${p.tamanhos ? M.reais(padrao.preco) : M.precoTexto(p)}</b><span>${p.preco ? 'Pix ou cartão por link de pagamento. Entrega local ou envio para todo o Brasil.' : 'Valor e disponibilidade são informados na conversa pelo WhatsApp.'}</span></div>
+        <button class="btn btn-gold btn-block" id="pdp-comprar" data-comprar="${p.id}"${p.tamanhos ? ` data-ml="${padrao.ml}"` : ''}>Comprar</button>
         <a class="btn btn-outline btn-block" href="${M.waProduto(p)}" target="_blank" rel="noopener">${M.waIcon}Tirar dúvidas pelo WhatsApp</a>
         <ul class="pdp-perks">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span><b>Loja online em Eldorado do Sul (RS)</b>Sem loja física: atendimento pelo WhatsApp</span></li>
@@ -100,6 +107,15 @@
           <p><a href="como-comprar.html">Ver o passo a passo completo</a></p></div></details>
       </div>
     </div>`;
+
+  /* Trocar o tamanho muda o preço e o que o botão Comprar põe na sacola. */
+  const sizes = $('.pdp-sizes');
+  if (sizes) sizes.addEventListener('change', (e) => {
+    const t = p.tamanhos.find((x) => x.ml === Number(e.target.value));
+    if (!t) return;
+    $('#pdp-preco').textContent = M.reais(t.preco);
+    $('#pdp-comprar').dataset.ml = t.ml;
+  });
 
   /* Compartilhar */
   $('#share').addEventListener('click', async () => {

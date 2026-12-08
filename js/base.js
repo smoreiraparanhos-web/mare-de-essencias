@@ -98,23 +98,46 @@
   const notasCurtas = (p) => p.notas;
 
   /* ---------- Sacola, guardada só neste navegador ---------- */
-  /* id do perfume -> quantidade. Lê também a antiga "seleção" (cada perfume com 1 unidade). */
+  /* Chave do item -> quantidade. A chave é "id" ou "id:ml" (perfume com tamanhos).
+     Lê também a antiga "seleção" (cada perfume com 1 unidade). */
   const KEY = 'mare-sacola';
   const sacola = new Map();
+  const tamanhoDe = (p, ml) => (p.tamanhos || []).find((t) => t.ml === Number(ml));
+  const chave = (p, ml) => {
+    if (!p.tamanhos) return String(p.id);
+    const t = tamanhoDe(p, ml) || tamanhoDe(p, p.tamanhoPadrao);
+    return `${p.id}:${t.ml}`;
+  };
+  /* "8:50" -> { p, t } (t = tamanho escolhido ou undefined); chave inválida -> null */
+  const item = (k) => {
+    const [id, ml] = String(k).split(':');
+    const p = byId(id);
+    if (!p) return null;
+    if (!p.tamanhos) return ml === undefined ? { p } : null;
+    const t = tamanhoDe(p, ml);
+    return t ? { p, t } : null;
+  };
+  const precoItem = ({ p, t }) => (t ? t.preco : p.preco);
+  const rotuloTamanho = (t) => (t && t.ml ? `${t.ml} ml` : '');
+  const naSacola = (id) => [...sacola.keys()].some((k) => k.split(':')[0] === String(id));
   try {
     const salva = JSON.parse(localStorage.getItem(KEY));
-    if (salva && typeof salva === 'object') Object.entries(salva).forEach(([id, q]) => byId(id) && q > 0 && sacola.set(Number(id), Math.min(9, Number(q))));
-    else (JSON.parse(localStorage.getItem('mare-selecao')) || []).forEach((id) => byId(id) && sacola.set(Number(id), 1));
+    if (salva && typeof salva === 'object') Object.entries(salva).forEach(([k, q]) => {
+      let it = item(k);
+      if (!it && byId(k)) it = item(chave(byId(k)));  /* sacola antiga, antes dos tamanhos */
+      if (it && q > 0) sacola.set(chave(it.p, it.t && it.t.ml), Math.min(9, Number(q)));
+    });
+    else (JSON.parse(localStorage.getItem('mare-selecao')) || []).forEach((id) => byId(id) && sacola.set(chave(byId(id)), 1));
   } catch (e) { /* sem armazenamento: a sacola vale só nesta página */ }
   const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(sacola))); } catch (e) { /* ignora */ } };
   const qtdTotal = () => [...sacola.values()].reduce((s, q) => s + q, 0);
   const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>';
   /* Preço em reais: "R$ 1.250" ou "R$ 89,90". Sem preço cadastrado: null. */
   const reais = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
-  const precoTexto = (p) => (p.preco ? reais(p.preco) : 'Preço sob consulta');
+  const precoTexto = (p) => (!p.preco ? 'Preço sob consulta' : (p.tamanhos && p.tamanhos.length > 1 ? 'a partir de ' : '') + reais(p.preco));
 
   function card(p) {
-    const on = sacola.has(p.id), url = linkProduto(p);
+    const on = naSacola(p.id), url = linkProduto(p);
     return `<article class="product">
       <div class="product-media${mediaAttrs(p)}">
         <a class="media-link" href="${url}" tabindex="-1" aria-hidden="true">${media(p)}</a>
@@ -135,7 +158,7 @@
 
   function syncFavs() {
     $$('[data-fav]').forEach((b) => {
-      const id = Number(b.dataset.fav), on = sacola.has(id), p = byId(id);
+      const id = Number(b.dataset.fav), on = naSacola(id), p = byId(id);
       b.setAttribute('aria-pressed', on);
       if (b.dataset.label === 'texto') b.querySelector('span').textContent = on ? 'Na sacola' : 'Pôr na sacola';
       else if (b.dataset.label === 'curto') b.querySelector('span').textContent = on ? 'Na sacola' : 'Pôr na sacola';
@@ -153,15 +176,16 @@
   document.addEventListener('click', (e) => {
     const comprar = e.target.closest('[data-comprar]');
     if (comprar) {
-      const id = Number(comprar.dataset.comprar);
-      if (!sacola.has(id)) sacola.set(id, 1);
+      const k = chave(byId(comprar.dataset.comprar), comprar.dataset.ml);
+      if (!sacola.has(k)) sacola.set(k, 1);
       salvar(); syncFavs(); abrirSelecao();
       return;
     }
     const b = e.target.closest('[data-fav]');
     if (!b) return;
     const id = Number(b.dataset.fav);
-    sacola.has(id) ? sacola.delete(id) : sacola.set(id, 1);
+    if (naSacola(id)) [...sacola.keys()].forEach((k) => { if (k.split(':')[0] === String(id)) sacola.delete(k); });
+    else sacola.set(chave(byId(id)), 1);
     salvar(); syncFavs();
   });
 
@@ -170,10 +194,10 @@
   const pedido = { entrega: 'local', pagamento: 'Pix' };
 
   function mensagemPedido() {
-    const itens = [...sacola].map(([id, q]) => [byId(id), q]);
-    const linhas = itens.map(([p, q]) => `🛍️ ${q}x ${p.nome} (${p.marca})${p.preco ? ' · ' + reais(p.preco * q) : ' · valor a confirmar'}`);
-    const total = itens.reduce((s, [p, q]) => s + (p.preco || 0) * q, 0);
-    const semPreco = itens.some(([p]) => !p.preco);
+    const itens = [...sacola].map(([k, q]) => [item(k), q]).filter(([it]) => it);
+    const linhas = itens.map(([it, q]) => `🛍️ ${q}x ${it.p.nome} (${it.p.marca})${it.t && it.t.ml ? ' ' + rotuloTamanho(it.t) : ''}${precoItem(it) ? ' · ' + reais(precoItem(it) * q) : ' · valor a confirmar'}`);
+    const total = itens.reduce((s, [it, q]) => s + (precoItem(it) || 0) * q, 0);
+    const semPreco = itens.some(([it]) => !precoItem(it));
     const f = (id) => { const el = $(id); return el ? el.value.trim() : ''; };
     const msg = ['Olá! 👋 Vim pelo site da Maré de Essências e quero fazer um pedido.', '', ...linhas, ''];
     if (total) msg.push(`💰 Total dos itens: ${reais(total)}${semPreco ? ' (mais os itens a confirmar)' : ''}`);
@@ -204,17 +228,17 @@
   function abrirSelecao() {
     const dialog = $('#selection');
     if (!dialog) return;
-    const itens = [...sacola].map(([id, q]) => [byId(id), q]);
+    const itens = [...sacola].map(([k, q]) => [k, item(k), q]).filter(([, it]) => it);
     $('#selected').innerHTML = itens.length
-      ? itens.map(([p, q]) => `<div class="selected-item bag-item">
+      ? itens.map(([k, { p, t }, q]) => `<div class="selected-item bag-item">
           <span class="sel-thumb${mediaAttrs(p)}">${media(p)}</span>
-          <a href="${linkProduto(p)}"><b>${p.nome}</b><small>${p.marca} · ${precoTexto(p)}</small></a>
+          <a href="${linkProduto(p)}"><b>${p.nome}</b><small>${[p.marca, rotuloTamanho(t), precoItem({ p, t }) ? reais(precoItem({ p, t })) : 'Preço sob consulta'].filter(Boolean).join(' · ')}</small></a>
           <span class="qty" role="group" aria-label="Quantidade de ${esc(p.nome)}">
-            <button type="button" data-qty="${p.id}" data-d="-1" aria-label="Tirar uma unidade">−</button>
+            <button type="button" data-qty="${k}" data-d="-1" aria-label="Tirar uma unidade">−</button>
             <output aria-live="polite">${q}</output>
-            <button type="button" data-qty="${p.id}" data-d="1" aria-label="Pôr mais uma unidade"${q >= 9 ? ' disabled' : ''}>+</button>
+            <button type="button" data-qty="${k}" data-d="1" aria-label="Pôr mais uma unidade"${q >= 9 ? ' disabled' : ''}>+</button>
           </span>
-          <button class="link-btn" data-remove="${p.id}">Remover</button>
+          <button class="link-btn" data-remove="${k}">Remover</button>
         </div>`).join('')
       : '<p class="empty">Sua sacola está vazia. Toque em “Comprar” num perfume para começar o pedido.</p>';
     const form = $('#bag-form');
@@ -275,14 +299,14 @@
       $('#selected').addEventListener('click', (e) => {
         const q = e.target.closest('[data-qty]');
         if (q) {
-          const id = Number(q.dataset.qty), n = (sacola.get(id) || 0) + Number(q.dataset.d);
-          n > 0 ? sacola.set(id, Math.min(9, n)) : sacola.delete(id);
+          const k = q.dataset.qty, n = (sacola.get(k) || 0) + Number(q.dataset.d);
+          n > 0 ? sacola.set(k, Math.min(9, n)) : sacola.delete(k);
           salvar(); syncFavs(); abrirSelecao();
           return;
         }
         const b = e.target.closest('[data-remove]');
         if (!b) return;
-        sacola.delete(Number(b.dataset.remove));
+        sacola.delete(b.dataset.remove);
         salvar(); syncFavs(); abrirSelecao();
       });
       const form = $('#bag-form');
@@ -327,6 +351,6 @@
   window.Mare = {
     ...D, $, $$, reduceMotion, byId, comFotoPrimeiro, linkProduto, esc, mix,
     WHATS_TXT, waLink, waProduto, waIcon, plural, famPlural, tema, aplicarTema, ocasioes, ocasiaoPorId, dicasOcasiao,
-    bottleSVG, media, mediaAttrs, card, heart, sacola, selected: sacola, reais, precoTexto, syncFavs, abrirSelecao, buscar, initShell, revelar, atraso
+    bottleSVG, media, mediaAttrs, card, heart, sacola, selected: sacola, naSacola, rotuloTamanho, reais, precoTexto, syncFavs, abrirSelecao, buscar, initShell, revelar, atraso
   };
 })();

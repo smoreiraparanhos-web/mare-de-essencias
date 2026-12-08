@@ -86,7 +86,9 @@ function paginaPerfume(p) {
     url
   };
   if (p.preco) {
-    produto.offers = { '@type': 'Offer', price: p.preco.toFixed(2), priceCurrency: 'BRL', url, seller: { '@type': 'Organization', name: SITE } };
+    produto.offers = p.tamanhos && p.tamanhos.length > 1
+      ? { '@type': 'AggregateOffer', lowPrice: Math.min(...p.tamanhos.map((x) => x.preco)).toFixed(2), highPrice: Math.max(...p.tamanhos.map((x) => x.preco)).toFixed(2), offerCount: p.tamanhos.length, priceCurrency: 'BRL', url, seller: { '@type': 'Organization', name: SITE } }
+      : { '@type': 'Offer', price: p.preco.toFixed(2), priceCurrency: 'BRL', url, seller: { '@type': 'Organization', name: SITE } };
   }
   const trilha = {
     '@context': 'https://schema.org',
@@ -110,7 +112,7 @@ function paginaPerfume(p) {
       ${(p.desc || [resumo]).map((d) => `<p>${esc(d)}</p>`).join('\n      ')}
       ${p.piramide ? `<p>Saída: ${esc(p.piramide[0].replace(/ · /g, ', '))}. Coração: ${esc(p.piramide[1].replace(/ · /g, ', '))}. Fundo: ${esc(p.piramide[2].replace(/ · /g, ', '))}.</p>` : p.principais ? `<p>Notas principais: ${esc(p.principais.replace(/ · /g, ', '))}.</p>` : ''}
       ${p.ocasioes && p.ocasioes.length ? `<p>Quando usar: ${OCASIOES.filter((o) => p.ocasioes.includes(o.id)).map((o) => o.nome).join(', ')}.</p>` : ''}
-      <p class="pdp-pre-price"><b>${p.preco ? reais(p.preco) : 'Preço sob consulta'}</b></p>
+      <p class="pdp-pre-price"><b>${!p.preco ? 'Preço sob consulta' : p.tamanhos && p.tamanhos.some((x) => x.ml) ? p.tamanhos.map((x) => `${x.ml} ml: ${reais(x.preco)}`).join(' · ') : reais(p.preco)}</b></p>
       <p>Pedidos pela sacola do site, finalizados no WhatsApp: ${WHATS_TXT}.</p>
     </div>`;
   s = s.replace(/<noscript><p class="empty">[^<]*<\/p><\/noscript>/, pre);

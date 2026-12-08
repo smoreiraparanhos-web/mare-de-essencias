@@ -139,3 +139,10 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Catálogo: filtro de ocasião em primeiro lugar, endereço por id (`?ocasiao=noite`) e título próprio; sem números de contagem nos filtros.
 - Retirados números decorativos: posição 1 a 5 no Top 5 e contagem de perfumes nas coleções. Mais amados e Top 5 só com perfumes de preço informado.
 - Fotos acrescentadas: Prada L'Homme, Montblanc Signature (foto do Signature Absolue), Le Male Pride Edition (foto do Le Male, mesmo frasco) e L.12.12 Blanc Intense (foto do L.12.12 Blanc). Ainda com ilustração: Santal 33, Quasar Classic, Chance Eau Splendide, Diamonds for Men e Lacoste Pour Homme (sem foto liberada nas fontes usadas).
+
+## Edição 10: preços por tamanho
+- Tabela de preços da loja (dez/2026) aplicada aos 54 perfumes que estavam "sob consulta": objeto `tamanhos` em `js/produtos.js` (id -> [[ml, preço]]). Todos os 104 perfumes têm preço.
+- Página do perfume com escolha de tamanho; o preço e o botão Comprar mudam com o tamanho. Cartões mostram "a partir de".
+- Sacola guarda o tamanho (chave "id:ml"), mostra o tamanho no item e na mensagem do WhatsApp; sacolas antigas são convertidas para o tamanho padrão (100 ml ou o maior).
+- Dados estruturados com AggregateOffer (menor e maior preço) quando há mais de um tamanho.
+- A conferir com a loja (da própria tabela): tamanhos menores mais caros que os maiores em Amber Oud Gold, Ombré Leather, Botica 214 Verano, Montblanc Individuel, Thank U Next e Be Delicious 30 ml; Hawas for Him (R$ 911,86) bem acima de outros anúncios; Impression In Black sem volume informado.
