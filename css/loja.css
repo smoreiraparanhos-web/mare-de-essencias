@@ -1414,3 +1414,4 @@ h1 em, h2 em { color: var(--gold-display); }
   .gift .col-go { padding: 8px 10px; font-size: 10px; letter-spacing: .12em; margin-top: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .gift-fan img { transition: none; } }
+.footer-ig { margin-top: 8px; }
