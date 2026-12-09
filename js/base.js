@@ -13,8 +13,8 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- Contato ---------- */
-  const WHATS = '5551996263127';
-  const WHATS_TXT = '(51) 99626-3127';
+  const WHATS = '5551998561648';
+  const WHATS_TXT = '(51) 99856-1648';
   const waLink = (msg) => `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
   const waProduto = (p) => waLink(`Olá! Vi o ${p.nome} (${p.marca}) no site da Maré de Essências e gostaria de saber o preço e a disponibilidade.`);
   const waIcon = '<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2Z"/><path d="M9.1 7.9c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.8 1.3 1.8 2.5 2.4.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .4-.1 1.1-.6 1.5-.5.5-1.4.8-2.3.6-1.1-.3-2.6-.9-4-2.4-1.3-1.3-2-2.7-2.2-3.6-.2-1 .2-1.8.4-2.1Z" class="wa-phone"/></svg>';

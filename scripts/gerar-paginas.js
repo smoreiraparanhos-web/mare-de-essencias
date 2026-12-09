@@ -20,7 +20,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE_URL = (process.env.SITE_URL || 'https://smoreiraparanhos-web.github.io/mare-de-essencias/').replace(/\/?$/, '/');
 const SITE = 'Maré de Essências';
-const WHATS_TXT = '(51) 99626-3127';
+const WHATS_TXT = '(51) 99856-1648';
 /* Imagens de compartilhamento em JPG 1200x630 (o WhatsApp nem sempre mostra WebP): assets/og/. */
 const IMG_PADRAO = 'assets/og/mare-de-essencias.jpg';
 const imgOg = (p) => (p.foto && fs.existsSync(path.join(ROOT, `assets/og/${p.slug}.jpg`)) ? `assets/og/${p.slug}.jpg` : IMG_PADRAO);
@@ -256,7 +256,7 @@ const loja = {
   name: SITE,
   url: SITE_URL,
   image: abs(IMG_PADRAO),
-  telephone: '+55 51 99626-3127',
+  telephone: '+55 51 99856-1648',
   address: { '@type': 'PostalAddress', addressLocality: 'Eldorado do Sul', addressRegion: 'RS', addressCountry: 'BR' },
   paymentAccepted: 'Pix, cartão de crédito',
   currenciesAccepted: 'BRL',
