@@ -203,3 +203,8 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 
 ## WhatsApp da loja (09/12/2026)
 - Número trocado para o WhatsApp próprio da loja: (51) 99856-1648 (`WHATS` em `js/base.js`, `WHATS_TXT` e `telephone` em `scripts/gerar-paginas.js`, links nas páginas fixas).
+
+## Edição 18: banner cinematográfico
+- Banner da página inicial refeito com a imagem de referência do dono (`assets/hero/cena.webp`; celular: `cena-m.webp`), sem os textos da imagem e com o lado esquerdo escurecido para o texto do site.
+- Texto: "Curadoria olfativa", título em 3 linhas ("Fragrâncias / que viajam / além do óbvio"), frase em itálico, um botão ("Explorar a coleção") e 4 destaques com ícone. Sem carrossel, sem cartão de preço e sem números. O frasco leva à página do Bleu de Chanel Parfum.
+- Saíram do banner: busca, lista de coleções com bolinhas, notas flutuantes e bolinhas coloridas.

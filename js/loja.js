@@ -69,59 +69,6 @@
     </li>`;
   }).join('');
 
-  /* ---------- Banner: um perfume por coleção, com as notas em volta do frasco ----------
-     Troca sozinho a cada 7 s (pausa com o mouse em cima, com foco ou fora da tela).
-     Com redução de movimento não troca sozinho; as setas continuam funcionando. */
-  const destaques = [14, 2, 20, 10, 26, 60].map(byId).filter((p) => p && p.foto);
-  const stage = $('#hx-stage'), hero = $('#hero');
-  const camadas = ['Saída', 'Coração', 'Fundo'];
-  let hx = 0, timer = 0, pausado = false, visivel = true;
-  const notasDe = (p) => (p.piramide || [p.notas, '', '']).map((c) => c.split(' · ').slice(0, 2).join(' · '));
-  function mostrarDestaque(i) {
-    hx = (i + destaques.length) % destaques.length;
-    const p = destaques[hx], url = M.linkProduto(p);
-    hero.dataset.col = M.tema(p.cat);
-    stage.classList.remove('is-in'); void stage.offsetWidth; stage.classList.add('is-in');
-    $('#hx-tag').textContent = M.plural[p.cat];
-    $$('#hx-dots button').forEach((d, k) => d.setAttribute('aria-current', k === hx ? 'true' : 'false'));
-    const plate = $('#hx-plate');
-    plate.href = url;
-    plate.innerHTML = M.media(p, true);
-    plate.style.background = p.fundo && p.fundo.toLowerCase() !== '#ffffff' ? p.fundo : '';
-    plate.setAttribute('aria-label', `Ver ${p.nome}, ${p.marca}`);
-    $('#hx-notes').innerHTML = notasDe(p).map((n, k) => n ? `<li class="hx-note n${k}"><small>${camadas[k]}</small>${n}</li>` : '').join('');
-    $('#hx-buy').innerHTML = `<span class="hx-brand">${p.marca}</span>
-      <a class="hx-name" href="${url}">${p.nome}</a>
-      <span class="hx-sub">${[p.sub, p.conc].filter(Boolean).join(' · ')}</span>
-      <span class="hx-row"><span class="hx-price">${M.precoTexto(p)}${p.tamanhoPadrao ? `<small>${p.tamanhoPadrao} ml</small>` : ''}</span>
-      <button class="btn btn-gold hx-cta" data-comprar="${p.id}"${p.tamanhos ? ` data-ml="${p.tamanhoPadrao}"` : ''}>Comprar</button></span>`;
-  }
-  const autoplay = () => !M.reduceMotion.matches && !pausado && visivel && !document.hidden;
-  function agendar() {
-    clearTimeout(timer);
-    stage.classList.toggle('is-playing', autoplay());
-    if (autoplay()) timer = setTimeout(() => { mostrarDestaque(hx + 1); agendar(); }, 7000);
-  }
-  if (destaques.length) {
-    $('#hx-dots').innerHTML = destaques.map((p, k) => `<button type="button" class="${M.tema(p.cat)}" data-hx="${k}" aria-label="${M.plural[p.cat]}: ${M.esc(p.nome)}"></button>`).join('');
-    mostrarDestaque(0);
-    $$('[data-hx]').forEach((b) => b.addEventListener('click', () => { mostrarDestaque(Number(b.dataset.hx)); agendar(); }));
-    stage.addEventListener('pointerenter', () => { pausado = true; agendar(); });
-    stage.addEventListener('pointerleave', () => { pausado = false; agendar(); });
-    stage.addEventListener('focusin', () => { pausado = true; agendar(); });
-    stage.addEventListener('focusout', (e) => { if (!stage.contains(e.relatedTarget)) { pausado = false; agendar(); } });
-    document.addEventListener('visibilitychange', agendar);
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visivel = e.isIntersecting; agendar(); }).observe(stage);
-    let x0 = null;
-    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-    stage.addEventListener('touchend', (e) => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50) { mostrarDestaque(hx + (dx < 0 ? 1 : -1)); agendar(); }
-    });
-    agendar();
-  }
-
   /* ---------- Descubra o seu perfume (três perguntas) ---------- */
   const perguntas = {
     quem: [

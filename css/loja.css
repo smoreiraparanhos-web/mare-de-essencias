@@ -1710,3 +1710,53 @@ body.no-scroll { overflow: hidden; }
   .final.editorial { padding: 0; }
   .final-wrap { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Edição 18: banner cinematográfico (imagem de referência do dono, dez/2026)
+   Cena em assets/hero/cena.webp (a imagem do dono, sem os textos, com o lado esquerdo escurecido
+   para o texto do site). Um botão principal e quatro destaques com ícone. Sem carrossel.
+   ========================================================================== */
+.hcine { position: relative; overflow: hidden; color: #efe7d8; background: #05060c url("../assets/hero/cena.webp") right center / auto 100% no-repeat; isolation: isolate; }
+.hcine::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #05060c 0%, #05060c 30%, rgba(5,6,12,0) 50%); }
+.hc-scene { display: none; }
+.hc-wrap { max-width: 1320px; margin: 0 auto; padding: 0 5%; display: grid; grid-template-columns: 1.05fr .95fr; min-height: clamp(580px, 80vh, 780px); }
+.hc-copy { align-self: center; padding: 56px 0 48px; position: relative; }
+.hc-eyebrow { display: flex; align-items: center; gap: 14px; margin: 0 0 24px; color: var(--gold-soft); font-size: 12.5px; letter-spacing: .34em; text-transform: uppercase; }
+.hc-eyebrow svg { width: 18px; height: 18px; fill: var(--gold-soft); filter: drop-shadow(0 0 6px rgba(240,190,110,.6)); }
+.hc-eyebrow::after { content: ""; width: 110px; height: 1px; background: linear-gradient(90deg, var(--gold-soft), transparent); }
+.hcine h1 { position: relative; margin: 0; font-family: "Playfair Display", serif; font-weight: 500; text-transform: uppercase; font-size: clamp(42px, 4.6vw, 72px); line-height: 1.06; letter-spacing: .02em; }
+.hcine h1 span { display: block; white-space: nowrap; background: linear-gradient(180deg, #ffffff 10%, #c9c2b6 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hcine h1 span + span { padding-left: .5em; }
+.hcine h1 .hc-gold { background: linear-gradient(180deg, #f6dea6 0%, #d3a45c 55%, #a07337 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 18px rgba(214,160,80,.3)); }
+.hcine h1::before { content: ""; position: absolute; left: -6%; top: 22%; width: 112%; height: 50%; border: 1px solid rgba(220,180,110,.6); border-radius: 50%; transform: rotate(-10deg); -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 22%, transparent 34%, transparent 72%, #000 86%); mask-image: linear-gradient(90deg, #000 0%, #000 22%, transparent 34%, transparent 72%, #000 86%); pointer-events: none; }
+.hcine h1::after { content: ""; position: absolute; right: 4%; top: 20%; width: 9px; height: 9px; background: #f6d79a; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter: drop-shadow(0 0 6px #f0c070); }
+.hc-lead { margin: 30px 0 0; max-width: 27em; padding-left: 22px; border-left: 2px solid var(--gold); font-family: "Playfair Display", serif; font-style: italic; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.5; color: #e2dacb; }
+.hc-lead em { color: #e3bd77; }
+.hc-actions { margin-top: 38px; }
+.hc-cta { display: inline-flex; align-items: center; gap: 22px; padding: 19px 40px; border-radius: 14px; border: 1.5px solid #d9b46e; background: linear-gradient(180deg, rgba(40,32,20,.9), rgba(12,10,8,.96)); color: #f6ecd7; text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; box-shadow: 0 0 28px -6px rgba(226,170,86,.7), inset 0 1px 0 rgba(255,230,180,.18); transition: box-shadow .25s var(--ease, ease), transform .15s ease; }
+.hc-cta svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.hc-cta:hover { box-shadow: 0 0 38px -4px rgba(236,184,100,.9), inset 0 1px 0 rgba(255,230,180,.25); }
+.hc-cta:active { transform: scale(.98); }
+.hc-cta:focus-visible, .hc-stage:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
+.hc-feats { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 590px; }
+.hc-feats li { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 0 8px; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; line-height: 1.5; color: #d6cdbd; }
+.hc-feats li + li { border-left: 1px solid rgba(220,195,148,.25); }
+.hc-feats svg { width: 36px; height: 36px; fill: none; stroke: #d7ae68; stroke-width: 1.2; stroke-linejoin: round; }
+.hc-stage { display: block; align-self: stretch; }
+@media (max-width: 1100px) { .hc-feats li { letter-spacing: .12em; } .hcine { background-position: 70% center; } }
+@media (max-width: 900px) {
+  .hcine { background: #05060c; }
+  .hcine::before { display: none; }
+  .hc-wrap { grid-template-columns: 1fr; min-height: 0; padding: 0; }
+  .hc-copy { padding: 6px 20px 8px; }
+  .hc-eyebrow { font-size: 11px; letter-spacing: .28em; margin-bottom: 16px; }
+  .hcine h1 { font-size: clamp(34px, 10.4vw, 52px); }
+  .hcine h1::before, .hcine h1::after { display: none; }
+  .hc-lead { margin-top: 20px; font-size: 16px; padding-left: 14px; }
+  .hc-actions { margin-top: 24px; }
+  .hc-cta { width: 100%; justify-content: center; padding: 16px 20px; font-size: 13px; gap: 14px; }
+  .hc-feats { margin-top: 28px; }
+  .hc-feats li { font-size: 9px; letter-spacing: .1em; gap: 8px; padding: 0 4px; }
+  .hc-feats svg { width: 28px; height: 28px; }
+  .hc-stage { order: -1; height: 300px; background: url("../assets/hero/cena-m.webp") 45% 60% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+}
