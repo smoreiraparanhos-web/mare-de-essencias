@@ -69,32 +69,27 @@
     </li>`;
   }).join('');
 
-  /* ---------- Banner: um perfume por coleção, com as notas em volta do frasco ----------
+  /* ---------- Banner: cenário com um frasco recortado (assets/hero/) e troca entre 4 perfumes ----------
      Troca sozinho a cada 7 s (pausa com o mouse em cima, com foco ou fora da tela).
-     Com redução de movimento não troca sozinho; as setas continuam funcionando. */
-  const destaques = [14, 2, 20, 10, 26, 60].map(byId).filter((p) => p && p.foto);
-  const stage = $('#hx-stage'), hero = $('#hero');
-  const camadas = ['Saída', 'Coração', 'Fundo'];
+     Com redução de movimento não troca sozinho; os números 01 a 04 continuam funcionando. */
+  const destaques = [
+    [93, 'giorgio-armani-armani-code-parfum'], [5, 'libre'], [2, 'good-girl'], [99, 'jean-paul-gaultier-le-male']
+  ].map(([id, img]) => ({ p: byId(id), img })).filter((d) => d.p);
+  const stage = $('#hc-stage');
   let hx = 0, timer = 0, pausado = false, visivel = true;
-  const notasDe = (p) => (p.piramide || [p.notas, '', '']).map((c) => c.split(' · ').slice(0, 2).join(' · '));
   function mostrarDestaque(i) {
     hx = (i + destaques.length) % destaques.length;
-    const p = destaques[hx], url = M.linkProduto(p);
-    hero.dataset.col = M.tema(p.cat);
-    stage.classList.remove('is-in'); void stage.offsetWidth; stage.classList.add('is-in');
-    $('#hx-tag').textContent = M.plural[p.cat];
-    $$('#hx-dots button').forEach((d, k) => d.setAttribute('aria-current', k === hx ? 'true' : 'false'));
-    const plate = $('#hx-plate');
-    plate.href = url;
-    plate.innerHTML = M.media(p, true);
-    plate.style.background = p.fundo && p.fundo.toLowerCase() !== '#ffffff' ? p.fundo : '';
-    plate.setAttribute('aria-label', `Ver ${p.nome}, ${p.marca}`);
-    $('#hx-notes').innerHTML = notasDe(p).map((n, k) => n ? `<li class="hx-note n${k}"><small>${camadas[k]}</small>${n}</li>` : '').join('');
-    $('#hx-buy').innerHTML = `<span class="hx-brand">${p.marca}</span>
-      <a class="hx-name" href="${url}">${p.nome}</a>
-      <span class="hx-sub">${[p.sub, p.conc].filter(Boolean).join(' · ')}</span>
-      <span class="hx-row"><span class="hx-price">${M.precoTexto(p)}${p.tamanhoPadrao ? `<small>${p.tamanhoPadrao} ml</small>` : ''}</span>
-      <button class="btn btn-gold hx-cta" data-comprar="${p.id}"${p.tamanhos ? ` data-ml="${p.tamanhoPadrao}"` : ''}>Comprar</button></span>`;
+    const { p, img } = destaques[hx], url = M.linkProduto(p);
+    stage.classList.toggle('is-in', false); void stage.offsetWidth; stage.classList.toggle('is-in', true);
+    const im = $('#hc-img');
+    im.src = `assets/hero/${img}.webp`;
+    im.alt = `${p.nome}, ${p.marca}`;
+    $('#hc-bottle').href = url;
+    $$('#hc-count button').forEach((d, k) => d.setAttribute('aria-current', k === hx ? 'true' : 'false'));
+    $('#hc-card').innerHTML = `<span class="hc-brand">${p.marca}</span>
+      <a class="hc-name" href="${url}">${p.nome}</a>
+      <span class="hc-row"><span class="hc-price">${M.precoTexto(p)}${p.tamanhoPadrao ? ` <small>${p.tamanhoPadrao} ml</small>` : ''}</span>
+      <button class="hc-buy" data-comprar="${p.id}"${p.tamanhos ? ` data-ml="${p.tamanhoPadrao}"` : ''}>Comprar</button></span>`;
   }
   const autoplay = () => !M.reduceMotion.matches && !pausado && visivel && !document.hidden;
   function agendar() {
@@ -103,7 +98,7 @@
     if (autoplay()) timer = setTimeout(() => { mostrarDestaque(hx + 1); agendar(); }, 7000);
   }
   if (destaques.length) {
-    $('#hx-dots').innerHTML = destaques.map((p, k) => `<button type="button" class="${M.tema(p.cat)}" data-hx="${k}" aria-label="${M.plural[p.cat]}: ${M.esc(p.nome)}"></button>`).join('');
+    $('#hc-count').innerHTML = destaques.map((d, k) => `<button type="button" data-hx="${k}" aria-label="${M.esc(d.p.nome)}">${String(k + 1).padStart(2, '0')}</button>`).join('');
     mostrarDestaque(0);
     $$('[data-hx]').forEach((b) => b.addEventListener('click', () => { mostrarDestaque(Number(b.dataset.hx)); agendar(); }));
     stage.addEventListener('pointerenter', () => { pausado = true; agendar(); });

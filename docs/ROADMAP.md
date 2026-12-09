@@ -203,3 +203,8 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 
 ## WhatsApp da loja (09/12/2026)
 - Número trocado para o WhatsApp próprio da loja: (51) 99856-1648 (`WHATS` em `js/base.js`, `WHATS_TXT` e `telephone` em `scripts/gerar-paginas.js`, links nas páginas fixas).
+
+## Edição 18: banner cinematográfico
+- Novo banner da página inicial a partir da referência do dono: cenário galáctico (`assets/hero/fundo.webp`, gerado por script), frasco recortado sobre pedestal com anel dourado, título em 3 linhas ("Fragrâncias / que viajam / além do óbvio"), frase em itálico, um botão principal, 4 destaques com ícone e contador 01–04.
+- Lado do texto sem estrelas e com fundo escurecido para leitura. Saíram do banner: busca, lista de coleções com bolinhas, notas flutuantes e bolinhas coloridas.
+- Frascos recortados em `assets/hero/` (Armani Code, Libre, Good Girl, Le Male), com preço e Comprar num cartão discreto.
