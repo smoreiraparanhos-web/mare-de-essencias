@@ -215,3 +215,12 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Imagens recomprimidas: fotos de produto com no máximo 800 px de altura (3,0 MB → 1,6 MB no total), banner `cena.webp`/`cena-m.webp` (85/77 KB → 44/44 KB) e `praia-quente.webp` (184 KB → 40 KB). Removidos 8 fundos que não eram usados.
 - Página inicial: 1,22 MB → 0,77 MB no carregamento (computador) e 1,48 MB → 0,91 MB rolando até o fim. Visual conferido por comparação de prints (sem diferença perceptível).
 - Cache `?v=45`.
+
+## Edição 20: tema galáctico em todo o site (09/12/2026)
+- Pedido do dono: o estilo do banner no site inteiro, com tema galáctico por coleção, sem criar conteúdo novo.
+- Seções da página inicial, catálogo, página do perfume e páginas de texto no céu escuro (`--space`), com estrelas suaves (`assets/bg/estrelas-suaves.svg`, versão mais fraca de `estrelas.svg` para ficar atrás de texto) e uma nebulosa diferente em cada seção.
+- Títulos de seção com a tipografia do banner: maiúsculas, branco-prata e a parte destacada em dourado; rótulo com a estrela dourada.
+- Cada coleção tem a sua nebulosa (`--band`, `--glow`, `--glow-2` nos `.tema-*`): masculino azul, feminino rosa, unissex verde-água, árabe âmbar, nicho ouro, teen violeta. Vale nos cartões de coleção, no menu e no alto do catálogo e da página do perfume.
+- Cartões de perfume em vidro escuro com filete dourado; a foto continua na placa clara.
+- As cores escuras valem só dentro de `<main>`; a sacola e a busca (diálogos) ficam como estavam. Nenhum texto, seção ou função foi alterado.
+- Cache `?v=46`.
