@@ -205,6 +205,6 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Número trocado para o WhatsApp próprio da loja: (51) 99856-1648 (`WHATS` em `js/base.js`, `WHATS_TXT` e `telephone` em `scripts/gerar-paginas.js`, links nas páginas fixas).
 
 ## Edição 18: banner cinematográfico
-- Novo banner da página inicial a partir da referência do dono: cenário galáctico (`assets/hero/fundo.webp`, gerado por script), frasco recortado sobre pedestal com anel dourado, título em 3 linhas ("Fragrâncias / que viajam / além do óbvio"), frase em itálico, um botão principal, 4 destaques com ícone e contador 01–04.
-- Lado do texto sem estrelas e com fundo escurecido para leitura. Saíram do banner: busca, lista de coleções com bolinhas, notas flutuantes e bolinhas coloridas.
-- Frascos recortados em `assets/hero/` (Armani Code, Libre, Good Girl, Le Male), com preço e Comprar num cartão discreto.
+- Banner da página inicial refeito com a imagem de referência do dono (`assets/hero/cena.webp`; celular: `cena-m.webp`), sem os textos da imagem e com o lado esquerdo escurecido para o texto do site.
+- Texto: "Curadoria olfativa", título em 3 linhas ("Fragrâncias / que viajam / além do óbvio"), frase em itálico, um botão ("Explorar a coleção") e 4 destaques com ícone. Sem carrossel, sem cartão de preço e sem números. O frasco leva à página do Bleu de Chanel Parfum.
+- Saíram do banner: busca, lista de coleções com bolinhas, notas flutuantes e bolinhas coloridas.

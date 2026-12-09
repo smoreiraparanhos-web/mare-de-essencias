@@ -69,54 +69,6 @@
     </li>`;
   }).join('');
 
-  /* ---------- Banner: cenário com um frasco recortado (assets/hero/) e troca entre 4 perfumes ----------
-     Troca sozinho a cada 7 s (pausa com o mouse em cima, com foco ou fora da tela).
-     Com redução de movimento não troca sozinho; os números 01 a 04 continuam funcionando. */
-  const destaques = [
-    [93, 'giorgio-armani-armani-code-parfum'], [5, 'libre'], [2, 'good-girl'], [99, 'jean-paul-gaultier-le-male']
-  ].map(([id, img]) => ({ p: byId(id), img })).filter((d) => d.p);
-  const stage = $('#hc-stage');
-  let hx = 0, timer = 0, pausado = false, visivel = true;
-  function mostrarDestaque(i) {
-    hx = (i + destaques.length) % destaques.length;
-    const { p, img } = destaques[hx], url = M.linkProduto(p);
-    stage.classList.toggle('is-in', false); void stage.offsetWidth; stage.classList.toggle('is-in', true);
-    const im = $('#hc-img');
-    im.src = `assets/hero/${img}.webp`;
-    im.alt = `${p.nome}, ${p.marca}`;
-    $('#hc-bottle').href = url;
-    $$('#hc-count button').forEach((d, k) => d.setAttribute('aria-current', k === hx ? 'true' : 'false'));
-    $('#hc-card').innerHTML = `<span class="hc-brand">${p.marca}</span>
-      <a class="hc-name" href="${url}">${p.nome}</a>
-      <span class="hc-row"><span class="hc-price">${M.precoTexto(p)}${p.tamanhoPadrao ? ` <small>${p.tamanhoPadrao} ml</small>` : ''}</span>
-      <button class="hc-buy" data-comprar="${p.id}"${p.tamanhos ? ` data-ml="${p.tamanhoPadrao}"` : ''}>Comprar</button></span>`;
-  }
-  const autoplay = () => !M.reduceMotion.matches && !pausado && visivel && !document.hidden;
-  function agendar() {
-    clearTimeout(timer);
-    stage.classList.toggle('is-playing', autoplay());
-    if (autoplay()) timer = setTimeout(() => { mostrarDestaque(hx + 1); agendar(); }, 7000);
-  }
-  if (destaques.length) {
-    $('#hc-count').innerHTML = destaques.map((d, k) => `<button type="button" data-hx="${k}" aria-label="${M.esc(d.p.nome)}">${String(k + 1).padStart(2, '0')}</button>`).join('');
-    mostrarDestaque(0);
-    $$('[data-hx]').forEach((b) => b.addEventListener('click', () => { mostrarDestaque(Number(b.dataset.hx)); agendar(); }));
-    stage.addEventListener('pointerenter', () => { pausado = true; agendar(); });
-    stage.addEventListener('pointerleave', () => { pausado = false; agendar(); });
-    stage.addEventListener('focusin', () => { pausado = true; agendar(); });
-    stage.addEventListener('focusout', (e) => { if (!stage.contains(e.relatedTarget)) { pausado = false; agendar(); } });
-    document.addEventListener('visibilitychange', agendar);
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visivel = e.isIntersecting; agendar(); }).observe(stage);
-    let x0 = null;
-    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-    stage.addEventListener('touchend', (e) => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(dx) > 50) { mostrarDestaque(hx + (dx < 0 ? 1 : -1)); agendar(); }
-    });
-    agendar();
-  }
-
   /* ---------- Descubra o seu perfume (três perguntas) ---------- */
   const perguntas = {
     quem: [
