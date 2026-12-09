@@ -208,3 +208,10 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Banner da página inicial refeito com a imagem de referência do dono (`assets/hero/cena.webp`; celular: `cena-m.webp`), sem os textos da imagem e com o lado esquerdo escurecido para o texto do site.
 - Texto: "Curadoria olfativa", título em 3 linhas ("Fragrâncias / que viajam / além do óbvio"), frase em itálico, um botão ("Explorar a coleção") e 4 destaques com ícone. Sem carrossel, sem cartão de preço e sem números. O frasco leva à página do Bleu de Chanel Parfum.
 - Saíram do banner: busca, lista de coleções com bolinhas, notas flutuantes e bolinhas coloridas.
+
+## Edição 19: site mais leve (09/12/2026)
+- CSS sem regras de versões antigas (PurgeCSS conferindo HTML, JS e o gerador): `loja.css` 124 KB → 82 KB, `paginas.css` 18 KB → 16 KB.
+- Sem `backdrop-filter` (cabeçalho, botões, diálogos, menu, Top 5 e convite final com fundo sólido ou mais opaco) e sem a animação infinita das estrelas do Top 5.
+- Imagens recomprimidas: fotos de produto com no máximo 800 px de altura (3,0 MB → 1,6 MB no total), banner `cena.webp`/`cena-m.webp` (85/77 KB → 44/44 KB) e `praia-quente.webp` (184 KB → 40 KB). Removidos 8 fundos que não eram usados.
+- Página inicial: 1,22 MB → 0,77 MB no carregamento (computador) e 1,48 MB → 0,91 MB rolando até o fim. Visual conferido por comparação de prints (sem diferença perceptível).
+- Cache `?v=45`.
