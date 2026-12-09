@@ -200,3 +200,6 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - A loja passou a vender todos os perfumes sob encomenda (dropshipping). `todosEncomenda = true` em `js/produtos.js` marca o catálogo inteiro.
 - Com tudo sob encomenda, os cartões não levam etiqueta (seria igual em todos) e o pedido no WhatsApp não repete "[sob encomenda]" por item. A página do perfume mostra o aviso: disponibilidade e prazo confirmados no WhatsApp antes do pagamento.
 - Para voltar a marcar só alguns perfumes: `todosEncomenda = false` e ids na lista `encomenda`.
+
+## WhatsApp da loja (09/12/2026)
+- Número trocado para o WhatsApp próprio da loja: (51) 99856-1648 (`WHATS` em `js/base.js`, `WHATS_TXT` e `telephone` em `scripts/gerar-paginas.js`, links nas páginas fixas).
