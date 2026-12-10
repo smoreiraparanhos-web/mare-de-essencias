@@ -83,7 +83,7 @@
     P(61, 'Nina', 'Nina Ricci', 'Teen', 'Floral', 'Limão · Maçã · Praliné', 'round', '#d8343f', '#c9a26b'),
     P(62, 'Be Delicious', 'DKNY', 'Teen', 'Fresco', 'Maçã verde · Pepino · Magnólia', 'round', '#9ccf5a', '#c0c4c9'),
     P(63, 'Floratta Blue', 'O Boticário', 'Teen', 'Floral', 'Bergamota · Gardênia · Musk', 'classic', '#9fc3e6', '#e9eef2'),
-    P(65, 'Kaiak', 'Natura', 'Teen', 'Fresco', 'Mandarina · Muguet · Sândalo', 'tall', '#7fc6c9', '#e9eef2'),
+    P(65, 'Kaiak', 'Natura', 'Masculino', 'Fresco', 'Mandarina · Muguet · Sândalo', 'tall', '#7fc6c9', '#e9eef2'),
     /* Catálogo da loja com preço (lista de 07/12/2026). Notas conferidas nos sites das marcas ou em fichas de lojas que concordam entre si. */
     P(66, 'CK Be', 'Calvin Klein', 'Unissex', 'Fresco', 'Bergamota · Magnólia · Almíscar', 'tall', '#e9ecef', '#1c1c1f'),
     P(67, 'Euphoria', 'Calvin Klein', 'Feminino', 'Oriental', 'Romã · Orquídea negra · Âmbar', 'facet', '#b9879a', '#8a8d92'),
