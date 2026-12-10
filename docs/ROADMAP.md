@@ -224,3 +224,6 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Cartões de perfume em vidro escuro com filete dourado; a foto continua na placa clara.
 - As cores escuras valem só dentro de `<main>`; a sacola e a busca (diálogos) ficam como estavam. Nenhum texto, seção ou função foi alterado.
 - Cache `?v=46`.
+
+## Edição 21: Kaiak na coleção certa
+- Kaiak (Natura), o tradicional masculino, saiu de Teen e foi para Masculinos. Páginas regeneradas; cache em `?v=47`.
