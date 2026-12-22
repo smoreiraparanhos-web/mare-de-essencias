@@ -227,3 +227,9 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 
 ## Edição 21: Kaiak na coleção certa
 - Kaiak (Natura), o tradicional masculino, saiu de Teen e foi para Masculinos. Páginas regeneradas; cache em `?v=47`.
+
+## Edição 22: preços revistos pelo custo do fornecedor
+- Custos de fornecedor (Drogaria São Paulo e Época Cosméticos, consultados em 22/12/2026) comparados com o preço do site na planilha de preços da loja.
+- A pedido do dono: 14 preços que davam prejuízo subiram até ~15% de margem; 27 preços muito acima do custo (+35%) desceram; 8 tamanhos cujo custo ficaria 35% acima do preço atual viraram "sob consulta" (preço `null` em `tamanhos`, ou removido de `precos`).
+- Natura, O Boticário e Eudora ficaram como estavam (compra direta da marca sai mais barato que a revenda).
+- Código: `tamanhos` aceita preço `null` (o tamanho padrão prefere um com preço); `precoOuConsulta` em base.js; JSON-LD conta só tamanhos com preço. Cache `?v=48`.

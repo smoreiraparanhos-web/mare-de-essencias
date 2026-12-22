@@ -145,6 +145,7 @@
   /* Preço em reais: "R$ 1.250" ou "R$ 89,90". Sem preço cadastrado: null. */
   const reais = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const precoTexto = (p) => (p.preco ? reais(p.preco) : 'Preço sob consulta');
+  const precoOuConsulta = (v) => (v ? reais(v) : 'Sob consulta');
 
   function card(p) {
     const on = naSacola(p.id), url = linkProduto(p);
@@ -412,6 +413,6 @@
   window.Mare = {
     ...D, $, $$, reduceMotion, byId, comFotoPrimeiro, linkProduto, esc, mix,
     WHATS_TXT, waLink, waProduto, waIcon, plural, famPlural, tema, aplicarTema, ocasioes, ocasiaoPorId, dicasOcasiao,
-    faixas, faixaPorId, naFaixa, bottleSVG, media, mediaAttrs, card, heart, sacola, selected: sacola, naSacola, rotuloTamanho, reais, precoTexto, syncFavs, abrirSelecao, buscar, initShell, revelar, atraso
+    faixas, faixaPorId, naFaixa, bottleSVG, media, mediaAttrs, card, heart, sacola, selected: sacola, naSacola, rotuloTamanho, reais, precoTexto, precoOuConsulta, syncFavs, abrirSelecao, buscar, initShell, revelar, atraso
   };
 })();

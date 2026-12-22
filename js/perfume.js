@@ -60,7 +60,7 @@
   /* Tamanhos (quando a loja tem preço por tamanho) */
   const padrao = p.tamanhos ? (p.tamanhos.find((t) => t.ml === p.tamanhoPadrao) || p.tamanhos[0]) : null;
   const tamanhosHTML = p.tamanhos && p.tamanhos.some((t) => t.ml)
-    ? `<fieldset class="pdp-sizes"><legend>Tamanho</legend>${p.tamanhos.map((t) => `<label><input type="radio" name="tamanho" value="${t.ml}"${t === padrao ? ' checked' : ''}><span><b>${t.ml} ml</b><small>${M.reais(t.preco)}</small></span></label>`).join('')}</fieldset>`
+    ? `<fieldset class="pdp-sizes"><legend>Tamanho</legend>${p.tamanhos.map((t) => `<label><input type="radio" name="tamanho" value="${t.ml}"${t === padrao ? ' checked' : ''}><span><b>${t.ml} ml</b><small>${M.precoOuConsulta(t.preco)}</small></span></label>`).join('')}</fieldset>`
     : '';
 
   pdp.innerHTML = `
@@ -80,7 +80,7 @@
         <p class="pdp-lead">${resumo}</p>
         <ul class="pdp-chips" aria-label="Notas principais">${chips.map((n) => `<li>${n}</li>`).join('')}</ul>
         ${tamanhosHTML}
-        <div class="pdp-price"><b id="pdp-preco">${p.tamanhos ? M.reais(padrao.preco) : M.precoTexto(p)}</b>${p.preco ? '' : '<span>Valor e disponibilidade são informados na conversa pelo WhatsApp.</span>'}</div>
+        <div class="pdp-price"><b id="pdp-preco">${p.tamanhos ? M.precoOuConsulta(padrao.preco) : M.precoTexto(p)}</b>${p.preco ? '' : '<span>Valor e disponibilidade são informados na conversa pelo WhatsApp.</span>'}</div>
         ${p.encomenda ? '<p class="pdp-encomenda"><b>Sob encomenda</b>Sai direto do fornecedor. Confirmamos a disponibilidade e o prazo de entrega no WhatsApp antes do pagamento.</p>' : ''}
         <button class="btn btn-gold btn-block" id="pdp-comprar" data-comprar="${p.id}"${p.tamanhos ? ` data-ml="${padrao.ml}"` : ''}>Comprar</button>
         <ul class="pdp-trust">
@@ -117,7 +117,7 @@
   /* Barra fixa de compra no celular: aparece quando o botão Comprar sai da tela. */
   const barra = document.createElement('div');
   barra.className = 'buy-bar'; barra.setAttribute('aria-hidden', 'true');
-  barra.innerHTML = `<span class="bb-info"><b>${M.esc(p.nome)}</b><span class="bb-preco">${p.tamanhos ? `${M.reais(padrao.preco)} · ${padrao.ml} ml` : M.precoTexto(p)}</span></span>
+  barra.innerHTML = `<span class="bb-info"><b>${M.esc(p.nome)}</b><span class="bb-preco">${p.tamanhos ? `${M.precoOuConsulta(padrao.preco)} · ${padrao.ml} ml` : M.precoTexto(p)}</span></span>
     <button class="btn btn-gold" data-comprar="${p.id}"${p.tamanhos ? ` data-ml="${padrao.ml}"` : ''} tabindex="-1">Comprar</button>`;
   document.body.appendChild(barra);
   if ('IntersectionObserver' in window) {
@@ -132,10 +132,10 @@
   if (sizes) sizes.addEventListener('change', (e) => {
     const t = p.tamanhos.find((x) => x.ml === Number(e.target.value));
     if (!t) return;
-    $('#pdp-preco').textContent = M.reais(t.preco);
+    $('#pdp-preco').textContent = M.precoOuConsulta(t.preco);
     $('#pdp-comprar').dataset.ml = t.ml;
     barra.querySelector('[data-comprar]').dataset.ml = t.ml;
-    barra.querySelector('.bb-preco').textContent = `${M.reais(t.preco)} · ${t.ml} ml`;
+    barra.querySelector('.bb-preco').textContent = `${M.precoOuConsulta(t.preco)} · ${t.ml} ml`;
   });
 
   /* Compartilhar */

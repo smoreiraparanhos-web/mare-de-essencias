@@ -85,9 +85,11 @@ function paginaPerfume(p) {
     description: (p.desc || [resumo]).join(' '),
     url
   };
+  /* Tamanhos com preço (os sem preço aparecem como "sob consulta"). */
+  const comPreco = (p.tamanhos || []).filter((x) => x.preco > 0);
   if (p.preco) {
-    produto.offers = p.tamanhos && p.tamanhos.length > 1
-      ? { '@type': 'AggregateOffer', lowPrice: Math.min(...p.tamanhos.map((x) => x.preco)).toFixed(2), highPrice: Math.max(...p.tamanhos.map((x) => x.preco)).toFixed(2), offerCount: p.tamanhos.length, priceCurrency: 'BRL', url, seller: { '@type': 'Organization', name: SITE } }
+    produto.offers = comPreco.length > 1
+      ? { '@type': 'AggregateOffer', lowPrice: Math.min(...comPreco.map((x) => x.preco)).toFixed(2), highPrice: Math.max(...comPreco.map((x) => x.preco)).toFixed(2), offerCount: comPreco.length, priceCurrency: 'BRL', url, seller: { '@type': 'Organization', name: SITE } }
       : { '@type': 'Offer', price: p.preco.toFixed(2), priceCurrency: 'BRL', url, seller: { '@type': 'Organization', name: SITE } };
   }
   const trilha = {
@@ -112,7 +114,7 @@ function paginaPerfume(p) {
       ${(p.desc || [resumo]).map((d) => `<p>${esc(d)}</p>`).join('\n      ')}
       ${p.piramide ? `<p>Saída: ${esc(p.piramide[0].replace(/ · /g, ', '))}. Coração: ${esc(p.piramide[1].replace(/ · /g, ', '))}. Fundo: ${esc(p.piramide[2].replace(/ · /g, ', '))}.</p>` : p.principais ? `<p>Notas principais: ${esc(p.principais.replace(/ · /g, ', '))}.</p>` : ''}
       ${p.ocasioes && p.ocasioes.length ? `<p>Quando usar: ${OCASIOES.filter((o) => p.ocasioes.includes(o.id)).map((o) => o.nome).join(', ')}.</p>` : ''}
-      <p class="pdp-pre-price"><b>${!p.preco ? 'Preço sob consulta' : p.tamanhos && p.tamanhos.some((x) => x.ml) ? p.tamanhos.map((x) => `${x.ml} ml: ${reais(x.preco)}`).join(' · ') : reais(p.preco)}</b></p>
+      <p class="pdp-pre-price"><b>${!p.preco ? 'Preço sob consulta' : p.tamanhos && p.tamanhos.some((x) => x.ml) ? p.tamanhos.map((x) => `${x.ml} ml: ${x.preco ? reais(x.preco) : 'sob consulta'}`).join(' · ') : reais(p.preco)}</b></p>
       <p>Pedidos pela sacola do site, finalizados no WhatsApp: ${WHATS_TXT}.</p>
     </div>`;
   s = s.replace(/<noscript><p class="empty">[^<]*<\/p><\/noscript>/, pre);
