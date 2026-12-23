@@ -237,3 +237,4 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 ## Edição 23: preços com o frete do fornecedor
 - O dono preencheu custo e frete de quase todos os tamanhos na planilha de preços. Com o frete, 31 tamanhos davam prejuízo no site.
 - Mesma regra da Edição 22: sobe até ~15% de lucro (7 tamanhos); quando isso passaria de +35% sobre o preço atual, vira "sob consulta" (24 tamanhos, incluindo Natura, Boticário e Eudora, cujo frete come a margem). Cache `?v=49`.
+- Asad (R$ 349,90) e Club de Nuit Intense Man (R$ 399,90) voltaram a ter preço, a pedido do dono (lucro pequeno, ~15%). Cache `?v=50`.
