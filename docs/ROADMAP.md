@@ -233,3 +233,7 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - A pedido do dono: 14 preços que davam prejuízo subiram até ~15% de margem; 27 preços muito acima do custo (+35%) desceram; 8 tamanhos cujo custo ficaria 35% acima do preço atual viraram "sob consulta" (preço `null` em `tamanhos`, ou removido de `precos`).
 - Natura, O Boticário e Eudora ficaram como estavam (compra direta da marca sai mais barato que a revenda).
 - Código: `tamanhos` aceita preço `null` (o tamanho padrão prefere um com preço); `precoOuConsulta` em base.js; JSON-LD conta só tamanhos com preço. Cache `?v=48`.
+
+## Edição 23: preços com o frete do fornecedor
+- O dono preencheu custo e frete de quase todos os tamanhos na planilha de preços. Com o frete, 31 tamanhos davam prejuízo no site.
+- Mesma regra da Edição 22: sobe até ~15% de lucro (7 tamanhos); quando isso passaria de +35% sobre o preço atual, vira "sob consulta" (24 tamanhos, incluindo Natura, Boticário e Eudora, cujo frete come a margem). Cache `?v=49`.
