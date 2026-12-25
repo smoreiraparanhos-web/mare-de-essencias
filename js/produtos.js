@@ -121,7 +121,7 @@
     P(101, 'L.12.12 Blanc Eau Fraîche', 'Lacoste', 'Masculino', 'Fresco', 'Limão · Maçã · Vetiver', 'classic', '#e8f1f4', '#c0c4c9'),
     P(103, 'Royal Marina Diamond', 'Marina de Bourbon', 'Feminino', 'Oriental', 'Açaí · Íris · Baunilha', 'facet', '#f2d1e0', '#c0c4c9'),
     P(104, 'Rouge Royal', 'Marina de Bourbon', 'Feminino', 'Floral', 'Cassis · Ylang-ylang · Musgo', 'facet', '#b8233a', '#c9a26b'),
-    /* Árabes incluídos em 25/12/2026. Notas conforme a ficha da loja fornecedora; sem foto até haver direito de uso. */
+    /* Árabes incluídos em 25/12/2026. Notas conforme a ficha da loja fornecedora. */
     P(105, 'Khamrah Qahwa', 'Lattafa', 'Árabe', 'Oriental', 'Canela · Café · Praliné', 'facet', '#7a4526', '#c9a26b'),
     P(106, 'Asad Bourbon', 'Lattafa', 'Árabe', 'Oriental', 'Ameixa · Cacau · Baunilha bourbon', 'square', '#7b3f24', '#c9a26b'),
     P(107, 'Fakhar', 'Lattafa', 'Árabe', 'Fresco', 'Maçã · Lavanda · Fava tonka', 'classic', '#30343b', '#c0c4c9'),
@@ -668,7 +668,15 @@
     91: 'emporio-armani-stronger-with-you.webp', 93: 'giorgio-armani-armani-code-parfum.webp', 94: 'hugo-boss-boss-bottled.webp',
     95: 'hugo-boss-bottled-night.webp', 96: 'hugo-boss-boss-in-motion.webp', 97: 'jean-paul-gaultier-scandal-pour-homme.webp',
     99: 'jean-paul-gaultier-le-male.webp', 101: 'lacoste-l-12-12-blanc-eau-fraiche.webp', 103: 'marina-de-bourbon-royal-marina-diamond.webp',
-    104: 'marina-de-bourbon-rouge-royal.webp'
+    104: 'marina-de-bourbon-rouge-royal.webp',
+    /* Árabes de 25/12/2026: fotos de divulgação dos fabricantes (fontes em docs/ROADMAP.md, Edição 25). */
+    105: 'lattafa-khamrah-qahwa.webp', 106: 'lattafa-asad-bourbon.webp', 107: 'lattafa-fakhar.webp',
+    108: 'lattafa-fakhar-rose.webp', 109: 'lattafa-bade-e-al-oud-oud-for-glory.webp', 110: 'lattafa-qaed-al-fursan.webp',
+    111: 'lattafa-the-kingdom.webp', 112: 'lattafa-yara-tous.webp', 113: 'lattafa-yara-candy.webp',
+    114: 'al-wataniah-sabah-al-ward.webp', 115: 'al-wataniah-durrat-al-aroos.webp', 116: 'al-wataniah-watani.webp',
+    117: 'al-wataniah-sultan-al-lail.webp', 118: 'al-wataniah-ameerati.webp', 119: 'afnan-9pm.webp',
+    120: 'afnan-9am-dive.webp', 121: 'armaf-odyssey-mandarin-sky.webp', 122: 'armaf-club-de-nuit-woman.webp',
+    123: 'maison-alhambra-salvo.webp', 124: 'french-avenue-liquid-brun.webp'
   };
   Object.entries(fotosBrancas).forEach(([id, arq]) => { fotos[id] = [arq, '#ffffff']; });
   Object.entries(fotos).forEach(([id, [arq, fundo]]) => {

@@ -246,3 +246,8 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Perfumes de `precos` com tamanho conhecido passaram para `tamanhos`.
 - Frasco menor que custava igual ou mais que o maior virou "sob consulta" (Bloom 50 ml, Select 50 ml, Individuel 50 ml).
 - 20 perfumes árabes novos (ids 105 a 124), sem foto até haver imagem com direito de uso. Cache `?v=51`.
+
+## Edição 25: fotos dos 20 árabes novos (25/12/2026)
+- Os 20 árabes de ids 105 a 124 ganharam foto (500x800 WebP, fundo branco, em `fotosBrancas`) e imagem de compartilhamento em `assets/og/`. Agora os 119 perfumes têm foto.
+- Fotos de divulgação dos fabricantes. Fontes: Lattafa USA, distribuidor oficial (Khamrah Qahwa, Fakhar, Fakhar Rose, Bade'e Al Oud Oud for Glory, The Kingdom, Yara Tous, Yara Candy); Intense Oud, distribuidor nos EUA (Asad Bourbon, Qaed Al Fursan, 9pm, 9am Dive, Odyssey Mandarin Sky, Club de Nuit Woman, Liquid Brun); FragranceNet (Sabah Al Ward, Durrat Al Aroos, Ameerati, Salvo); Arabic Parfums (Watani); Triple Traders, sem marca d'água (Sultan Al Lail).
+- A confirmar com o fornecedor: autorização de uso das fotos que não vêm do distribuidor oficial. Cache `?v=52`.
