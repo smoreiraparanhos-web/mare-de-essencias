@@ -251,3 +251,10 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Os 20 árabes de ids 105 a 124 ganharam foto (500x800 WebP, fundo branco, em `fotosBrancas`) e imagem de compartilhamento em `assets/og/`. Agora os 119 perfumes têm foto.
 - Fotos de divulgação dos fabricantes. Fontes: Lattafa USA, distribuidor oficial (Khamrah Qahwa, Fakhar, Fakhar Rose, Bade'e Al Oud Oud for Glory, The Kingdom, Yara Tous, Yara Candy); Intense Oud, distribuidor nos EUA (Asad Bourbon, Qaed Al Fursan, 9pm, 9am Dive, Odyssey Mandarin Sky, Club de Nuit Woman, Liquid Brun); FragranceNet (Sabah Al Ward, Durrat Al Aroos, Ameerati, Salvo); Arabic Parfums (Watani); Triple Traders, sem marca d'água (Sultan Al Lail).
 - A confirmar com o fornecedor: autorização de uso das fotos que não vêm do distribuidor oficial. Cache `?v=52`.
+
+## Edição 26: preço nos que estavam "sob consulta" (25/12/2026)
+- Mesma regra da Edição 24: custo + 15%, arredondado para cima até terminar em 9,90. Preços consultados em 25/12/2026.
+- Natura, O Boticário e Eudora: preço do site oficial de cada marca, sem somar frete (frete grátis conforme o valor, ou retirada na loja).
+- The King of Parfums (Pix + R$ 35): Wood Sage & Sea Salt 100 ml, Paradoxe 90 ml, Miss Dream 100 ml, 212 Heroes 150 ml, Vénus 80 ml. Época Cosméticos (Pix + R$ 35): For Her Musc Nude 30 ml.
+- Tamanhos sem preço saíram dos perfumes que têm outro tamanho com preço. Botica 214: saiu o de 75 ml, que é a versão feminina.
+- Seguem "sob consulta" por falta de estoque ou de preço confirmado: Signature Absolue Elixir, Stronger With You, Armani Code Parfum, Le Male Pride Edition, L.12.12 Blanc Intense e L.12.12 Blanc Eau Fraîche. Cache `?v=53`.
