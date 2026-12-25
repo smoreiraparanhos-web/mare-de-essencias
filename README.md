@@ -1,6 +1,6 @@
 # Maré de Essências · perfumaria
 
-Site estático e responsivo de uma loja de perfumes que vende pelo WhatsApp. O cliente monta a sacola, escolhe entrega e pagamento e envia o pedido pronto para o WhatsApp da loja; o pagamento (Pix ou link de cartão) e o frete são combinados na conversa. Não há pagamento automático nem cadastro no site. Perfumes sem foto aparecem com ilustração em SVG.
+Site estático e responsivo de uma loja de perfumes que vende pelo WhatsApp. O cliente monta a sacola, escolhe entrega e pagamento e envia o pedido pronto para o WhatsApp da loja; o pagamento (Pix ou link de cartão) e o frete são combinados na conversa. Não há pagamento automático nem cadastro no site. Só aparecem no site os perfumes com foto.
 
 ## Preços
 Em `js/produtos.js`, preencha o objeto `precos` (id do perfume -> valor em reais). Perfume sem preço aparece como "Preço sob consulta" e entra no pedido como "valor a confirmar".

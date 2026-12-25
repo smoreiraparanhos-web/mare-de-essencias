@@ -855,8 +855,10 @@
   const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' e ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   produtos.forEach((p) => { p.slug = slug(`${p.marca} ${p.nome}`); });
 
+  /* Só entra no site o perfume que tem foto (pedido do dono, 25/12/2026). Os demais ficam guardados aqui
+     e voltam sozinhos quando a foto for incluída em `fotos` ou `fotosBrancas`. */
   window.MareDados = {
-    produtos,
+    produtos: produtos.filter((p) => p.foto),
     todosEncomenda,
     colecoes: ['Masculino', 'Feminino', 'Unissex', 'Árabe', 'Nicho', 'Teen'],
     familias: ['Fresco', 'Floral', 'Amadeirado', 'Oriental'],

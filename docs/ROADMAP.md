@@ -246,3 +246,7 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Perfumes de `precos` com tamanho conhecido passaram para `tamanhos`.
 - Frasco menor que custava igual ou mais que o maior virou "sob consulta" (Bloom 50 ml, Select 50 ml, Individuel 50 ml).
 - 20 perfumes árabes novos (ids 105 a 124), sem foto até haver imagem com direito de uso. Cache `?v=51`.
+
+## Edição 25: só perfumes com foto (25/12/2026)
+- Pedido do dono: perfume sem foto não aparece. `MareDados.produtos` filtra por `foto`; saíram os 20 árabes da Edição 24 (ids 105 a 124), com páginas e sitemap.
+- Dados, preços e fichas continuam em `js/produtos.js`. Para um voltar: incluir a foto em `fotos` ou `fotosBrancas` e rodar o gerador. Cache `?v=52`.
