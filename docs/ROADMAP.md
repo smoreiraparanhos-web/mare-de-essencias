@@ -238,3 +238,11 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - O dono preencheu custo e frete de quase todos os tamanhos na planilha de preços. Com o frete, 31 tamanhos davam prejuízo no site.
 - Mesma regra da Edição 22: sobe até ~15% de lucro (7 tamanhos); quando isso passaria de +35% sobre o preço atual, vira "sob consulta" (24 tamanhos, incluindo Natura, Boticário e Eudora, cujo frete come a margem). Cache `?v=49`.
 - Asad (R$ 349,90) e Club de Nuit Intense Man (R$ 399,90) voltaram a ter preço, a pedido do dono (lucro pequeno, ~15%). Cache `?v=50`.
+
+## Edição 24: preços por um fornecedor só e 20 árabes novos (25/12/2026)
+- Fornecedor de referência: The King of Parfums (preço no Pix e estoque consultados em 25/12/2026).
+- Regra: (preço no Pix + R$ 35 de frete) x 1,15, arredondado para cima até terminar em 9,90. Se o preço que já estava no site era menor e ainda deixava 8% ou mais, ficou como estava. Quando a alta passaria de 35%, o tamanho virou "sob consulta".
+- Só tamanhos em estoque e com caixa entraram na conta. O que estava esgotado manteve o preço anterior.
+- Perfumes de `precos` com tamanho conhecido passaram para `tamanhos`.
+- Frasco menor que custava igual ou mais que o maior virou "sob consulta" (Bloom 50 ml, Select 50 ml, Individuel 50 ml).
+- 20 perfumes árabes novos (ids 105 a 124), sem foto até haver imagem com direito de uso. Cache `?v=51`.
