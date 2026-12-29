@@ -263,3 +263,12 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - Sacola: ícone de sacola no topo e traço visível nos cartões; botão de envio depois das escolhas, sem cobrir o pagamento.
 - Preços sempre com centavos; "Os mais amados" virou "Nossos destaques".
 - Aviso do topo completo no celular; botão do WhatsApp só depois da abertura.
+
+## Edição 27: cartão direto, tempo na pele e páginas para as buscas (29/12/2026)
+- Fotos: as 119 no mesmo quadro 4:5, com o vazio removido e o fundo no mesmo tom (`scripts/enquadrar-fotos.py`).
+- Celular: menu fixo embaixo (Início, Perfumes, Buscar, Sacola, WhatsApp) no lugar do botão flutuante; cartão com preço grande, tamanho e um toque para pôr na sacola.
+- Catálogo mostra 24 por vez, com "Ver mais"; a quantidade aberta é lembrada ao voltar de um perfume.
+- Página do perfume: tamanho, preço e Comprar antes do texto; barra de compra visível sempre que o botão está fora da tela.
+- Tempo na pele: a pirâmide olfativa ganhou uma linha do tempo que muda a nebulosa conforme as notas. Com movimento reduzido, muda só quando a pessoa arrasta.
+- Buscas: 6 páginas de coleção e 15 de marca, com os perfumes escritos no HTML; títulos com "Perfume", marca e ml; o JavaScript não troca mais o título das páginas geradas.
+- Corrigida a página inicial 2px mais larga que a tela. Cache `?v=55`.
