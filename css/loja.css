@@ -631,8 +631,6 @@ h1 em, h2 em { color: var(--gold-display); }
 /* Seleção: o nome tem prioridade de espaço; "Remover" fica compacto */
 .selected-item > a { min-width: 0; overflow-wrap: anywhere; }
 .selected-item .link-btn { letter-spacing: .08em; }
-/* Com muitos perfumes guardados, o envio fica sempre à vista no rodapé do diálogo */
-#send-selection { position: sticky; bottom: 0; box-shadow: 0 -12px 24px -8px var(--cream); }
 /* 320px (iPhone SE e Androids pequenos): logo, menu e dois ícones cabem sem empurrar a sacola para fora */
 @media (max-width: 380px) {
   .header { gap: 6px; }
@@ -1129,8 +1127,8 @@ body.no-scroll { overflow: hidden; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 640px) {
-  /* Aviso do topo numa linha só */
-  .announce p { font-size: 10px; letter-spacing: .1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline: 12px; }
+  /* Aviso do topo completo, em até duas linhas */
+  .announce p { font-size: 10px; letter-spacing: .1em; line-height: 1.6; padding: 8px 12px; text-wrap: balance; }
   .announce .ann-extra { display: none; }
 
   /* Seções mais compactas */
@@ -1377,3 +1375,10 @@ main .product-media .chip, main .pdp-photo .chip { color: #17191d; }
 [class*="tema-"]:not(.tema-neutro) main .product-media .chip, [class*="tema-"]:not(.tema-neutro) main .pdp-photo .chip { color: #fff; }
 main .fav { color: #17191d; }
 main .pdp-trust { color: #cfc8bb; }
+
+/* Ícone de sacola nos cartões: traço escuro sobre o botão branco */
+.product .fav svg { stroke: #17191d; }
+
+/* Celular: o botão do WhatsApp só aparece depois da abertura, para não cobrir os destaques dela */
+.wa-float { transition: transform var(--t-press) var(--ease), opacity .25s ease, visibility .25s; }
+@media (max-width: 640px) { .wa-float.na-abertura { opacity: 0; visibility: hidden; } }
