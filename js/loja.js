@@ -149,4 +149,10 @@
   if (ex) $('#chat-pedido').innerHTML = `Olá! 👋 Quero fazer um pedido.<br>🛍️ 1x ${ex.nome} (${ex.marca}) · ${M.precoTexto(ex)}<br>🛵 Entrega em Eldorado do Sul<br>💳 Pagamento: Pix`;
 
   M.initShell();
+
+  /* ---------- Botão do WhatsApp fora da abertura no celular ---------- */
+  const flutuante = $('.wa-float'), abertura = $('#hero');
+  if (flutuante && abertura && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => flutuante.classList.toggle('na-abertura', e.intersectionRatio > .25), { threshold: [0, .25, .5] }).observe(abertura);
+  }
 })();

@@ -142,8 +142,8 @@
   const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(sacola))); } catch (e) { /* ignora */ } };
   const qtdTotal = () => [...sacola.values()].reduce((s, q) => s + q, 0);
   const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>';
-  /* Preço em reais: "R$ 1.250" ou "R$ 89,90". Sem preço cadastrado: null. */
-  const reais = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  /* Preço em reais: "R$ 1.250,00" ou "R$ 89,90". Sem preço cadastrado: null. */
+  const reais = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const precoTexto = (p) => (p.preco ? reais(p.preco) : 'Preço sob consulta');
   const precoOuConsulta = (v) => (v ? reais(v) : 'Sob consulta');
 
@@ -341,7 +341,7 @@
       const render = () => {
         const q = qs.value.trim();
         const list = q ? buscar(q).slice(0, 6) : D.maisAmados.slice(0, 4).map(byId);
-        qr.innerHTML = (q ? '' : '<span class="eyebrow">Mais amados</span>') + (list.length
+        qr.innerHTML = (q ? '' : '<span class="eyebrow">Destaques</span>') + (list.length
           ? list.map((p) => `<a class="quick-item" href="${linkProduto(p)}"><span class="sel-thumb${mediaAttrs(p)}">${media(p)}</span><span><b>${p.nome}</b><small>${p.marca} · ${plural[p.cat]} · ${famPlural[p.familia]}</small></span></a>`).join('')
             + (q ? `<a class="quick-all" href="catalogo.html?q=${encodeURIComponent(q)}">Ver todos os resultados para “${esc(q)}” →</a>` : '')
           : '<p class="empty">Nada encontrado. Tente o nome, a marca ou uma nota, como “baunilha”.</p>');

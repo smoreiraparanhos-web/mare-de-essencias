@@ -258,3 +258,8 @@ Protótipo visual navegável, filtros e seleção local temporária; não há ve
 - The King of Parfums (Pix + R$ 35): Wood Sage & Sea Salt 100 ml, Paradoxe 90 ml, Miss Dream 100 ml, 212 Heroes 150 ml, Vénus 80 ml. Época Cosméticos (Pix + R$ 35): For Her Musc Nude 30 ml.
 - Tamanhos sem preço saíram dos perfumes que têm outro tamanho com preço. Botica 214: saiu o de 75 ml, que é a versão feminina.
 - Seguem "sob consulta" por falta de estoque ou de preço confirmado: Signature Absolue Elixir, Stronger With You, Armani Code Parfum, Le Male Pride Edition, L.12.12 Blanc Intense e L.12.12 Blanc Eau Fraîche. Cache `?v=53`.
+
+## Ajustes de celular
+- Sacola: ícone de sacola no topo e traço visível nos cartões; botão de envio depois das escolhas, sem cobrir o pagamento.
+- Preços sempre com centavos; "Os mais amados" virou "Nossos destaques".
+- Aviso do topo completo no celular; botão do WhatsApp só depois da abertura.
