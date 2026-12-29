@@ -4,6 +4,7 @@
    O catálogo vive em js/produtos.js. Este script cria, a partir dele:
    - uma página por perfume (perfume-<marca>-<nome>.html), com título, descrição, imagem de
      compartilhamento (WhatsApp e redes) e dados estruturados de produto (schema.org/Product);
+   - uma página por coleção (perfumes-arabes.html...) e por marca com 3 perfumes ou mais, para as buscas;
    - as páginas Sobre, Como comprar, Trocas e devoluções e Privacidade, e a 404;
    - os blocos de SEO de index.html e catalogo.html, sitemap.xml e robots.txt.
 
@@ -30,7 +31,9 @@ const ctx = { window: {} };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/produtos.js'), 'utf8'), ctx, { filename: 'produtos.js' });
 const PRODUTOS = ctx.window.MareDados.produtos;
-const OCASIOES = ctx.window.MareDados.ocasioes;
+const { ocasioes: OCASIOES, colecoes: COLECOES, paginaColecao: PG_COLECAO, paginaMarca: PG_MARCA } = ctx.window.MareDados;
+/* Código do Google Search Console (só o valor de content da metatag). Vazio = não escreve nada. */
+const GOOGLE_VERIFICACAO = '';
 
 /* ---------- utilitários ---------- */
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -71,8 +74,11 @@ function cabecalho(s, { titulo, descricao, url, imagem, imagemAlt, tipo = 'websi
 function paginaPerfume(p) {
   const url = abs(`perfume-${p.slug}.html`);
   const resumo = (p.desc && p.desc[0]) || `${p.nome}, de ${p.marca}.`;
-  const titulo = `${p.nome} · ${p.marca} · ${SITE}`;
-  const descricao = clip(`${p.nome} (${p.marca})${p.preco ? ` por ${reais(p.preco)}` : ''}. ${resumo}`);
+  /* Título do jeito que a pessoa procura: "perfume asad lattafa 100 ml". */
+  const mls = (p.tamanhos || []).filter((x) => x.ml);
+  const marcaNoNome = p.nome.toLowerCase().includes(p.marca.toLowerCase());
+  const titulo = `Perfume ${p.nome}${marcaNoNome ? '' : ` ${p.marca}`}${mls.length === 1 ? ` ${mls[0].ml} ml` : ''} | ${SITE}`;
+  const descricao = clip(`${p.nome} ${p.marca}${p.preco ? ` por ${reais(p.preco)}` : ''}, com envio para todo o Brasil. ${resumo}`);
   const imagem = imgOg(p);
   const produto = {
     '@context': 'https://schema.org',
@@ -98,7 +104,7 @@ function paginaPerfume(p) {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Início', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name: 'Perfumes', item: abs('catalogo.html') },
-      { '@type': 'ListItem', position: 3, name: plural[p.cat] || p.cat, item: abs(`catalogo.html?cat=${encodeURIComponent(p.cat)}`) },
+      { '@type': 'ListItem', position: 3, name: plural[p.cat] || p.cat, item: abs(PG_COLECAO[p.cat]) },
       { '@type': 'ListItem', position: 4, name: p.nome, item: url }
     ]
   };
@@ -119,6 +125,69 @@ function paginaPerfume(p) {
     </div>`;
   s = s.replace(/<noscript><p class="empty">[^<]*<\/p><\/noscript>/, pre);
   return s;
+}
+
+/* ---------- páginas de coleção e de marca ---------- */
+const SACOLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>';
+/* Mesmo cartão de js/base.js, escrito no HTML: o buscador lê sem depender de JavaScript. */
+const cartao = (p, i) => `<article class="product">
+      <div class="product-media has-photo" style="--photo-bg:${p.fundo}">
+        <a class="media-link" href="perfume-${p.slug}.html" tabindex="-1" aria-hidden="true"><img class="photo fit" src="${p.foto}" alt="Perfume ${esc(p.nome)}, ${esc(p.marca)}" ${i < 4 ? '' : 'loading="lazy" '}decoding="async"></a>
+        <span class="chip">${p.familia}</span>
+        <button class="fav" data-fav="${p.id}" aria-pressed="false" aria-label="Pôr ${esc(p.nome)} na sacola">${SACOLA}</button>
+      </div>
+      <div class="product-info">
+        <span class="brand">${esc(p.marca)}</span>
+        <h3><a href="perfume-${p.slug}.html">${esc(p.nome)}</a></h3>
+        <p class="notes">${esc(p.notas)}</p>
+        <p class="medida">${esc([p.tamanhoPadrao ? `${p.tamanhoPadrao} ml` : '', p.conc].filter(Boolean).join(' · '))}</p>
+        <div class="product-foot">
+          <span class="price${p.preco ? ' has-price' : ''}">${p.preco ? reais(p.preco).replace(/(,\d\d)$/, '<small>$1</small>') : 'Sob consulta'}</span>
+          <button class="mini-btn buy-btn" data-comprar="${p.id}" aria-label="Comprar ${esc(p.nome)}">Comprar</button>
+        </div>
+      </div>
+    </article>`;
+const TEXTO_COLECAO = {
+  Masculino: 'Amadeirados, especiados e frescos para o trabalho, o dia a dia e a noite.',
+  Feminino: 'Florais, gourmands e frescos, dos clássicos aos mais marcantes.',
+  Unissex: 'Fragrâncias para usar e dividir, sem rótulo de gênero.',
+  'Árabe': 'Âmbar, oud, especiarias e baunilha das casas Lattafa, Al Wataniah, Armaf, Afnan e outras.',
+  Nicho: 'Criações autorais, para quem procura um perfume pouco comum.',
+  Teen: 'Leves, doces e fáceis de usar, para quem está começando a descobrir perfumes.'
+};
+const TEMA = { Masculino: 'masculino', Feminino: 'feminino', Unissex: 'unissex', 'Árabe': 'arabe', Nicho: 'nicho', Teen: 'teen' };
+
+function paginaLista(arquivo, { nome, h1, texto, itens, tema, links }) {
+  const url = abs(arquivo);
+  const precos = itens.filter((p) => p.preco).map((p) => p.preco);
+  const faixa = precos.length ? ` Preços de ${reais(Math.min(...precos))} a ${reais(Math.max(...precos))}.` : '';
+  const ordenados = [...itens].sort((a, b) => (b.preco ? 1 : 0) - (a.preco ? 1 : 0) || a.nome.localeCompare(b.nome, 'pt'));
+  const ld = [{
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: nome, url,
+    mainEntity: { '@type': 'ItemList', numberOfItems: ordenados.length, itemListElement: ordenados.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: `${p.nome} ${p.marca}`, url: abs(`perfume-${p.slug}.html`) })) }
+  }, {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Perfumes', item: abs('catalogo.html') },
+      { '@type': 'ListItem', position: 3, name: nome, item: url }]
+  }];
+  let s = cabecalho(MODELO, {
+    titulo: `${nome}: preços e notas | ${SITE}`, url, imagem: IMG_PADRAO, imagemAlt: SITE,
+    descricao: clip(`${nome} com envio para todo o Brasil e pedido pelo WhatsApp.${faixa} ${texto}`), extra: ld.map(jsonld).join('\n')
+  });
+  s = trocar(s, '<script src="js/perfume.js?', '<script src="js/texto.js?', 'script da página');
+  s = trocar(s, '<body class="pg-perfume tema-neutro">', `<body class="pg-texto pg-lista tema-${tema}">`, 'body');
+  return s.replace(/<main id="principal">[\s\S]*?<\/main>/, () => `<main id="principal">
+  <header class="lista-topo">
+    <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><a href="catalogo.html">Perfumes</a><span aria-hidden="true">›</span><span aria-current="page">${esc(nome)}</span></nav>
+    <h1>${h1}</h1>
+    <p>${esc(texto + faixa)}</p>
+    ${links.length ? `<nav class="lista-marcas" aria-label="Veja também">${links.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join('')}</nav>` : ''}
+  </header>
+  <section class="lista-grade" aria-labelledby="lista-tit"><h2 class="sr-only" id="lista-tit">${esc(nome)} à venda</h2><div class="product-grid shop-grid">
+    ${ordenados.map(cartao).join('\n    ')}
+  </div></section>
+</main>`);
 }
 
 /* ---------- páginas de texto ---------- */
@@ -247,8 +316,25 @@ function seoPrincipal(arquivo, { titulo, descricao, url, extra }) {
 }
 
 /* ---------- gerar ---------- */
-for (const f of fs.readdirSync(ROOT)) if (/^perfume-.+\.html$/.test(f)) fs.unlinkSync(path.join(ROOT, f));
+for (const f of fs.readdirSync(ROOT)) if (/^perfumes?-.+\.html$/.test(f)) fs.unlinkSync(path.join(ROOT, f));
 for (const p of PRODUTOS) gravar(`perfume-${p.slug}.html`, paginaPerfume(p));
+for (const c of COLECOES) {
+  const itens = PRODUTOS.filter((p) => p.cat === c), nome = c === 'Nicho' ? 'Perfumes de nicho' : `Perfumes ${plural[c].toLowerCase()}`;
+  const marcas = Object.keys(PG_MARCA).filter((m) => itens.some((p) => p.marca === m));
+  gravar(PG_COLECAO[c], paginaLista(PG_COLECAO[c], {
+    nome, h1: nome.replace(/^Perfumes /, 'Perfumes <em>') + '</em>', texto: TEXTO_COLECAO[c], itens, tema: TEMA[c], links: marcas.map((m) => [m, PG_MARCA[m]])
+  }));
+}
+for (const [m, arquivo] of Object.entries(PG_MARCA)) {
+  const itens = PRODUTOS.filter((p) => p.marca === m), cats = COLECOES.filter((c) => itens.some((p) => p.cat === c));
+  const fams = [...new Set(itens.map((p) => p.familia.toLowerCase()))];
+  const listaFams = fams.length > 1 ? `${fams.slice(0, -1).join(', ')} e ${fams[fams.length - 1]}` : fams[0];
+  gravar(arquivo, paginaLista(arquivo, {
+    nome: `Perfumes ${m}`, h1: `Perfumes <em>${esc(m)}</em>`, tema: cats.length === 1 ? TEMA[cats[0]] : 'neutro', itens,
+    texto: `${itens.length} perfumes ${m} com ficha completa, em ${fams.length > 1 ? 'famílias' : 'família'} como ${listaFams}.`.replace('em família como', 'da família'),
+    links: cats.map((c) => [c === 'Nicho' ? 'Perfumes de nicho' : `Perfumes ${plural[c].toLowerCase()}`, PG_COLECAO[c]])
+  }));
+}
 for (const [chave, t] of Object.entries(TEXTOS)) gravar(`${chave}.html`, paginaTexto(chave, t));
 gravar('404.html', pagina404());
 
@@ -265,19 +351,20 @@ const loja = {
   sameAs: ['https://www.instagram.com/smp_paranhos/']
 };
 seoPrincipal('index.html', {
-  titulo: `${SITE} · Perfumaria`,
+  titulo: `Perfumes importados, árabes e nacionais | ${SITE}`,
   descricao: 'Perfumes masculinos, femininos, unissex, árabes e de nicho com preço, ficha completa e pedido pelo WhatsApp. Entrega em Eldorado do Sul e envio para todo o Brasil.',
   url: SITE_URL,
-  extra: jsonld(loja)
+  extra: (GOOGLE_VERIFICACAO ? `<meta name="google-site-verification" content="${GOOGLE_VERIFICACAO}">\n` : '') + jsonld(loja)
 });
 seoPrincipal('catalogo.html', {
-  titulo: `Perfumes · ${SITE}`,
+  titulo: `Todos os perfumes e preços | ${SITE}`,
   descricao: 'Catálogo completo da Maré de Essências: filtre por coleção, família olfativa e marca, compare preços e monte seu pedido.',
   url: abs('catalogo.html')
 });
 
-const urls = ['', 'catalogo.html', ...Object.keys(TEXTOS).map((k) => `${k}.html`), ...PRODUTOS.map((p) => `perfume-${p.slug}.html`)];
+const LISTAS = [...Object.values(PG_COLECAO), ...Object.values(PG_MARCA)];
+const urls = ['', 'catalogo.html', ...LISTAS, ...Object.keys(TEXTOS).map((k) => `${k}.html`), ...PRODUTOS.map((p) => `perfume-${p.slug}.html`)];
 gravar('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${abs(u)}</loc><lastmod>${hoje}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 gravar('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
 
-console.log(`Gerado: ${PRODUTOS.length} páginas de perfume, ${Object.keys(TEXTOS).length} páginas de texto, 404, sitemap.xml e robots.txt (${SITE_URL}).`);
+console.log(`Gerado: ${PRODUTOS.length} páginas de perfume, ${LISTAS.length} de coleção e marca, ${Object.keys(TEXTOS).length} páginas de texto, 404, sitemap.xml e robots.txt (${SITE_URL}).`);

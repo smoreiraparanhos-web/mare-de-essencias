@@ -99,6 +99,20 @@
 .pdp-pyramid li { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
 .pdp-pyramid li:last-child { border-bottom: 0; }
 .py-step { font-weight: 500; color: var(--ink); }
+/* Tempo na pele: nebulosa que muda com as notas de cada etapa */
+.tempo-dica { font-size: 14px; color: var(--muted); }
+.tempo-ceu { position: relative; height: clamp(190px, 26vw, 250px); margin: 14px 0 10px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(233, 207, 156, .18); background: #05060c; }
+.tempo-ceu canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tempo-ceu input { -webkit-appearance: none; appearance: none; position: absolute; left: 22px; right: 22px; bottom: 14px; width: calc(100% - 44px); height: 44px; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
+.tempo-ceu input:active { cursor: grabbing; }
+.tempo-ceu input::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .55); }
+.tempo-ceu input::-moz-range-track { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .55); }
+.tempo-ceu input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -13.5px; border-radius: 10px; border: 2px solid #fff8e8; background: var(--gold-lite, #e9cf9c); rotate: 45deg; box-shadow: 0 4px 16px rgba(0, 0, 0, .5); }
+.tempo-ceu input::-moz-range-thumb { width: 26px; height: 26px; border-radius: 10px; border: 2px solid #fff8e8; background: var(--gold-lite, #e9cf9c); box-shadow: 0 4px 16px rgba(0, 0, 0, .5); }
+.tempo-ceu input:focus-visible { outline: 2px solid var(--gold-lite, #e9cf9c); outline-offset: -2px; border-radius: 12px; }
+.tempo .pdp-pyramid li { cursor: pointer; transition: opacity .35s ease; opacity: .8; }
+.tempo .pdp-pyramid li.agora { opacity: 1; }
+.tempo .pdp-pyramid li.agora .py-step { color: var(--gold-lite, #e9cf9c); }
 .py-step small { display: block; font-weight: 300; font-size: 12px; color: var(--muted); }
 .pdp-main-notes { font: italic 400 19px/1.5 var(--display); color: var(--ink); }
 .pdp-missing { text-align: center; padding: 80px 0; display: grid; justify-items: center; gap: 14px; }
@@ -143,7 +157,7 @@
   .help-band { flex-direction: column; align-items: flex-start; }
   .pdp-grid { grid-template-columns: 1fr; grid-template-areas: "gal" "buy" "det"; }
   .pdp-buy { position: static; }
-  .pdp-photo { max-width: 520px; margin: 0 auto; }
+  .pdp-photo { max-width: 520px; width: min(100%, 38svh); margin: 0 auto; } /* foto menor: nome e preço já aparecem na primeira tela */
 }
 @media (max-width: 640px) {
   .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -212,6 +226,19 @@ body.no-scroll { overflow: hidden; }
 .filters-badge[hidden] { display: none; }
 .pg-catalogo .results-bar { padding: 14px 16px; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px -26px rgba(18, 20, 24, .5); }
 .shop-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.ver-mais { display: grid; justify-items: center; gap: 14px; margin-top: 34px; }
+.ver-mais[hidden] { display: none; }
+.ver-mais p { font-size: 14px; color: var(--muted); }
+
+/* Páginas de coleção e de marca */
+.lista-topo { max-width: 1320px; margin: 0 auto; padding: 28px 5% 6px; }
+.lista-topo h1 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.12; margin: 20px 0 14px; }
+.lista-topo > p { max-width: 68ch; color: var(--muted); }
+.lista-marcas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.lista-marcas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
+@media (hover: hover) and (pointer: fine) { .lista-marcas a:hover { border-color: var(--acc-soft); } }
+.lista-grade { max-width: 1320px; margin: 0 auto; padding: 26px 5% 80px; }
+.lista-grade .product-grid { max-width: none; }
 @media (max-width: 640px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .filters { transition: none; } }
 
@@ -243,6 +270,7 @@ body.no-scroll { overflow: hidden; }
 /* Página do perfume */
 .pdp-buy { background: linear-gradient(180deg, #11131c 0%, #0a0b11 100%); border: 1px solid rgba(233, 207, 156, .14); box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .9); }
 .pdp-photo { box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .95); }
+.pdp-cheiro { margin-top: 18px; padding-top: 4px; border-top: 1px solid var(--line); }
 .pdp-when li { background: rgba(255, 255, 255, .03); }
 .pdp-sizes span { background: rgba(255, 255, 255, .04); }
 .pdp-sizes input:checked + span { border-color: var(--acc-soft); box-shadow: inset 0 0 0 1px var(--acc-soft); background: color-mix(in srgb, var(--acc) 14%, transparent); }

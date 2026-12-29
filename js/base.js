@@ -100,7 +100,7 @@
   }
 
   const media = (p, eager = false) => p.foto
-    ? `<img class="photo${p.alta ? ' fit' : ''}${p.zoom ? ' zoom' : ''}" src="${p.foto}" alt="Frasco de ${esc(p.nome)}, ${esc(p.marca)}" ${eager ? '' : 'loading="lazy" '}decoding="async">`
+    ? `<img class="photo${p.alta ? ' fit' : ''}" src="${p.foto}" alt="Frasco de ${esc(p.nome)}, ${esc(p.marca)}" ${eager ? '' : 'loading="lazy" '}decoding="async">`
     : bottleSVG(p);
   const mediaAttrs = (p) => p.foto ? ` has-photo" style="--photo-bg:${p.fundo}` : `" style="--tint:${mix(p.liquido, '#fbf6f1', .72)}`;
 
@@ -144,6 +144,10 @@
   const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>';
   /* Preço em reais: "R$ 1.250,00" ou "R$ 89,90". Sem preço cadastrado: null. */
   const reais = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  /* Preço do cartão: reais grandes e centavos menores, para ler de relance. */
+  const precoCartao = (p) => (p.preco ? reais(p.preco).replace(/(,\d\d)$/, '<small>$1</small>') : 'Sob consulta');
+  /* "100 ml · Eau de Parfum": o que diferencia um frasco do outro na comparação de preço. */
+  const medida = (p) => [p.tamanhoPadrao ? `${p.tamanhoPadrao} ml` : '', p.conc].filter(Boolean).join(' · ');
   const precoTexto = (p) => (p.preco ? reais(p.preco) : 'Preço sob consulta');
   const precoOuConsulta = (v) => (v ? reais(v) : 'Sob consulta');
 
@@ -159,8 +163,9 @@
         <span class="brand">${p.marca}</span>
         <h3><a href="${url}">${p.nome}</a></h3>
         <p class="notes">${notasCurtas(p)}</p>
+        <p class="medida">${medida(p)}</p>
         <div class="product-foot">
-          <span class="price${p.preco ? ' has-price' : ''}">${precoTexto(p)}</span>
+          <span class="price${p.preco ? ' has-price' : ''}">${precoCartao(p)}</span>
           <button class="mini-btn buy-btn" data-comprar="${p.id}" aria-label="Comprar ${esc(p.nome)}">Comprar</button>
         </div>
       </div>
@@ -329,9 +334,33 @@
       painel.addEventListener('click', (e) => { if (e.target === painel || e.target.closest('a')) fechar(); });
     }
 
-    /* Cabeçalho ao rolar */
-    const header = $('.header');
-    const onScroll = () => header && header.classList.toggle('scrolled', window.scrollY > 40);
+    /* Celular: menu fixo embaixo, ao alcance do polegar. Substitui o botão flutuante do WhatsApp. */
+    const aqui = document.body.classList.contains('pg-catalogo') || document.body.classList.contains('pg-lista') ? 'perfumes' : $('#hero') ? 'inicio' : '';
+    const ico = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const rodape = document.createElement('nav');
+    rodape.className = 'tabbar'; rodape.setAttribute('aria-label', 'Atalhos');
+    rodape.innerHTML = `
+      <a href="index.html"${aqui === 'inicio' ? ' aria-current="page"' : ''}>${ico('<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"/>')}<span>Início</span></a>
+      <a href="catalogo.html"${aqui === 'perfumes' ? ' aria-current="page"' : ''}>${ico('<rect x="6" y="10" width="12" height="11" rx="2.5"/><path d="M10 10V7h4v3M9 4h6v3H9Z"/>')}<span>Perfumes</span></a>
+      <button type="button" data-tab="busca">${ico('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>')}<span>Buscar</span></button>
+      <button type="button" data-tab="sacola">${ico('<path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>')}<span>Sacola</span><b class="bag-count">0</b></button>
+      <a data-wa href="https://wa.me/${WHATS}">${ico('<path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2Z"/>')}<span>WhatsApp</span></a>`;
+    document.body.appendChild(rodape);
+    rodape.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-tab]');
+      if (t) (t.dataset.tab === 'busca' ? $('#open-search') : $('#bag')).click();
+    });
+
+    /* Cabeçalho ao rolar. O botão do WhatsApp sai da frente enquanto a pessoa desce lendo e volta quando ela sobe. */
+    const header = $('.header'), flutuante = $('.wa-float');
+    let antes = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (header) header.classList.toggle('scrolled', y > 40);
+      if (Math.abs(y - antes) < 8) return;
+      if (flutuante) flutuante.classList.toggle('recolhido', y > antes && y > 120);
+      antes = y;
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 

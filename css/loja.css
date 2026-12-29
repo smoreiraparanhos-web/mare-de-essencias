@@ -235,7 +235,7 @@ dialog h2 { font-size: 42px; }
 .bag-total span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .bag-total b { font: 400 22px/1.2 var(--display); }
 .bag-total small { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
-.price.has-price { font-weight: 500; color: var(--ink); font-size: 15px; }
+.price.has-price { font-weight: 500; color: var(--ink); font-size: 19px; }
 .buy-btn { cursor: pointer; }
 .top-price { font-size: 13px; color: inherit; opacity: .8; margin-bottom: 6px; }
 @media (max-width: 480px) { .bag-item { grid-template-columns: 46px 1fr auto; } .bag-item .link-btn { grid-column: 2 / -1; justify-self: start; } }
@@ -344,7 +344,7 @@ h1 em, h2 em { color: var(--gold-display); }
 
 .product-media.has-photo { background: var(--photo-bg); }
 .product-media .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 3% 4%; }
-.top-media.has-photo { background: var(--photo-bg); border-radius: var(--r-md); aspect-ratio: 5 / 8; width: 78%; overflow: hidden; position: relative; }
+.top-media.has-photo { background: var(--photo-bg); border-radius: var(--r-md); aspect-ratio: 4 / 5; width: 82%; overflow: hidden; position: relative; }
 .top-media .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6%; }
 
 /* ================================================================
@@ -374,9 +374,9 @@ h1 em, h2 em { color: var(--gold-display); }
   .nav { background: var(--night); }
 }
 
-/* Fotos ocupando todo o quadro (sem faixas nas bordas) */
+/* Fotos ocupando todo o quadro (4:5, ver scripts/enquadrar-fotos.py) */
 
-.product-media { aspect-ratio: 5 / 8; }
+.product-media { aspect-ratio: 4 / 5; }
 .product-media .photo, .top-media .photo { object-fit: cover; padding: 0; object-position: center 52%; }
 
 .product, .product h3 { color: var(--ink); }
@@ -385,6 +385,9 @@ h1 em, h2 em { color: var(--gold-display); }
 @media (hover: hover) and (pointer: fine) { .product .mini-btn:hover { color: var(--cream); } }
 .product-media .bottle-svg { width: 52%; }
 .product-media .photo.fit, .top-media .photo.fit { object-fit: contain; }
+/* Fundo branco vira o mesmo tom claro das fotos de estúdio */
+.has-photo { isolation: isolate; }
+.has-photo .photo.fit { mix-blend-mode: multiply; }
 
 /* ================================================================
    Edição 9: modelo editorial (base: "Nossa história").
@@ -434,7 +437,6 @@ h1 em, h2 em { color: var(--gold-display); }
 @media (hover: hover) and (pointer: fine) { .btn.btn-outline:hover { background: var(--ink); color: var(--cream); } }
 .rail-btn { background: #fff; color: var(--ink); border-color: var(--line); }
 
-.product-media .photo.zoom, .top-media .photo.zoom { transform: scale(1.45); }
 .chip, .fav { z-index: 2; }
 
 /* ================================================================
@@ -813,7 +815,6 @@ h1 em, h2 em { color: var(--gold-display); }
 .col-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .25s var(--ease); }
 .col-art { width: 100%; align-self: center; aspect-ratio: 3 / 4; border-radius: 16px; rotate: 4deg; box-shadow: 0 26px 40px -18px rgba(0, 0, 0, .7); transition: rotate .45s var(--ease), transform .45s var(--ease); }
 .col-art img, .col-art img.fit { object-fit: contain; padding: 6%; }
-.col-art img.zoom { transform: none; }
 .col-wave { position: absolute; left: 0; bottom: 18px; width: 100%; height: 36px; z-index: -1; fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 1.5; }
 .tema-teen .col-name { font-size: clamp(28px, 2.4vw, 36px); }
 @media (hover: hover) and (pointer: fine) {
@@ -1382,3 +1383,43 @@ main .pdp-trust { color: #cfc8bb; }
 /* Celular: o botão do WhatsApp só aparece depois da abertura, para não cobrir os destaques dela */
 .wa-float { transition: transform var(--t-press) var(--ease), opacity .25s ease, visibility .25s; }
 @media (max-width: 640px) { .wa-float.na-abertura { opacity: 0; visibility: hidden; } }
+/* Sai da frente enquanto a pessoa desce a página; volta quando ela sobe (js/base.js) */
+.wa-float.recolhido:not(:focus-visible) { opacity: 0; visibility: hidden; }
+
+/* ================================================================
+   Edição 27: cartão direto e menu inferior no celular
+   ================================================================ */
+.price small { font-size: .62em; vertical-align: .42em; margin-left: 1px; }
+.medida { font-size: 13px; line-height: 1.4; color: var(--muted); margin: 2px 0 0; }
+.tabbar { display: none; }
+.top5 { overflow-x: clip; } /* a fileira que rola de lado não alarga a página */
+/* Onde há botão Comprar na borda direita, o WhatsApp fica só no ícone */
+.pg-catalogo .wa-float span, .pg-perfume .wa-float span, .pg-lista .wa-float span { display: none; }
+.pg-catalogo .wa-float, .pg-perfume .wa-float, .pg-lista .wa-float { padding: 6px; }
+@media (max-width: 640px) {
+  .product-media { margin: 0; border-radius: 14px; }
+  .product { padding: 0; background: none; border-color: transparent; box-shadow: none; }
+  .product .product-info { padding: 10px 4px 14px; text-align: left; }
+  .product .product-foot { display: block; margin: 6px 0 0; padding: 0; border: 0; text-align: left; }
+  .product .price { font: 400 23px/1.15 var(--body); color: var(--ink); }
+  .product .price:not(.has-price) { font-size: 16px; }
+  .product .buy-btn, .product .notes { display: none; }
+  /* Um toque na foto põe na sacola */
+  .product .fav { top: auto; right: 10px; bottom: 10px; width: 46px; height: 46px; border-radius: 14px; background: #fff; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .45); }
+  .product .fav[aria-pressed="true"] { background: var(--gold-lite, #e9cf9c); }
+  .product .chip { top: 8px; left: 8px; }
+
+  .wa-float { display: none; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar {
+    position: fixed; inset: auto 0 0; z-index: 60; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); background: #0b0c12; border-top: 1px solid rgba(233, 207, 156, .2);
+  }
+  .tabbar a, .tabbar button { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 52px; padding: 0; border: 0; background: none; color: #bdb6a8; font: 400 12px/1.2 var(--body); text-decoration: none; }
+  .tabbar svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  .tabbar [aria-current] { color: #e9cf9c; }
+  .tabbar :active { transform: scale(.94); }
+  .tabbar .bag-count { position: absolute; top: 3px; left: calc(50% + 6px); right: auto; }
+  .has-buybar .tabbar { visibility: hidden; }
+  .aviso-sacola { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+}

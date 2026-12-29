@@ -18,6 +18,14 @@ Com domínio próprio: `SITE_URL=https://www.seudominio.com.br/ node scripts/ger
 
 Ao mudar `css/` ou `js/`, aumente o número `?v=` nos links de `index.html`, `catalogo.html` e `perfume.html` e rode o gerador.
 
+## Aparecer nas buscas
+- O gerador também cria uma página por coleção (`perfumes-arabes.html`...) e por marca com 3 perfumes ou mais (`perfumes-lattafa.html`...). As listas ficam em `paginaColecao` e `paginaMarca`, em `js/produtos.js`.
+- O Google só lê `robots.txt` na raiz do domínio. Enquanto o site estiver em `github.io/mare-de-essencias/`, o `sitemap.xml` precisa ser enviado à mão no Google Search Console.
+- Para confirmar o site no Search Console, cole o código da metatag em `GOOGLE_VERIFICACAO` (`scripts/gerar-paginas.js`) e rode o gerador.
+
+## Fotos novas
+Depois de pôr uma foto em `assets/produtos/`, rode `python3 scripts/enquadrar-fotos.py` (Pillow e numpy): ele deixa todas no quadro 4:5 sem cortar o frasco.
+
 ## Executar
 Rode um servidor local na pasta do projeto (`npx http-server`) e abra o endereço mostrado. Abrir o `index.html` direto também funciona.
 

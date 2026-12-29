@@ -678,15 +678,14 @@
     120: 'afnan-9am-dive.webp', 121: 'armaf-odyssey-mandarin-sky.webp', 122: 'armaf-club-de-nuit-woman.webp',
     123: 'maison-alhambra-salvo.webp', 124: 'french-avenue-liquid-brun.webp'
   };
-  Object.entries(fotosBrancas).forEach(([id, arq]) => { fotos[id] = [arq, '#ffffff']; });
+  Object.entries(fotosBrancas).forEach(([id, arq]) => { fotos[id] = [arq, '#f4f1ec']; });
   Object.entries(fotos).forEach(([id, [arq, fundo]]) => {
     const p = produtos.find((x) => x.id === Number(id));
     if (p) { p.foto = 'assets/produtos/' + arq; p.fundo = fundo; }
   });
-  /* Fotos mais altas que o quadro: mostradas inteiras. Fotos com muito espaço em volta: aproximadas. */
+  /* Todas as fotos estão no mesmo quadro 4:5 (scripts/enquadrar-fotos.py). `alta` mostra a foto inteira também nas miniaturas. */
   [20, 34, 46, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58].forEach((id) => { const p = produtos.find((x) => x.id === id); if (p) p.alta = true; });
   Object.keys(fotosBrancas).forEach((id) => { const p = produtos.find((x) => x.id === Number(id)); if (p) p.alta = true; });
-  [52, 53, 54, 56, 57].forEach((id) => { const p = produtos.find((x) => x.id === id); if (p) p.zoom = true; });
 
   /* Preços de venda em reais (id do perfume -> valor). Ex.: 13: 650 ou 20: 219.90.
      Perfume sem preço aqui aparece como "Preço sob consulta" e entra no pedido como "valor a confirmar". */
@@ -866,7 +865,20 @@
   const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' e ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   produtos.forEach((p) => { p.slug = slug(`${p.marca} ${p.nome}`); });
 
+  /* Páginas próprias de coleção e de marca (geradas por scripts/gerar-paginas.js), para aparecer nas buscas.
+     Marca só ganha página com 3 perfumes ou mais: página com um item só não ajuda quem procura. */
+  const paginaColecao = {
+    Masculino: 'perfumes-masculinos.html', Feminino: 'perfumes-femininos.html', Unissex: 'perfumes-unissex.html',
+    'Árabe': 'perfumes-arabes.html', Nicho: 'perfumes-de-nicho.html', Teen: 'perfumes-teen.html'
+  };
+  const paginaMarca = {};
+  [...new Set(produtos.map((p) => p.marca))].sort((a, b) => a.localeCompare(b, 'pt')).forEach((m) => {
+    if (produtos.filter((p) => p.marca === m).length >= 3) paginaMarca[m] = `perfumes-${slug(m)}.html`;
+  });
+
   window.MareDados = {
+    paginaColecao,
+    paginaMarca,
     produtos,
     todosEncomenda,
     colecoes: ['Masculino', 'Feminino', 'Unissex', 'Árabe', 'Nicho', 'Teen'],

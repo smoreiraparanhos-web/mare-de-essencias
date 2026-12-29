@@ -53,6 +53,10 @@
   };
   const concs = ['Parfum', 'Eau de Parfum', 'Eau de Toilette', 'Colônia'];
 
+  /* Mostra em partes. A quantidade aberta fica no histórico: ao voltar de um perfume, a lista está como a pessoa deixou. */
+  const PASSO = 24;
+  let limite = Math.max(PASSO, Number((history.state || {}).limite) || 0);
+
   const search = $('#search'), sort = $('#sort');
   search.value = st.q; sort.value = st.sort;
 
@@ -78,7 +82,8 @@
     }).join('');
   }
 
-  function render() {
+  function render(manter = false) {
+    if (!manter) limite = PASSO;
     /* Tema e textos da coleção */
     M.aplicarTema(document.body, st.cat);
     const t = { ...textos[st.cat] };
@@ -116,12 +121,17 @@
 
     $('.shop').classList.toggle('is-empty', !daColecao().length);
     const grid = $('#products');
-    if (res.length) grid.innerHTML = res.map(M.card).join('');
+    if (res.length) grid.innerHTML = res.slice(0, limite).map(M.card).join('');
     else if (!daColecao().length) grid.innerHTML = `<div class="empty-col">
         <span class="eyebrow">${t.eyebrow}</span><h3>Estamos montando esta seleção.</h3>
         <p>Fale com a gente: indicamos opções leves e divertidas, na medida certa para cada idade.</p>
         <a class="btn btn-wa" href="${M.waLink(`Olá! Gostaria de sugestões de perfumes ${M.plural[st.cat].toLowerCase()}.`)}" target="_blank" rel="noopener">${M.waIcon}Pedir sugestões no WhatsApp</a></div>`;
     else grid.innerHTML = '<p class="empty">Nenhum perfume com esses filtros. <button class="link-btn" data-clear>Limpar filtros</button></p>';
+
+    const falta = Math.max(0, res.length - limite), mais = $('#ver-mais');
+    mais.hidden = !falta;
+    $('#ver-mais-info').textContent = `${Math.min(limite, res.length)} de ${res.length} perfumes`;
+    $('#ver-mais-btn').textContent = `Ver mais ${Math.min(PASSO, falta)}`;
 
     /* Filtros ativos */
     const ativos = [];
@@ -142,7 +152,7 @@
     ['preco', 'familia', 'marca', 'conc', 'ocasiao'].forEach((k) => st[k].size && u.set(k, [...st[k]].join(',')));
     if (st.q) u.set('q', st.q);
     if (st.sort !== 'destaques') u.set('ordem', st.sort);
-    history.replaceState(null, '', u.toString() ? `?${u}` : location.pathname);
+    history.replaceState({ limite }, '', u.toString() ? `?${u}` : location.pathname);
   }
 
   function limpar() { ['preco', 'familia', 'marca', 'conc', 'ocasiao'].forEach((k) => st[k].clear()); st.q = ''; search.value = ''; render(); }
@@ -163,6 +173,13 @@
     if (rm) { if (rm.dataset.rm === 'q') { st.q = ''; search.value = ''; } else st[rm.dataset.rm].delete(rm.dataset.v); render(); }
   });
   $('#clear-filters').addEventListener('click', limpar);
+  $('#ver-mais-btn').addEventListener('click', () => {
+    const primeiroNovo = limite;
+    limite += PASSO; render(true); M.syncFavs();
+    /* O foco segue para o primeiro perfume novo (teclado e leitor de tela), sem mexer na rolagem */
+    const link = $$('#products .product h3 a')[primeiroNovo];
+    if (link) link.focus({ preventScroll: true });
+  });
 
   /* Navegação no cabeçalho dentro do próprio catálogo, sem recarregar */
   $$('[data-nav]').forEach((a) => a.addEventListener('click', (e) => {
@@ -184,6 +201,6 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && painel.classList.contains('open')) { setPainel(false); abrir.focus(); } });
 
 
-  render();
+  render(true);
   M.initShell();
 })();
